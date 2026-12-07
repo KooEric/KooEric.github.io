@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The JOIN that made revenue five times bigger and still passed CI"
-date: 2026-12-08 09:00:00 +0900
+date: 2026-12-08 01:00:00 +0900
 lang: en
 permalink: /en/join-five-times-revenue/
 image: /assets/de-arsenal-social.png

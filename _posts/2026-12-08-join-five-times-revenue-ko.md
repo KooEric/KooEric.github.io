@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "(KO) 매출을 다섯 배로 부풀리고도 CI를 통과한 JOIN 한 줄"
-date: 2026-12-08 09:00:00 +0900
+date: 2026-12-08 01:00:00 +0900
 lang: ko
 permalink: /ko/join-five-times-revenue/
 image: /assets/de-arsenal-social.png

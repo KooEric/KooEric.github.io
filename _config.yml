@@ -1,0 +1,15 @@
+title: KooEric
+description: Notes on data pipelines, DuckDB and agents that edit SQL.
+url: https://kooeric.github.io
+author: KooEric
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+minima:
+  social_links:
+    github: KooEric
+markdown: kramdown
+kramdown:
+  input: GFM
+header_pages: []

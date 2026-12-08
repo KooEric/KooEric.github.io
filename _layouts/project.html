@@ -9,7 +9,7 @@ layout: base
     <p class="doc-project doc-project-{{ page.project }}">{{ t.role[lang] }}</p>
     <h1>{{ t.name }}</h1>
     <p class="doc-dek">{{ t.tagline[lang] }}</p>
-    <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+    <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{% if lang == "ko" and l.ko %}{{ l.ko }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</p>
   </header>
   <div class="prose">
 {{ content }}

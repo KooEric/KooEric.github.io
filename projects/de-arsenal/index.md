@@ -8,8 +8,8 @@ description: "DE Arsenal runs data pipelines that resume after a crash and shows
 ---
 
 <figure class="gif">
-  <img src="/assets/gifs/kill-rerun.gif" alt="pugio run killed with kill -9 halfway through 80 API pages, then the same command: 30 pages skipped, 50 written, 80,000 rows and 80,000 distinct ids.">
-  <figcaption>A run is stopped with <code>kill -9</code> partway through 80 API pages. Running the same command again skips the 30 finished pages and ends with 80,000 rows and 80,000 distinct ids.</figcaption>
+  <img src="/assets/gifs/kill-rerun.gif" alt="pugio run killed with kill -9 halfway through 80 API pages, then the same command: 30 pages skipped, 50 written, 80,000 rows and 80,000 distinct IDs.">
+  <figcaption>A run is stopped with <code>kill -9</code> partway through 80 API pages. Running the same command again skips the 30 finished pages and ends with 80,000 rows and 80,000 distinct IDs.</figcaption>
 </figure>
 
 DE Arsenal loads files, APIs and databases into Parquet, transforms them with DuckDB, and shows what a new batch would change before it replaces the published data. Pipelines are YAML files on one machine, with no server to run.
@@ -28,14 +28,14 @@ To run it without installing, put `uvx --from de-arsenal` in front of each comma
 ## What it does
 
 - It records each page, file or batch when its write finishes. If a run stops, running it again skips the finished parts. In four tests that crashed runs on real data, the reruns had no duplicate or missing rows.
-- `arsenal dataset preview` counts the rows a new batch would add, remove and update. `arsenal dataset apply` publishes exactly what the preview showed, or refuses if the data changed since.
+- `arsenal dataset preview` counts the rows a new batch would add, remove and update. `arsenal dataset apply` publishes exactly what the preview showed, or refuses if the data changed after the preview.
 - `libra diff` runs the old and new SQL inside your warehouse (DuckDB, Databricks, Snowflake, Redshift or Trino) and returns only aggregate differences: row counts, duplicate keys and how many values changed.
-- Augur turns questions into SQL. When you configure an AI gateway, its model calls go through it, and `augur scorecard` scores each eval run on accuracy, safety, cost and reliability.
+- Augur turns questions into SQL. If you configure an AI gateway, Augur sends its model calls through it, and `augur scorecard` scores each eval run on accuracy, safety, cost and reliability.
 
 ## Ask an agent to do it
 
 <figure class="gif">
-  <img src="/assets/gifs/agent-excel-merge-en.gif" alt="Claude Code with the de-arsenal plugin, asked to merge three employee CSVs and drop duplicate ids: it profiles the files, writes UTF-8 copies, previews and publishes, and reports 480 rows to 400 with leading zeros kept.">
+  <img src="/assets/gifs/agent-excel-merge-en.gif" alt="Claude Code with the de-arsenal plugin, asked to merge three employee CSVs and drop duplicate IDs: it profiles the files, writes UTF-8 copies, previews and publishes, and reports 480 rows to 400 with leading zeros kept.">
   <figcaption>Asked to combine three files and remove duplicates, the agent profiles the files, previews the result and reports the row counts.</figcaption>
 </figure>
 

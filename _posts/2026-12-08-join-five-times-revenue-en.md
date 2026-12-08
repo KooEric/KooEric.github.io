@@ -2,11 +2,13 @@
 layout: post
 project: de-arsenal
 project_name: DE Arsenal, Libra
-alt: /ko/join-five-times-revenue/
+alt: /ko/projects/de-arsenal/blog/join-five-times-revenue/
 title: "The JOIN that made revenue five times bigger and still passed CI"
 date: 2026-12-08 01:00:00 +0900
 lang: en
-permalink: /en/join-five-times-revenue/
+permalink: /projects/de-arsenal/blog/join-five-times-revenue/
+redirect_from:
+  - /en/join-five-times-revenue/
 image: /assets/de-arsenal-social.png
 description: "A one-line LEFT JOIN quadrupled the rows and made revenue five times larger. Code review and CI passed it. A result diff on the pull request caught it."
 ---
@@ -123,4 +125,4 @@ are welcome. Some issues are labelled
 
 ![The comment libra posted on the demo pull request](/assets/libra-pr-comment.png)
 
-_한국어판: [매출을 다섯 배로 부풀리고도 CI를 통과한 JOIN 한 줄](/ko/join-five-times-revenue/)_
+_한국어판: [매출을 다섯 배로 부풀리고도 CI를 통과한 JOIN 한 줄](/ko/projects/de-arsenal/blog/join-five-times-revenue/)_

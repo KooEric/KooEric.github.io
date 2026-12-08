@@ -1,7 +1,7 @@
 {%- assign ko = false -%}{%- if include.lang == "ko" -%}{%- assign ko = true -%}{%- endif -%}
 <svg class="arch" viewBox="0 0 1000 720" role="img" aria-labelledby="arch-t arch-d">
   <title id="arch-t">{% if ko %}fons, DE Arsenal, arche 아키텍처{% else %}Architecture of fons, DE Arsenal and arche{% endif %}</title>
-  <desc id="arch-d">{% if ko %}AI 에이전트는 MCP로 fons에 질의하고, fons만이 데이터 소스에 읽기 전용으로 접속합니다. 에이전트는 DE Arsenal과 arche를 호출합니다. DE Arsenal은 fons를 통해 소스를 읽고 Libra로 SQL 변경 전후를 비교합니다. arche는 git 저장소를 읽습니다. 모든 모델 호출은 Cloudflare AI Gateway를 지나고, 그 로그로 augur scorecard가 정확도, 안전, 비용, 안정성을 채점합니다.{% else %}An AI agent queries fons over MCP, and only fons reaches the data sources, read-only. The agent calls DE Arsenal and arche. DE Arsenal reads sources through fons and uses Libra to compare SQL before and after a change. arche reads the git repository. Every model call passes through Cloudflare AI Gateway, and augur scorecard grades its logs for accuracy, safety, cost and reliability.{% endif %}</desc>
+  <desc id="arch-d">{% if ko %}AI 에이전트는 MCP로 fons에 쿼리를 보내고, 데이터 소스에는 fons만 읽기 전용으로 접속합니다. 에이전트는 DE Arsenal과 arche를 호출합니다. DE Arsenal은 fons를 통해 소스를 읽고 Libra로 SQL 변경 전후를 비교합니다. arche는 git 저장소를 읽습니다. 모든 모델 호출은 Cloudflare AI Gateway를 지나고, 그 로그로 augur scorecard가 정확도, 안전, 비용, 안정성을 채점합니다.{% else %}An AI agent queries fons over MCP, and only fons reaches the data sources, read-only. The agent calls DE Arsenal and arche. DE Arsenal reads sources through fons and uses Libra to compare SQL before and after a change. arche reads the git repository. Every model call passes through Cloudflare AI Gateway, and augur scorecard grades its logs for accuracy, safety, cost and reliability.{% endif %}</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
   </defs>
@@ -10,12 +10,12 @@
   <g class="n-gw">
     <rect x="40" y="32" width="600" height="76" rx="10"/>
     <text x="62" y="64" class="t-title">Cloudflare AI Gateway</text>
-    <text x="62" y="91" class="t-small">{% if ko %}모든 모델 호출이 지나가는 곳: 기록, 비용, 재시도{% else %}Every model call passes here: logged, priced, retried{% endif %}</text>
+    <text x="62" y="91" class="t-small">{% if ko %}모든 모델 호출을 기록하고 비용과 재시도를 관리{% else %}Logs every model call, tracks cost, retries failures{% endif %}</text>
   </g>
   <g class="n-score">
     <rect x="690" y="32" width="270" height="150" rx="10"/>
     <text x="712" y="64" class="t-title">augur scorecard</text>
-    <text x="712" y="89" class="t-small">{% if ko %}평가 실행마다 네 가지로 채점{% else %}Grades every eval run on four axes{% endif %}</text>
+    <text x="712" y="89" class="t-small">{% if ko %}평가 실행을 네 항목으로 채점{% else %}Scores each eval run{% endif %}</text>
     <g class="chips">
       <rect x="712" y="104" width="112" height="28" rx="14"/><text x="768" y="123">{% if ko %}정확도{% else %}Accuracy{% endif %}</text>
       <rect x="832" y="104" width="112" height="28" rx="14"/><text x="888" y="123">{% if ko %}안전{% else %}Safety{% endif %}</text>
@@ -40,7 +40,7 @@
 
   <!-- Agent <-> fons -->
   <path class="wire" d="M240 250H446" marker-end="url(#ah)"/>
-  <text x="252" y="240" class="t-label">{% if ko %}MCP로 질의{% else %}query over MCP{% endif %}</text>
+  <text x="252" y="240" class="t-label">{% if ko %}MCP로 쿼리{% else %}query over MCP{% endif %}</text>
   <path class="wire dashed" d="M450 300H244" marker-end="url(#ah)"/>
   <text x="252" y="322" class="t-label">{% if ko %}마스킹된 결과{% else %}masked rows back{% endif %}</text>
 
@@ -67,9 +67,9 @@
     <text x="710" y="{{ cy | plus: 14 }}" text-anchor="middle" class="t-item">{{ s }}</text>
   </g>
   {%- endfor %}
-  <text x="808" y="372" class="t-note">{% if ko %}쿼리가 이름을{% else %}fons opens only{% endif %}</text>
-  <text x="808" y="394" class="t-note">{% if ko %}부른 소스에만{% else %}the sources a{% endif %}</text>
-  <text x="808" y="416" class="t-note">{% if ko %}연결합니다{% else %}query names{% endif %}</text>
+  <text x="808" y="372" class="t-note">{% if ko %}쿼리에 나온{% else %}fons connects only{% endif %}</text>
+  <text x="808" y="394" class="t-note">{% if ko %}소스에만{% else %}to the sources{% endif %}</text>
+  <text x="808" y="416" class="t-note">{% if ko %}연결합니다{% else %}a query names{% endif %}</text>
 
   <!-- Agent calls the tools -->
   <path class="wire" d="M62 360V655M62 470H76M62 655H76" />
@@ -80,18 +80,18 @@
   <g class="n-arsenal">
     <rect x="80" y="420" width="300" height="150" rx="10"/>
     <text x="100" y="452" class="t-title">DE Arsenal</text>
-    <text x="100" y="477" class="t-small">{% if ko %}파이프라인 실행, 게시 전 확인{% else %}Runs pipelines, checks before publish{% endif %}</text>
+    <text x="100" y="477" class="t-small">{% if ko %}파이프라인 실행, 게시 전 검토{% else %}Runs pipelines, reviews before publishing{% endif %}</text>
     <rect x="100" y="492" width="260" height="62" rx="6" class="inset"/>
     <text x="116" y="517" class="t-item strong">Libra</text>
-    <text x="116" y="540" class="t-small">{% if ko %}SQL 변경 전후 결과를 비교{% else %}Diffs results of old and new SQL{% endif %}</text>
+    <text x="116" y="540" class="t-small">{% if ko %}기존 SQL과 새 SQL의 결과 비교{% else %}Compares results of old and new SQL{% endif %}</text>
   </g>
   <path class="wire" d="M380 470H446" marker-end="url(#ah)"/>
 
   <g class="n-arche">
     <rect x="80" y="610" width="300" height="92" rx="10"/>
     <text x="100" y="642" class="t-title">arche</text>
-    <text x="100" y="667" class="t-small">{% if ko %}변경이 닿는 코드와 컬럼을 지도로{% else %}Maps the code and columns a change reaches{% endif %}</text>
-    <text x="100" y="689" class="t-small">{% if ko %}PR 댓글, 컬럼 계보, 근거 줄{% else %}PR comments, column lineage, evidence{% endif %}</text>
+    <text x="100" y="667" class="t-small">{% if ko %}변경이 영향을 주는 코드와 컬럼 분석{% else %}Finds the code and columns a change affects{% endif %}</text>
+    <text x="100" y="689" class="t-small">{% if ko %}PR 댓글, 컬럼 리니지, 소스 근거{% else %}PR comments, column lineage, source lines{% endif %}</text>
   </g>
   <path class="wire" d="M380 656H446" marker-end="url(#ah)"/>
   <g class="n-repo">

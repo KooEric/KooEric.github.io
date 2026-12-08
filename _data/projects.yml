@@ -5,22 +5,21 @@ line:
   ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"
 
 intro:
-  en: "Three open-source tools for teams that let AI agents touch SQL and data. fons is the one door to your data, DE Arsenal runs and checks the work, and arche shows what a change reaches."
-  ko: "AI 에이전트에게 SQL과 데이터를 맡기는 팀을 위한 오픈 소스 도구 세 가지입니다. fons는 데이터로 가는 단 하나의 문, DE Arsenal은 실행과 검증, arche는 변경이 닿는 범위를 보여 줍니다."
+  en: "fons, DE Arsenal and arche are open-source tools for checking what an AI agent did with your SQL and data. fons gives the agent read-only access to your data sources. DE Arsenal runs pipelines and compares query results before and after a change. arche shows which code and columns a pull request affects."
+  ko: "fons, DE Arsenal, arche는 AI 에이전트가 SQL과 데이터로 한 일을 확인하는 오픈 소스 도구입니다. fons는 에이전트에게 데이터 소스를 읽기 전용으로 열어 주고, DE Arsenal은 파이프라인을 실행하면서 변경 전후의 쿼리 결과를 비교합니다. arche는 PR이 건드리는 코드와 컬럼을 보여 줍니다."
 
 caption:
-  en: "The agent never holds a database password. It asks fons, and fons decides what it may see."
-  ko: "에이전트는 DB 비밀번호를 갖지 않습니다. fons에게 묻고, 무엇을 보여 줄지는 fons가 정합니다."
+  en: "Database passwords stay with fons. The agent sends its queries to fons, which applies masking, row limits and the source policy before returning results."
+  ko: "DB 비밀번호는 fons만 갖고 있습니다. 에이전트가 fons에 쿼리를 보내면 fons가 마스킹, 행 제한, 소스 정책을 적용한 뒤 결과를 돌려줍니다."
 
 tools:
   - id: fons
     name: fons
     role: { en: "Connect", ko: "연결" }
-    kind: { en: "Go · single binary · MCP", ko: "Go · 단일 바이너리 · MCP" }
-    tagline: { en: "Query anything, from one binary.", ko: "어떤 데이터든, 바이너리 하나로 조회한다." }
+    tagline: { en: "Query anything, from one binary.", ko: "바이너리 하나로 어떤 데이터든 조회합니다." }
     body:
-      en: "Register a file, Postgres, Redshift, Trino, Snowflake or Spark source once, then query and join them in one line of SQL. DuckDB inside, no server. `fons mcp` hands an agent read-only tools with masking, row limits and an audit log."
-      ko: "파일, Postgres, Redshift, Trino, Snowflake, Spark 소스를 한 번 등록하면 SQL 한 줄로 조회하고 조인합니다. DuckDB 내장, 서버 없음. `fons mcp`는 에이전트에게 마스킹, 행 제한, 감사 로그가 걸린 읽기 전용 도구를 줍니다."
+      en: "Register a file, Postgres, Redshift, Trino, Snowflake or Spark source once, then query or join them in a single SQL statement. fons is one Go binary with DuckDB built in, and it runs no server. `fons mcp` gives an agent read-only tools with masking, row limits and an audit log."
+      ko: "파일, Postgres, Redshift, Trino, Snowflake, Spark를 한 번 등록해 두면 SQL 한 문장으로 조회하고 조인할 수 있습니다. DuckDB가 들어 있는 Go 바이너리 하나로 동작하고, 따로 띄울 서버가 없습니다. `fons mcp`를 쓰면 에이전트가 마스킹, 행 제한, 감사 로그가 적용된 읽기 전용 도구로 데이터를 조회합니다."
     install: |-
       brew tap KooEric/fons https://github.com/KooEric/fons
       brew install KooEric/fons/fons
@@ -33,11 +32,10 @@ tools:
   - id: de-arsenal
     name: DE Arsenal
     role: { en: "Execute and verify", ko: "실행과 검증" }
-    kind: { en: "Python CLI · PyPI · 16 packages", ko: "Python CLI · PyPI · 16개 패키지" }
-    tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "죽여도 다시 돌리고, 게시 전에 확인하는 파이프라인." }
+    tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "중간에 멈춰도 이어서 실행되고, 게시 전에 결과를 확인하는 파이프라인." }
     body:
-      en: "Ingest files, APIs and databases into Parquet, transform with DuckDB, and preview what a batch changes before it lands. Libra diffs the result of a SQL change inside your warehouse; Augur runs agent evals through an AI gateway and scores them."
-      ko: "파일, API, DB를 Parquet로 수집하고 DuckDB로 변환하며, 배치가 무엇을 바꾸는지 반영 전에 미리 봅니다. Libra는 SQL 변경의 결과 차이를 웨어하우스 안에서 비교하고, Augur는 AI 게이트웨이를 거쳐 에이전트를 평가하고 점수를 냅니다."
+      en: "DE Arsenal loads files, APIs and databases into Parquet, transforms them with DuckDB, and shows what a new batch would change before publishing it. Libra compares the results of old and new SQL inside your warehouse. Augur sends model calls through an AI gateway and scores eval runs."
+      ko: "파일, API, DB의 데이터를 Parquet로 적재하고 DuckDB로 변환합니다. 새 배치가 무엇을 바꾸는지는 게시하기 전에 확인할 수 있습니다. Libra는 기존 SQL과 새 SQL의 결과를 웨어하우스 안에서 비교하고, Augur는 모델 호출을 AI 게이트웨이로 보내 평가 결과를 채점합니다."
     install: |-
       uv tool install de-arsenal
       arsenal init csv-cleanup && arsenal run
@@ -49,11 +47,10 @@ tools:
   - id: arche
     name: arche
     role: { en: "Understand", ko: "이해" }
-    kind: { en: "GitHub Action · Agent Skill", ko: "GitHub Action · Agent Skill" }
-    tagline: { en: "See how far a pull request reaches before you merge it.", ko: "PR이 어디까지 닿는지, 머지 전에 본다." }
+    tagline: { en: "See how far a pull request reaches before you merge it.", ko: "머지하기 전에 PR의 영향 범위를 확인합니다." }
     body:
-      en: "Comments on each pull request with the downstream SQL columns, tables and files a change can reach, each marked verified or inferred. As an Agent Skill it maps a new codebase, every claim pinned to a source line."
-      ko: "PR마다 변경이 닿을 수 있는 하위 SQL 컬럼, 테이블, 파일을 검증됨/추정으로 나눠 댓글로 남깁니다. Agent Skill로 쓰면 처음 보는 코드베이스를 소스 줄 근거와 함께 지도로 그려 줍니다."
+      en: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
+      ko: "PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
     install: |-
       # .github/workflows/arche.yml
       - uses: KooEric/arche@v1
@@ -63,14 +60,3 @@ tools:
       - { label: GitHub, url: "https://github.com/KooEric/arche" }
       - { label: Example reports, url: "https://kooeric.github.io/arche/" }
       - { label: Marketplace, url: "https://github.com/marketplace/actions/arche-pr-impact" }
-
-# Posts that live on other Pages sites (the arche repository publishes its own).
-external_posts:
-  - title: "One line in stage.sql, eight columns downstream"
-    url: "https://kooeric.github.io/arche/blog/pr-impact/"
-    lang: en
-    tool: arche
-  - title: "(KO) stage.sql 한 줄, 하류 컬럼 여덟 개"
-    url: "https://kooeric.github.io/arche/blog/pr-impact/ko.html"
-    lang: ko
-    tool: arche

@@ -1,0 +1,63 @@
+---
+layout: project
+project: fons
+lang: en
+alt: /ko/projects/fons/
+title: fons
+description: "fons registers a data source once so you can query or join it in a single SQL statement, and gives AI agents read-only access over MCP."
+---
+
+<figure class="gif">
+  <img src="/assets/gifs/fons-query.gif" width="900" height="540" alt="Terminal: fons add registers users.csv and orders.csv, one fons sql joins them into orders and revenue per plan, and a second query shows the email column masked as three dots.">
+  <figcaption>Two CSV files are registered and joined in one query. The email column is masked unless you pass <code>--no-mask</code>. Recorded with fons 0.2.0.</figcaption>
+</figure>
+
+fons registers a data source once. After that you can query it, or join it with any other registered source, in a single SQL statement. It is one Go binary with DuckDB built in. There is no server or daemon; each command starts, prints its result and exits.
+
+## What it does
+
+- `fons mcp` gives an AI agent five read-only tools: `list_sources`, `list_tables`, `describe`, `peek` and `query`. Only one `SELECT` runs per call, sensitive columns are masked, and results are capped. The agent does not see database passwords.
+- It uses little memory. `fons ls` peaks at 30 MB and `fons sql "select 42"` at 64 MB, and CI fails if either goes over budget.
+- Every query runs under a memory limit, 1 GB by default. Above the limit, DuckDB spills to disk.
+- A query connects only to the sources it names. Passwords stay in environment variables, written as `${VAR}` in the config.
+- You can give each source a `policy` that allows or denies tables, masks columns and limits rows. It applies to the CLI and to agents, and `fons log` shows what was read, by which client, and what was refused.
+
+## Install
+
+```bash
+brew tap KooEric/fons https://github.com/KooEric/fons
+brew install KooEric/fons/fons
+# or
+curl -fsSL https://raw.githubusercontent.com/KooEric/fons/main/install.sh | sh
+```
+
+Builds are available for Linux and macOS on amd64 and arm64. The install script checks the SHA-256 checksum.
+
+## Use it from an agent
+
+```bash
+claude mcp add fons -- fons mcp
+```
+
+The Claude Code plugin adds the server and a short skill that explains how to use it:
+
+```text
+/plugin install fons --marketplace KooEric/fons
+```
+
+Setup for Claude Desktop, Cursor and other clients is in [docs/mcp.md](https://github.com/KooEric/fons/blob/main/docs/mcp.md).
+
+## Sources
+
+| Location | How fons reads it |
+|---|---|
+| `./data/*.csv`, `.json`, `.parquet`, `.xlsx`, `s3://`, `https://` | Files, read by DuckDB |
+| `postgres://`, `mysql://`, `./app.sqlite`, `./local.duckdb` | Attached through DuckDB |
+| `redshift://`, `trino://` (Hive, Iceberg, Delta), `presto://` | The query runs on the engine |
+| `snowflake://`, `spark://` | The query runs on the engine, through a plugin |
+
+`fons add` also accepts a JDBC URL copied from DBeaver or DataGrip and tells you how it saved it. Remote engines run the query in a read-only transaction and stream the result back, so large tables stay on the server.
+
+## With DE Arsenal and arche
+
+DE Arsenal reads the same `sources.yaml`, so its pipelines and Libra diffs can use a source you registered in fons. `arche.py REPO --fons` matches the SQL tables in a repository to fons sources.

@@ -1,0 +1,87 @@
+---
+---
+@import "minima";
+
+// Home page: the three tools (_includes/projects-home.html).
+$ph-accent: #b4532a;
+$ph-rule: #e3ded6;
+$ph-panel: #f6f3ee;
+
+.ph-hero { padding: 1.5rem 0 1rem; }
+.ph-kicker { color: $ph-accent; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+.ph-line { font-size: 2.1rem; line-height: 1.2; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+.ph-dek { color: #555; font-size: 1.1rem; max-width: 40rem; }
+
+.arch {
+  margin: 1.5rem 0 2.5rem; padding: 1.75rem 1.25rem 1.25rem;
+  background: #161616; border: 1px solid #2a2a2a; border-radius: 14px; color: #ececec;
+  p { margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
+  a.a-box { color: inherit; text-decoration: none; }
+  .a-box {
+    display: block; position: relative; text-align: center;
+    padding: 1rem 0.9rem; border: 2px solid #777; border-radius: 12px; background: #1f1f1f;
+    transition: transform 0.15s ease;
+  }
+  a.a-box:hover { transform: translateY(-2px); }
+  a.a-box:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .a-agent, .a-fons { max-width: 40rem; margin: 0 auto; }
+  .a-fons { border-color: #3d7fd9; background: #172031; }
+  .a-arsenal { border-color: #2f9e6a; background: #15201b; height: 100%; }
+  .a-arche { border-color: #8a6bc9; background: #1f1b29; height: 100%; }
+  .a-gateway { border-color: #e08a3c; background: #251c14; height: 100%; }
+  .a-score { border-color: #d1b443; background: #23210f; height: 100%; }
+  .a-title { font-size: 1.45rem; font-weight: 700; line-height: 1.3; }
+  .a-sub { font-size: 1.05rem; margin-top: 0.3rem !important; }
+  .a-note { font-size: 0.92rem; color: #c9c9c9; margin-top: 0.35rem !important; }
+  .a-list { font-size: 0.92rem; color: #d6d6d6; margin-top: 0.5rem !important; line-height: 1.55; }
+  .a-stage {
+    position: absolute; top: -0.65rem; left: 50%; transform: translateX(-50%);
+    padding: 0 0.5rem; background: #161616; color: #aaa; white-space: nowrap;
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .a-v { width: 2px; height: 2.25rem; margin: 0 auto; background: #777; }
+  .a-wire { display: block; width: 100%; height: 2.5rem; stroke: #777; stroke-width: 2; fill: none; }
+  .a-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .a-cell { padding: 0 0.5rem; }
+  figcaption { margin-top: 1.25rem; font-size: 0.88rem; color: #a8a8a8; text-align: center; }
+  @media (max-width: 600px) {
+    padding: 1.5rem 0.6rem 1rem;
+    .a-cell { padding: 0 0.25rem; }
+    .a-title { font-size: 1.1rem; }
+    .a-sub, .a-list, .a-note { font-size: 0.8rem; }
+    .a-box { padding: 0.9rem 0.45rem 0.7rem; }
+  }
+}
+
+.ph-cards { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+.ph-card {
+  box-sizing: border-box; min-width: 0;
+  border: 1px solid $ph-rule; border-radius: 10px; padding: 1.1rem 1.25rem 0.4rem;
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: 1.25rem;
+  scroll-margin-top: 1rem;
+  > * { grid-column: 1; }
+  .ph-install, .ph-links { grid-column: 2; }
+  .ph-install { grid-row: 1 / span 3; align-self: start; margin-top: 0.25rem; }
+  .ph-links { grid-row: 4; align-self: end; text-align: right; }
+  &:target { border-color: $ph-accent; box-shadow: 0 0 0 2px rgba(180, 83, 42, 0.15); }
+  h2 { font-size: 1.5rem; margin: 0 0 0.15rem; }
+  p { font-size: 0.95rem; }
+  .ph-card-stage { color: $ph-accent; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.25rem; }
+  .ph-kind { color: #777; font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .ph-tagline { font-weight: 600; font-size: 1.02rem; }
+  .ph-install { font-size: 0.78rem; overflow-x: auto; }
+  .ph-links { font-size: 0.9rem; }
+  @media (max-width: 700px) {
+    display: block;
+    .ph-links { text-align: left; }
+  }
+}
+
+.ph-posts { h2 { font-size: 1.5rem; } }
+.ph-other-lang { font-size: 0.9rem; color: #777; }
+
+// Header without minima's menu toggle (_includes/header.html).
+.ph-nav { position: static; float: right; border: 0; background: none; line-height: 54px;
+  .page-link { display: inline; margin-left: 20px; padding: 0; color: #111; line-height: inherit; }
+}

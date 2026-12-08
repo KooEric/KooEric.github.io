@@ -1,0 +1,103 @@
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign d = site.data.projects -%}
+<section class="ph-hero">
+  <p class="ph-kicker">fons · DE Arsenal · arche</p>
+  <h1 class="ph-line">{{ d.line[lang] }}</h1>
+  {%- if lang == "ko" %}
+  <p class="ph-dek">데이터에 연결하고, 실행하고, 코드를 이해하고, 결과를 검증하는 도구 세 가지. 각자 따로 쓸 수 있고, 함께 쓰면 AI 에이전트가 데이터를 만지는 전 과정을 확인할 수 있습니다.</p>
+  {%- else %}
+  <p class="ph-dek">Three open-source tools that connect to data, run pipelines, map code and verify results. Each works on its own; together they let you check every step an AI agent takes with your data.</p>
+  {%- endif %}
+</section>
+
+{%- capture fork -%}<svg class="a-wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V20M25 20H75M25 20V40M75 20V40" vector-effect="non-scaling-stroke"/></svg>{%- endcapture -%}
+{%- capture join -%}<svg class="a-wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V20M75 0V20M25 20H75M50 20V40M25 20V40M75 20V40" vector-effect="non-scaling-stroke"/></svg>{%- endcapture -%}
+<figure class="arch" aria-label="{% if lang == 'ko' %}아키텍처{% else %}Architecture{% endif %}">
+  <div class="a-box a-agent">
+    <p class="a-title">AI Agent Layer</p>
+    <p class="a-sub">ChatGPT · Claude · Codex · Kiro</p>
+  </div>
+  <div class="a-v" aria-hidden="true"></div>
+  <a class="a-box a-fons" href="#fons">
+    <span class="a-stage">{% if lang == "ko" %}연결{% else %}Connect{% endif %}</span>
+    <p class="a-title">fons</p>
+    <p class="a-sub">Universal Data Access · MCP</p>
+    <p class="a-note">Read-only · Masking · Resource Limits · Audit Log</p>
+  </a>
+  {{ fork }}
+  <div class="a-row">
+    <div class="a-cell"><a class="a-box a-arsenal" href="#de-arsenal">
+      <span class="a-stage">{% if lang == "ko" %}실행 · 검증{% else %}Execute · Verify{% endif %}</span>
+      <p class="a-title">DE Arsenal</p>
+      <p class="a-sub">Data Engineering</p>
+      <p class="a-list">Augur · AI SQL<br>Libra · Data Diff<br>Censor · Governance<br>Vigil · Security</p>
+    </a></div>
+    <div class="a-cell"><a class="a-box a-arche" href="#arche">
+      <span class="a-stage">{% if lang == "ko" %}이해{% else %}Understand{% endif %}</span>
+      <p class="a-title">arche</p>
+      <p class="a-sub">Code Intelligence</p>
+      <p class="a-list">Impact Analysis<br>Column-level Lineage<br>Evidence</p>
+    </a></div>
+  </div>
+  {{ join }}
+  <div class="a-row">
+    <div class="a-cell"><div class="a-box a-gateway">
+      <span class="a-stage">{% if lang == "ko" %}운영{% else %}Operate{% endif %}</span>
+      <p class="a-title">Cloudflare AI Gateway</p>
+      <p class="a-list">{% if lang == "ko" %}로그 · 비용 · 캐시 · 재시도{% else %}Logs · Cost · Cache · Retries{% endif %}</p>
+    </div></div>
+    <div class="a-cell"><div class="a-box a-score">
+      <span class="a-stage">{% if lang == "ko" %}평가{% else %}Evaluate{% endif %}</span>
+      <p class="a-title">augur scorecard</p>
+      <p class="a-list">Accuracy · Safety<br>Cost · Reliability</p>
+    </div></div>
+  </div>
+  <figcaption>{% if lang == "ko" %}에이전트는 fons를 거쳐서만 데이터에 닿습니다. DE Arsenal이 실행하고 Libra가 결과를 검증하며, arche는 변경이 닿는 코드를 보여 줍니다. 모든 LLM 호출은 AI Gateway를 지나고 augur scorecard가 점수를 매깁니다.{% else %}Agents reach data only through fons. DE Arsenal runs the work and Libra verifies the result; arche shows which code a change reaches. Every LLM call passes the AI Gateway, and augur scorecard grades it.{% endif %}</figcaption>
+</figure>
+
+<div class="ph-cards">
+  {%- for t in d.tools %}
+  <article class="ph-card" id="{{ t.id }}">
+    <header>
+      <p class="ph-card-stage">{{ t.stage }}</p>
+      <h2>{{ t.name }}</h2>
+      <p class="ph-kind">{{ t.kind[lang] }}</p>
+    </header>
+    <p class="ph-tagline">{{ t.tagline[lang] }}</p>
+    {{ t.body[lang] | markdownify }}
+    <pre class="ph-install"><code>{{ t.install | escape }}</code></pre>
+    <p class="ph-links">
+      {%- for l in t.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor -%}
+    </p>
+  </article>
+  {%- endfor %}
+</div>
+
+<section class="ph-posts">
+  <h2>{% if lang == "ko" %}글{% else %}Posts{% endif %}</h2>
+  <ul class="post-list">
+    {%- for post in site.posts %}
+    {%- if post.lang == lang %}
+    <li>
+      <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }} · DE Arsenal / Libra</span>
+      <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+    {%- for post in d.external_posts %}
+    {%- if post.lang == lang %}
+    <li>
+      <span class="post-meta">{{ post.tool }} · {% if lang == "ko" %}arche 사이트{% else %}on the arche site{% endif %}</span>
+      <h3><a class="post-link" href="{{ post.url }}">{{ post.title | escape }}</a></h3>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+  <p class="ph-other-lang">
+    {%- if lang == "ko" -%}
+    <a href="{{ '/' | relative_url }}" hreflang="en" lang="en">English</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    {%- else -%}
+    <a href="{{ '/ko/' | relative_url }}" hreflang="ko" lang="ko">한국어</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    {%- endif -%}
+  </p>
+</section>

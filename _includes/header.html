@@ -1,0 +1,13 @@
+<header class="site-header" role="banner">
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav class="site-nav ph-nav" aria-label="Site">
+      {%- if page.lang == "ko" -%}
+      <a class="page-link" href="{{ '/' | relative_url }}" hreflang="en" lang="en">English</a>
+      {%- else -%}
+      <a class="page-link" href="{{ '/ko/' | relative_url }}" hreflang="ko" lang="ko">한국어</a>
+      {%- endif -%}
+      <a class="page-link" href="https://github.com/KooEric">GitHub</a>
+    </nav>
+  </div>
+</header>

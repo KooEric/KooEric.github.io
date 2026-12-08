@@ -13,4 +13,4 @@ minima:
 markdown: kramdown
 kramdown:
   input: GFM
-header_pages: []
+header_pages: []  # unused: _includes/header.html replaces minima's nav

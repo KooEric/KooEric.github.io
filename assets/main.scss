@@ -1,0 +1,8 @@
+---
+---
+@import "minima";
+
+// Header without minima's menu toggle (_includes/header.html).
+.ph-nav { position: static; float: right; border: 0; background: none; line-height: 54px;
+  .page-link { display: inline; margin-left: 20px; padding: 0; color: #111; line-height: inherit; }
+}

@@ -1,0 +1,76 @@
+# The three tools shown on the home page (index.html, ko/index.html).
+# Each text field has an English (en) and a Korean (ko) version.
+line:
+  en: "Check the code and data your AI changed, before you trust them."
+  ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"
+
+intro:
+  en: "Three open-source tools for teams that let AI agents touch SQL and data. fons is the one door to your data, DE Arsenal runs and checks the work, and arche shows what a change reaches."
+  ko: "AI 에이전트에게 SQL과 데이터를 맡기는 팀을 위한 오픈 소스 도구 세 가지입니다. fons는 데이터로 가는 단 하나의 문, DE Arsenal은 실행과 검증, arche는 변경이 닿는 범위를 보여 줍니다."
+
+caption:
+  en: "The agent never holds a database password. It asks fons, and fons decides what it may see."
+  ko: "에이전트는 DB 비밀번호를 갖지 않습니다. fons에게 묻고, 무엇을 보여 줄지는 fons가 정합니다."
+
+tools:
+  - id: fons
+    name: fons
+    role: { en: "Connect", ko: "연결" }
+    kind: { en: "Go · single binary · MCP", ko: "Go · 단일 바이너리 · MCP" }
+    tagline: { en: "Query anything, from one binary.", ko: "어떤 데이터든, 바이너리 하나로 조회한다." }
+    body:
+      en: "Register a file, Postgres, Redshift, Trino, Snowflake or Spark source once, then query and join them in one line of SQL. DuckDB inside, no server. `fons mcp` hands an agent read-only tools with masking, row limits and an audit log."
+      ko: "파일, Postgres, Redshift, Trino, Snowflake, Spark 소스를 한 번 등록하면 SQL 한 줄로 조회하고 조인합니다. DuckDB 내장, 서버 없음. `fons mcp`는 에이전트에게 마스킹, 행 제한, 감사 로그가 걸린 읽기 전용 도구를 줍니다."
+    install: |-
+      brew tap KooEric/fons https://github.com/KooEric/fons
+      brew install KooEric/fons/fons
+      claude mcp add fons -- fons mcp
+    links:
+      - { label: GitHub, url: "https://github.com/KooEric/fons" }
+      - { label: Releases, url: "https://github.com/KooEric/fons/releases" }
+      - { label: MCP, url: "https://github.com/KooEric/fons/blob/main/docs/mcp.md" }
+
+  - id: de-arsenal
+    name: DE Arsenal
+    role: { en: "Execute and verify", ko: "실행과 검증" }
+    kind: { en: "Python CLI · PyPI · 16 packages", ko: "Python CLI · PyPI · 16개 패키지" }
+    tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "죽여도 다시 돌리고, 게시 전에 확인하는 파이프라인." }
+    body:
+      en: "Ingest files, APIs and databases into Parquet, transform with DuckDB, and preview what a batch changes before it lands. Libra diffs the result of a SQL change inside your warehouse; Augur runs agent evals through an AI gateway and scores them."
+      ko: "파일, API, DB를 Parquet로 수집하고 DuckDB로 변환하며, 배치가 무엇을 바꾸는지 반영 전에 미리 봅니다. Libra는 SQL 변경의 결과 차이를 웨어하우스 안에서 비교하고, Augur는 AI 게이트웨이를 거쳐 에이전트를 평가하고 점수를 냅니다."
+    install: |-
+      uv tool install de-arsenal
+      arsenal init csv-cleanup && arsenal run
+    links:
+      - { label: GitHub, url: "https://github.com/KooEric/de-arsenal" }
+      - { label: PyPI, url: "https://pypi.org/project/de-arsenal/" }
+      - { label: Libra demo, url: "https://github.com/KooEric/libra-demo/pull/1" }
+
+  - id: arche
+    name: arche
+    role: { en: "Understand", ko: "이해" }
+    kind: { en: "GitHub Action · Agent Skill", ko: "GitHub Action · Agent Skill" }
+    tagline: { en: "See how far a pull request reaches before you merge it.", ko: "PR이 어디까지 닿는지, 머지 전에 본다." }
+    body:
+      en: "Comments on each pull request with the downstream SQL columns, tables and files a change can reach, each marked verified or inferred. As an Agent Skill it maps a new codebase, every claim pinned to a source line."
+      ko: "PR마다 변경이 닿을 수 있는 하위 SQL 컬럼, 테이블, 파일을 검증됨/추정으로 나눠 댓글로 남깁니다. Agent Skill로 쓰면 처음 보는 코드베이스를 소스 줄 근거와 함께 지도로 그려 줍니다."
+    install: |-
+      # .github/workflows/arche.yml
+      - uses: KooEric/arche@v1
+      # or in Claude Code
+      /plugin marketplace add KooEric/arche
+    links:
+      - { label: GitHub, url: "https://github.com/KooEric/arche" }
+      - { label: Example reports, url: "https://kooeric.github.io/arche/" }
+      - { label: Marketplace, url: "https://github.com/marketplace/actions/arche-pr-impact" }
+
+# Posts that live on other Pages sites (the arche repository publishes its own).
+external_posts:
+  - title: "One line in stage.sql, eight columns downstream"
+    url: "https://kooeric.github.io/arche/blog/pr-impact/"
+    lang: en
+    tool: arche
+  - title: "(KO) stage.sql 한 줄, 하류 컬럼 여덟 개"
+    url: "https://kooeric.github.io/arche/blog/pr-impact/ko.html"
+    lang: ko
+    tool: arche

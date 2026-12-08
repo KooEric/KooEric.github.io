@@ -1,7 +1,7 @@
 # The three tools shown on the home page (index.html, ko/index.html).
 # Each text field has an English (en) and a Korean (ko) version.
 line:
-  en: "Check the code and data your AI changed, before you trust them."
+  en: "Check the code and data your AI changed before you trust them."
   ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"
 
 intro:
@@ -26,13 +26,13 @@ tools:
       claude mcp add fons -- fons mcp
     links:
       - { label: GitHub, url: "https://github.com/KooEric/fons" }
-      - { label: Releases, url: "https://github.com/KooEric/fons/releases" }
+      - { label: Releases, ko: 릴리스, url: "https://github.com/KooEric/fons/releases" }
       - { label: MCP, url: "https://github.com/KooEric/fons/blob/main/docs/mcp.md" }
 
   - id: de-arsenal
     name: DE Arsenal
     role: { en: "Execute and verify", ko: "실행과 검증" }
-    tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "중간에 멈춰도 이어서 실행되고, 게시 전에 결과를 확인하는 파이프라인." }
+    tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "중간에 멈춰도 이어서 실행되고, 게시 전에 결과를 확인할 수 있는 파이프라인입니다." }
     body:
       en: "DE Arsenal loads files, APIs and databases into Parquet, transforms them with DuckDB, and shows what a new batch would change before publishing it. Libra compares the results of old and new SQL inside your warehouse. Augur sends model calls through an AI gateway and scores eval runs."
       ko: "파일, API, DB의 데이터를 Parquet로 적재하고 DuckDB로 변환합니다. 새 배치가 무엇을 바꾸는지는 게시하기 전에 확인할 수 있습니다. Libra는 기존 SQL과 새 SQL의 결과를 웨어하우스 안에서 비교하고, Augur는 모델 호출을 AI 게이트웨이로 보내 평가 결과를 채점합니다."
@@ -42,7 +42,7 @@ tools:
     links:
       - { label: GitHub, url: "https://github.com/KooEric/de-arsenal" }
       - { label: PyPI, url: "https://pypi.org/project/de-arsenal/" }
-      - { label: Libra demo, url: "https://github.com/KooEric/libra-demo/pull/1" }
+      - { label: Libra demo, ko: Libra 예시, url: "https://github.com/KooEric/libra-demo/pull/1" }
 
   - id: arche
     name: arche
@@ -58,5 +58,5 @@ tools:
       /plugin marketplace add KooEric/arche
     links:
       - { label: GitHub, url: "https://github.com/KooEric/arche" }
-      - { label: Example reports, url: "https://kooeric.github.io/arche/" }
-      - { label: Marketplace, url: "https://github.com/marketplace/actions/arche-pr-impact" }
+      - { label: Example reports, ko: 예시 리포트, url: "https://kooeric.github.io/arche/" }
+      - { label: Marketplace, ko: 마켓플레이스, url: "https://github.com/marketplace/actions/arche-pr-impact" }

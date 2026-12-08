@@ -1,0 +1,75 @@
+<!doctype html>
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign d = site.data.projects -%}
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- seo %}
+<link rel="alternate" hreflang="{% if lang == 'ko' %}en{% else %}ko{% endif %}" href="{% if lang == 'ko' %}{{ '/' | absolute_url }}{% else %}{{ '/ko/' | absolute_url }}{% endif %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+{%- feed_meta %}
+</head>
+<body>
+<header class="top">
+  <a class="top-home" href="{{ '/' | relative_url }}">KooEric</a>
+  <nav aria-label="Site">
+    {%- if lang == "ko" %}<a href="{{ '/' | relative_url }}" hreflang="en" lang="en">English</a>{% else %}<a href="{{ '/ko/' | relative_url }}" hreflang="ko" lang="ko">한국어</a>{% endif %}
+    <a href="#posts">{% if lang == "ko" %}글{% else %}Posts{% endif %}</a>
+    <a href="https://github.com/KooEric">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>{{ d.line[lang] }}</h1>
+    <p>{{ d.intro[lang] }}</p>
+  </section>
+
+  <figure class="map">
+    <div class="map-scroll">
+    {% include architecture.svg lang=lang %}
+    </div>
+    <p class="map-hint" aria-hidden="true">{% if lang == "ko" %}그림을 옆으로 밀면 데이터 소스까지 볼 수 있습니다.{% else %}Swipe the diagram sideways to see the data sources.{% endif %}</p>
+    <figcaption>{{ d.caption[lang] }}</figcaption>
+  </figure>
+
+  <section class="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">{% if lang == "ko" %}도구 세 가지{% else %}The three tools{% endif %}</h2>
+    {%- for t in d.tools %}
+    <article class="tool tool-{{ t.id }}" id="{{ t.id }}">
+      <div class="tool-name">
+        <h3>{{ t.name }}</h3>
+        <p>{{ t.role[lang] }}</p>
+      </div>
+      <div class="tool-body">
+        <p class="tool-tagline">{{ t.tagline[lang] }}</p>
+        {{ t.body[lang] | markdownify }}
+        <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+      </div>
+      <pre class="tool-install"><code>{{ t.install | escape }}</code></pre>
+    </article>
+    {%- endfor %}
+  </section>
+
+  <section class="posts" id="posts" aria-labelledby="posts-h">
+    <h2 id="posts-h">{% if lang == "ko" %}글{% else %}Posts{% endif %}</h2>
+    <ul>
+      {%- for post in site.posts %}{% if post.lang == lang %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | remove: "(KO) " | escape }}</a><span>DE Arsenal, Libra</span></li>
+      {%- endif %}{% endfor %}
+      {%- for post in d.external_posts %}{% if post.lang == lang %}
+      <li><a href="{{ post.url }}">{{ post.title | remove: "(KO) " | escape }}</a><span>arche</span></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>{% if lang == "ko" %}모두 오픈 소스입니다. 소스와 이슈는 GitHub에 있습니다.{% else %}All open source. Code and issues live on GitHub.{% endif %} <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+</footer>
+</body>
+</html>

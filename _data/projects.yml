@@ -4,36 +4,18 @@ line:
   en: "Check the code and data your AI changed, before you trust them."
   ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"
 
-pipeline:
-  - stage: Connect
-    ko: 연결
-    tool: fons
-    anchor: fons
-  - stage: Execute
-    ko: 실행
-    tool: DE Arsenal
-    anchor: de-arsenal
-  - stage: Understand
-    ko: 이해
-    tool: arche
-    anchor: arche
-  - stage: Verify
-    ko: 검증
-    tool: Libra
-    anchor: de-arsenal
-  - stage: Operate
-    ko: 운영
-    tool: AI Gateway
-    anchor: de-arsenal
-  - stage: Evaluate
-    ko: 평가
-    tool: augur scorecard
-    anchor: de-arsenal
+intro:
+  en: "Three open-source tools for teams that let AI agents touch SQL and data. fons is the one door to your data, DE Arsenal runs and checks the work, and arche shows what a change reaches."
+  ko: "AI 에이전트에게 SQL과 데이터를 맡기는 팀을 위한 오픈 소스 도구 세 가지입니다. fons는 데이터로 가는 단 하나의 문, DE Arsenal은 실행과 검증, arche는 변경이 닿는 범위를 보여 줍니다."
+
+caption:
+  en: "The agent never holds a database password. It asks fons, and fons decides what it may see."
+  ko: "에이전트는 DB 비밀번호를 갖지 않습니다. fons에게 묻고, 무엇을 보여 줄지는 fons가 정합니다."
 
 tools:
   - id: fons
     name: fons
-    stage: Connect
+    role: { en: "Connect", ko: "연결" }
     kind: { en: "Go · single binary · MCP", ko: "Go · 단일 바이너리 · MCP" }
     tagline: { en: "Query anything, from one binary.", ko: "어떤 데이터든, 바이너리 하나로 조회한다." }
     body:
@@ -50,7 +32,7 @@ tools:
 
   - id: de-arsenal
     name: DE Arsenal
-    stage: Execute · Verify
+    role: { en: "Execute and verify", ko: "실행과 검증" }
     kind: { en: "Python CLI · PyPI · 16 packages", ko: "Python CLI · PyPI · 16개 패키지" }
     tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "죽여도 다시 돌리고, 게시 전에 확인하는 파이프라인." }
     body:
@@ -66,7 +48,7 @@ tools:
 
   - id: arche
     name: arche
-    stage: Understand
+    role: { en: "Understand", ko: "이해" }
     kind: { en: "GitHub Action · Agent Skill", ko: "GitHub Action · Agent Skill" }
     tagline: { en: "See how far a pull request reaches before you merge it.", ko: "PR이 어디까지 닿는지, 머지 전에 본다." }
     body:

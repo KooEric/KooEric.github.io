@@ -4,17 +4,17 @@ project: de-arsenal
 lang: en
 alt: /ko/projects/de-arsenal/
 title: DE Arsenal
-description: "Data pipelines you can kill, rerun, and check before they publish, including the SQL your AI just changed."
+description: "DE Arsenal runs data pipelines that resume after a crash and shows what a change would publish, including results of SQL an AI changed."
 ---
 
 <figure class="gif">
   <img src="/assets/gifs/kill-rerun.gif" alt="pugio run killed with kill -9 halfway through 80 API pages, then the same command: 30 pages skipped, 50 written, 80,000 rows and 80,000 distinct ids.">
-  <figcaption>A run killed with <code>kill -9</code> halfway through 80 API pages. The same command again skips the 30 finished pages: 80,000 rows, 80,000 distinct ids.</figcaption>
+  <figcaption>A run is stopped with <code>kill -9</code> partway through 80 API pages. Running the same command again skips the 30 finished pages and ends with 80,000 rows and 80,000 distinct ids.</figcaption>
 </figure>
 
-DE Arsenal ingests files, APIs and databases into Parquet, transforms them with DuckDB, and shows what a new batch would change before it replaces anything. Pipelines are YAML files on one machine; there is no server to run.
+DE Arsenal loads files, APIs and databases into Parquet, transforms them with DuckDB, and shows what a new batch would change before it replaces the published data. Pipelines are YAML files on one machine, with no server to run.
 
-## Try it in a minute
+## Try it
 
 ```bash
 uv tool install de-arsenal          # or: pip install de-arsenal
@@ -23,20 +23,20 @@ arsenal run                         # ingest, then transform
 arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 ```
 
-To try it without installing, put `uvx --from de-arsenal` in front of each command.
+To run it without installing, put `uvx --from de-arsenal` in front of each command.
 
 ## What it does
 
-- **Kill it any time.** Each page, file or batch is recorded when its write finishes. Stop a run and start it again: finished units are skipped. In four crash-injected experiments on real data, reruns ended with 0 duplicate or missing rows.
-- **See the change before it lands.** `arsenal dataset preview` counts the rows a new batch would add, remove and update, and `apply` publishes exactly what you saw or refuses.
-- **Check what a SQL change did.** `libra diff` runs the old and new SQL inside your warehouse (DuckDB, Databricks, Snowflake, Redshift, Trino) and brings back only aggregate differences: row counts, duplicate keys, changed values.
-- **Grade the agent.** Augur turns questions into SQL, sends model calls through an AI gateway when you set one, and `augur scorecard` grades a run on accuracy, safety, cost and reliability.
+- It records each page, file or batch when its write finishes. If a run stops, running it again skips the finished parts. In four tests that crashed runs on real data, the reruns had no duplicate or missing rows.
+- `arsenal dataset preview` counts the rows a new batch would add, remove and update. `arsenal dataset apply` publishes exactly what the preview showed, or refuses if the data changed since.
+- `libra diff` runs the old and new SQL inside your warehouse (DuckDB, Databricks, Snowflake, Redshift or Trino) and returns only aggregate differences: row counts, duplicate keys and how many values changed.
+- Augur turns questions into SQL. When you configure an AI gateway, its model calls go through it, and `augur scorecard` scores each eval run on accuracy, safety, cost and reliability.
 
-## Describe it to an agent
+## Ask an agent to do it
 
 <figure class="gif">
   <img src="/assets/gifs/agent-excel-merge-en.gif" alt="Claude Code with the de-arsenal plugin, asked to merge three employee CSVs and drop duplicate ids: it profiles the files, writes UTF-8 copies, previews and publishes, and reports 480 rows to 400 with leading zeros kept.">
-  <figcaption>"Combine these files and remove the duplicates." The agent profiles the files, previews the result and reports in row counts.</figcaption>
+  <figcaption>Asked to combine three files and remove duplicates, the agent profiles the files, previews the result and reports the row counts.</figcaption>
 </figure>
 
 ```text
@@ -44,20 +44,20 @@ To try it without installing, put `uvx --from de-arsenal` in front of each comma
 /plugin install de-arsenal@de-arsenal
 ```
 
-The skills write ordinary YAML specs that you can read and edit, and `arsenal check` validates them without running anything. Codex, Cursor and ChatGPT uploads are covered in the [README](https://github.com/KooEric/de-arsenal#describe-it-to-an-agent).
+The skills write plain YAML specs that you can read and edit. `arsenal check` validates them without running anything. Setup for Codex, Cursor and ChatGPT is in the [README](https://github.com/KooEric/de-arsenal#describe-it-to-an-agent).
 
-## The tools inside
+## Tools in the package
 
-Each tool also installs and runs on its own; they exchange data only as Parquet files.
+Each tool can also be installed and run on its own. They pass data to each other only as Parquet files.
 
-| Tool | Does |
+| Tool | What it does |
 |---|---|
-| **Arsenal** | Project CLI: `init`, `run`, `status`, `query`, `dataset` review and publish |
-| **Pugio** | Ingestion from REST, files and databases into Parquet, DuckDB, Postgres, S3 and Redshift |
-| **Gladius** | YAML transforms compiled to DuckDB SQL, incremental runs |
-| **Libra** | Diffs the result of a SQL change inside the warehouse |
-| **Augur** | Questions to SQL with an eval harness and `augur scorecard` |
-| **Censor** | Grades a project from its files and run state, with evidence |
-| **Vigil** | Detection rules over security logs, with ATT&CK coverage |
+| Arsenal | Project CLI: `init`, `run`, `status`, `query`, and `dataset` for review and publishing |
+| Pugio | Loads REST APIs, files and databases into Parquet, DuckDB, Postgres, S3 or Redshift |
+| Gladius | Compiles YAML transforms to DuckDB SQL, with incremental runs |
+| Libra | Compares the results of a SQL change inside the warehouse |
+| Augur | Turns questions into SQL, with an eval harness and `augur scorecard` |
+| Censor | Grades a project from its files and run state, with the evidence for each finding |
+| Vigil | Runs detection rules over security logs and reports ATT&CK coverage |
 
-Plus Onager, Scutum, Scorpio, Spatha, Hasta, Ballista, Aquila and Pilum: 16 packages on PyPI in all. The full table is in the [README](https://github.com/KooEric/de-arsenal#tools).
+Onager, Scutum, Scorpio, Spatha, Hasta, Ballista, Aquila and Pilum make 16 packages on PyPI in total. The full list is in the [README](https://github.com/KooEric/de-arsenal#tools).

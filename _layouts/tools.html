@@ -18,7 +18,7 @@ layout: base
   </figure>
 
   <section class="tools" aria-labelledby="tools-h">
-    <h2 id="tools-h">{% if lang == "ko" %}도구 세 가지{% else %}The three tools{% endif %}</h2>
+    <h2 id="tools-h">{% if lang == "ko" %}프로젝트{% else %}Projects{% endif %}</h2>
     {%- for t in d.tools %}
     <article class="tool tool-{{ t.id }}" id="{{ t.id }}">
       <div class="tool-name">
@@ -28,7 +28,7 @@ layout: base
       <div class="tool-body">
         <p class="tool-tagline">{{ t.tagline[lang] }}</p>
         {{ t.body[lang] | markdownify }}
-        <p class="tool-links"><a class="tool-more" href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}">{% if lang == "ko" %}자세히 보기{% else %}Read the overview{% endif %}</a>{% for l in t.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+        <p class="tool-links"><a class="tool-more" href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}">{% if lang == "ko" %}소개 보기{% else %}Overview{% endif %}</a>{% for l in t.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
       </div>
       <pre class="tool-install"><code>{{ t.install | escape }}</code></pre>
     </article>

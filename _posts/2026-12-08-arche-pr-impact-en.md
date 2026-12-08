@@ -33,8 +33,8 @@ description: "A GitHub Action that tells the reviewer which SQL columns a pull r
     <li><strong>Changed column.</strong> <code>stage.orders.amount</code>, redefined, with the file that defines it. Arche also reports new and removed columns.</li>
     <li><strong>Verified.</strong> Arche traced the column through the SQL, step by step, to <code>mart.paid.amount</code> or <code>mart.balances.balance</code>. You can skim these.</li>
     <li><strong>Inferred · needs review.</strong> Arche matched the name but could not trace every step. <code>mart.revenue.net_amount</code> reads <code>amount</code> through a CTE that reuses the name <code>orders</code>. Open these first.</li>
-    <li><strong>Used as keys.</strong> <code>mart.revenue</code> orders a window by a total built from <code>amount</code>. A unit change there reorders <code>rank_in_region</code> without touching a single value you would eyeball.</li>
-    <li><strong><code>{{…}}</code></strong> marks a name part that only exists at run time, such as a schema set by an Airflow variable. Arche keeps the column and shows you where the name stays open.</li>
+    <li><strong>Used as keys.</strong> <code>mart.revenue</code> orders a window by a total built from <code>amount</code>. A unit change there reorders <code>rank_in_region</code> even though none of the values a reviewer would usually check change.</li>
+    <li><strong><code>{{…}}</code></strong> marks a name part that only exists at run time, such as a schema set by an Airflow variable. Arche keeps the column and shows which part of the name is resolved at run time.</li>
   </ul>
 
   <p>Below the columns, the file section lists the seven files that depend on <code>stage.sql</code>. Those are candidates from static references, not proven execution paths, and the comment says so.</p>
@@ -54,7 +54,7 @@ description: "A GitHub Action that tells the reviewer which SQL columns a pull r
       </ul>
     </div>
     <div>
-      <h3>It skips, and says so</h3>
+      <h3>What it does not follow (the comment says so)</h3>
       <ul>
         <li>SQL built inside Python strings</li>
         <li>Columns a macro generates</li>
@@ -96,14 +96,14 @@ jobs:
     <li><code>lang: ko</code> writes the comment in Korean. <code>columns: false</code> turns column lineage off and keeps the file section.</li>
   </ul>
 
-  <h2>Where it came from</h2>
+  <h2>Background</h2>
 
-  <p>Arche started as an Agent Skill for mapping a repository you didn't write: key files, dependencies, feature flows and column lineage, each claim tied to a source line, in an offline HTML report. The PR comment runs the same scan on two commits. You can try the skill in Claude Code with two lines:</p>
+  <p>Arche started as an Agent Skill for mapping a repository you didn't write: key files, dependencies, feature flows and column lineage, each finding tied to a source line, in an offline HTML report. The PR comment runs the same scan on two commits. You can try the skill in Claude Code with two lines:</p>
 
 <pre><code>/plugin marketplace add KooEric/arche
 /plugin install arche@arche</code></pre>
 
-  <p>The <a href="/projects/arche/">example reports</a> show what the skill produces on two small sample repositories.</p>
+  <p>The <a href="https://kooeric.github.io/arche/">example reports</a> show what the skill produces on two small sample repositories.</p>
 
-  <p class="end">Arche is MIT licensed. If the lineage stops somewhere it shouldn't on your dbt or Airflow repository, <a href="https://github.com/KooEric/arche/issues">open an issue</a> with the SQL shape that broke it.</p>
+  <p class="end">Arche is MIT licensed. If lineage stops early on your dbt or Airflow repository, <a href="https://github.com/KooEric/arche/issues">open an issue</a> with an example of the SQL that broke it.</p>
 {% endraw %}

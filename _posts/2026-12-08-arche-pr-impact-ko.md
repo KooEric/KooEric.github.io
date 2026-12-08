@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "stage.sql 한 줄, 하류 컬럼 여덟 개"
+title: "stage.sql 한 줄, 다운스트림 컬럼 여덟 개"
 date: 2026-12-08 02:00:00 +0900
 lang: ko
 project: arche
@@ -23,7 +23,7 @@ description: "머지하기 전에, 이 PR이 어떤 SQL 컬럼까지 닿는지 �
 
   <figure class="wide">
     <img src="/assets/arche/pr-comment-ko.png" width="1660" height="1840" loading="lazy"
-         alt="PR에 남은 Arche 댓글: dags/sql/stage.sql에서 stage.orders.amount의 정의가 바뀌었고, 하류 컬럼 여덟 개에 닿을 수 있습니다. 다섯 개는 검증됨, 세 개는 추론됨(확인 필요)입니다. mart.revenue는 이 컬럼을 정렬 키로 씁니다. stage.sql에 의존하는 파일은 일곱 개입니다.">
+         alt="PR에 남은 Arche 댓글: dags/sql/stage.sql에서 stage.orders.amount의 정의가 바뀌었고, 다운스트림 컬럼 여덟 개에 닿을 수 있습니다. 다섯 개는 검증됨, 세 개는 추론됨(확인 필요)입니다. mart.revenue는 이 컬럼을 정렬 키로 씁니다. stage.sql에 의존하는 파일은 일곱 개입니다.">
     <figcaption>위 변경에 Arche가 남긴 댓글입니다. Arche 저장소의 컬럼 리니지 예제로 돌렸습니다.</figcaption>
   </figure>
 
@@ -33,8 +33,8 @@ description: "머지하기 전에, 이 PR이 어떤 SQL 컬럼까지 닿는지 �
     <li><strong>바뀐 컬럼.</strong> <code>stage.orders.amount</code>의 정의가 바뀌었고, 정의한 파일이 함께 나옵니다. 새로 생긴 컬럼과 사라진 컬럼도 같은 표에 나옵니다.</li>
     <li><strong>검증됨.</strong> Arche가 SQL을 한 단계씩 따라가 <code>mart.paid.amount</code>, <code>mart.balances.balance</code>까지 이었습니다. 훑고 넘어가도 됩니다.</li>
     <li><strong>추론됨 · 확인 필요.</strong> 이름은 맞지만 모든 단계를 따라가지는 못했습니다. <code>mart.revenue.net_amount</code>는 <code>orders</code>라는 이름을 다시 쓰는 CTE를 거쳐 <code>amount</code>를 읽습니다. 이것부터 열어 보세요.</li>
-    <li><strong>키로 쓰는 테이블.</strong> <code>mart.revenue</code>는 <code>amount</code>로 만든 합계로 윈도를 정렬합니다. 단위가 바뀌면 값을 눈으로 봐서는 모르게 <code>rank_in_region</code> 순서가 바뀔 수 있습니다.</li>
-    <li><strong><code>{{…}}</code></strong>는 실행 때 정해지는 이름 조각입니다. Airflow 변수로 정하는 스키마 같은 것입니다. Arche는 컬럼을 버리지 않고, 어디가 열려 있는지 보여 줍니다.</li>
+    <li><strong>키로 쓰는 테이블.</strong> <code>mart.revenue</code>는 <code>amount</code>로 만든 합계로 윈도를 정렬합니다. 단위가 바뀌면 눈에 띄는 값 변화 없이 <code>rank_in_region</code> 순서가 바뀔 수 있습니다.</li>
+    <li><strong><code>{{…}}</code></strong>는 실행 때 정해지는 이름 조각입니다. Airflow 변수로 정하는 스키마 같은 것입니다. Arche는 컬럼을 버리지 않고, 이름의 어느 부분이 실행 시점에 정해지는지 보여 줍니다.</li>
   </ul>
 
   <p>컬럼 아래에는 <code>stage.sql</code>에 의존하는 파일 일곱 개가 나옵니다. 정적 참조로 찾은 후보이고, 실제 실행 경로를 보장하지 않는다고 댓글에 적혀 있습니다.</p>
@@ -98,14 +98,14 @@ jobs:
     <li><code>lang: ko</code>는 댓글을 한국어로 씁니다. <code>columns: false</code>는 컬럼 리니지를 끄고 파일 영향만 남깁니다.</li>
   </ul>
 
-  <h2>시작은 Agent Skill</h2>
+  <h2>배경</h2>
 
-  <p>Arche는 처음 보는 레포를 지도로 그리는 Agent Skill로 시작했습니다. 핵심 파일, 의존성, 기능 흐름, 컬럼 리니지를 오프라인 HTML 리포트로 만들고, 모든 설명에 소스 줄을 붙입니다. PR 댓글은 같은 스캔을 두 커밋에 돌린 결과입니다. Claude Code에서는 두 줄로 설치합니다.</p>
+  <p>Arche는 처음 보는 레포의 구조를 정리하는 Agent Skill로 시작했습니다. 핵심 파일, 의존성, 기능 흐름, 컬럼 리니지를 오프라인 HTML 리포트로 만들고, 모든 설명에 소스 줄을 붙입니다. PR 댓글은 같은 스캔을 두 커밋에 돌린 결과입니다. Claude Code에서는 두 줄로 설치합니다.</p>
 
 <pre><code>/plugin marketplace add KooEric/arche
 /plugin install arche@arche</code></pre>
 
-  <p>스킬이 만드는 결과물은 <a href="/ko/projects/arche/">예제 리포트</a>에서 볼 수 있습니다.</p>
+  <p>스킬이 만드는 결과물은 <a href="https://kooeric.github.io/arche/">예제 리포트</a>에서 볼 수 있습니다.</p>
 
-  <p class="end">Arche는 MIT 라이선스입니다. dbt나 Airflow 레포에서 리니지가 끊기는 곳이 있으면, 끊긴 SQL 모양을 <a href="https://github.com/KooEric/arche/issues">이슈</a>로 알려 주세요.</p>
+  <p class="end">Arche는 MIT 라이선스입니다. dbt나 Airflow 레포에서 리니지가 끊기는 곳이 있으면, 끊긴 SQL 예시를 <a href="https://github.com/KooEric/arche/issues">이슈</a>로 알려 주세요.</p>
 {% endraw %}

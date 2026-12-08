@@ -1,0 +1,41 @@
+<!doctype html>
+{%- assign lang = page.lang | default: "en" -%}
+{%- if lang == "ko" %}{% assign home = "/ko/" %}{% assign pre = "/ko" %}{% else %}{% assign home = "/" %}{% assign pre = "" %}{% endif -%}
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- seo %}
+{%- if page.alt %}
+<link rel="alternate" hreflang="{% if lang == 'ko' %}en{% else %}ko{% endif %}" href="{{ page.alt | absolute_url }}">
+{%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+{%- feed_meta %}
+</head>
+<body>
+<header class="top">
+  <a class="top-home" href="{{ home | relative_url }}">KooEric</a>
+  <nav aria-label="Site">
+    <a href="{{ pre | append: '/projects/fons/' | relative_url }}"{% if page.project == "fons" %} aria-current="page"{% endif %}>fons</a>
+    <a href="{{ pre | append: '/projects/de-arsenal/' | relative_url }}"{% if page.project == "de-arsenal" %} aria-current="page"{% endif %}>DE Arsenal</a>
+    <a href="{{ pre | append: '/projects/arche/' | relative_url }}"{% if page.project == "arche" %} aria-current="page"{% endif %}>arche</a>
+    <a href="{{ home | append: '#posts' | relative_url }}">{% if lang == "ko" %}글{% else %}Posts{% endif %}</a>
+    {%- if page.alt %}
+    <a class="top-lang" href="{{ page.alt | relative_url }}" hreflang="{% if lang == 'ko' %}en{% else %}ko{% endif %}" lang="{% if lang == 'ko' %}en{% else %}ko{% endif %}">{% if lang == "ko" %}English{% else %}한국어{% endif %}</a>
+    {%- endif %}
+  </nav>
+</header>
+
+<main>
+{{ content }}
+</main>
+
+<footer class="foot">
+  <p>{% if lang == "ko" %}모두 오픈 소스입니다.{% else %}All open source.{% endif %}
+    <a href="https://github.com/KooEric">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+</footer>
+</body>
+</html>

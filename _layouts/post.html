@@ -1,0 +1,18 @@
+---
+layout: base
+---
+{%- assign lang = page.lang | default: "en" -%}
+{%- if lang == "ko" %}{% assign pre = "/ko" %}{% else %}{% assign pre = "" %}{% endif -%}
+<article class="doc">
+  <header class="doc-head">
+    {%- if page.project %}
+    <p class="doc-project doc-project-{{ page.project }}"><a href="{{ pre | append: '/projects/' | append: page.project | append: '/' | relative_url }}">{{ page.project_name }}</a></p>
+    {%- endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.description %}<p class="doc-dek">{{ page.description | escape }}</p>{% endif %}
+    <p class="doc-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{% if lang == "ko" %}{{ page.date | date: "%Y년 %-m월 %-d일" }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</time></p>
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+</article>

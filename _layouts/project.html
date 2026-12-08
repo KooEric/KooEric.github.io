@@ -1,0 +1,24 @@
+---
+layout: base
+---
+{%- assign lang = page.lang | default: "en" -%}
+{%- if lang == "ko" %}{% assign pre = "/ko" %}{% else %}{% assign pre = "" %}{% endif -%}
+{%- assign t = site.data.projects.tools | where: "id", page.project | first -%}
+<article class="doc doc-{{ page.project }}">
+  <header class="doc-head">
+    <p class="doc-project doc-project-{{ page.project }}">{{ t.role[lang] }}</p>
+    <h1>{{ t.name }}</h1>
+    <p class="doc-dek">{{ t.tagline[lang] }}</p>
+    <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  {%- assign related = site.posts | where: "project", page.project | where: "lang", lang %}
+  {%- if related.size > 0 %}
+  <section class="posts related">
+    <h2>{% if lang == "ko" %}관련 글{% else %}Posts about {{ t.name }}{% endif %}</h2>
+    <ul>{% for post in related %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.date | date: "%Y-%m-%d" }}</span></li>{% endfor %}</ul>
+  </section>
+  {%- endif %}
+</article>

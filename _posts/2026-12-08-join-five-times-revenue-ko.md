@@ -1,6 +1,9 @@
 ---
 layout: post
-title: "(KO) 매출을 다섯 배로 부풀리고도 CI를 통과한 JOIN 한 줄"
+project: de-arsenal
+project_name: DE Arsenal, Libra
+alt: /en/join-five-times-revenue/
+title: "매출을 다섯 배로 부풀리고도 CI를 통과한 JOIN 한 줄"
 date: 2026-12-08 01:00:00 +0900
 lang: ko
 permalink: /ko/join-five-times-revenue/

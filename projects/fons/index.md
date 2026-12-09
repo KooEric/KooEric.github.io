@@ -60,6 +60,29 @@ We measured whether an agent spends fewer tokens going through fons than reading
 
 fons used fewer input tokens and fewer turns in both setups. For a local source, fons lists the tables and columns in its instructions when the session starts, so the agent usually answered with a single query: 29% fewer input tokens than with `sqlite3`. On the warehouse, `psql` first looked for the tables in the wrong schema, while fons listed every table with its columns in one call: 21% fewer input tokens. Cost was the same on the warehouse and about 9% higher on the local file, because the schema sent at the start of each session is written to the prompt cache, which costs more than the cache reads it saves in a two-turn session. The measured fons is the version in the next release. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/KooEric/fons/pull/18) (`bench/tokens`).
 
+### With arche
+
+Some questions need the company's definitions: "net revenue" or "active customers", or "revenue" meaning delivered orders only. [arche](/projects/arche/) reads a repository's SQL and writes down, for each table the code builds, the tables it reads, its joins, the rows it keeps and its column expressions. `fons mcp --context` gives that summary to the agent at the start of the session. We asked 6 such questions, three runs each. The shell agent got a copy of the analytics code (four SQL models) to read.
+
+| Access | Correct | Median input tokens | Median turns | Cost of 18 runs |
+|---|---|---|---|---|
+| `sqlite3` and the code | 18/18 | 14,704 | 4 | $0.225 |
+| fons, no context | 0/18 | 10,556 | 4 | $0.295 |
+| fons with arche's context | 18/18 | 6,822 | 2 | $0.160 |
+
+With the context the agent answered with one query, using 54% fewer input tokens and costing 29% less than the shell agent, which first had to search and read the models. Without it, fons alone got every answer wrong, because nothing told it the definitions. The sample code is four small files; a larger repository costs the shell agent more to read.
+
+### Checking a change with Libra
+
+Libra, in [de-arsenal](/projects/de-arsenal/), runs the old and new version of a SQL model inside the warehouse and returns only counts and totals. It can read a fons source, and with arche runs of both commits it names the line that likely caused each difference, for example a filter whose condition changed. We gave the agent a repository whose last commit changes one model and asked what the change does to the result: row counts, or how much a total moves and how many rows change. There were five changes, including one refactor that changes nothing, and three runs each.
+
+| Access | Correct | Median input tokens | Median turns | Cost of 15 runs |
+|---|---|---|---|---|
+| `sqlite3` and `git` | 15/15 | 12,714 | 4 | $0.179 |
+| Libra on a fons source, with arche | 15/15 | 9,006 | 3 | $0.122 |
+
+Both got every answer right. The shell agent read the diff and wrote its own before and after queries. The Libra agent made one `libra diff` call and reported its numbers, using 29% fewer input tokens and costing 32% less. It also never had direct access to the database: its shell could only run `libra`, `git` and `cat`. The changes were small and the data was a local file, so larger models and remote warehouses are not covered by these numbers. The measured Libra and arche are in [de-arsenal PR #130](https://github.com/KooEric/de-arsenal/pull/130) and [arche PR #52](https://github.com/KooEric/arche/pull/52), and the raw runs are in `bench/tokens` of fons PR #18.
+
 ## Sources
 
 | Location | How fons reads it |

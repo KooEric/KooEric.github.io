@@ -56,9 +56,9 @@ We measured whether an agent spends fewer tokens going through fons than reading
 | Redshift (Postgres stand-in) | `psql` | 29/30 | 14,954 | 5 | $0.338 |
 | Redshift (Postgres stand-in) | fons | 30/30 | 11,798 | 4 | $0.337 |
 | Local SQLite file | `sqlite3` | 30/30 | 8,950 | 3 | $0.255 |
-| Local SQLite file | fons | 30/30 | 8,690 | 3 | $0.296 |
+| Local SQLite file | fons | 30/30 | 6,396 | 2 | $0.278 |
 
-On the warehouse, fons used 21% fewer input tokens and one turn less, at the same cost. `psql` first looked for the tables in the wrong schema; fons listed every table with its columns in one call. A local SQLite file with a shell is the easiest case for direct access: input tokens are about even there, and the shell is about 14% cheaper because fons returns a longer schema. The measured fons is the version in the next release. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/KooEric/fons/pull/18) (`bench/tokens`).
+fons used fewer input tokens and fewer turns in both setups. For a local source, fons lists the tables and columns in its instructions when the session starts, so the agent usually answered with a single query: 29% fewer input tokens than with `sqlite3`. On the warehouse, `psql` first looked for the tables in the wrong schema, while fons listed every table with its columns in one call: 21% fewer input tokens. Cost was the same on the warehouse and about 9% higher on the local file, because the schema sent at the start of each session is written to the prompt cache, which costs more than the cache reads it saves in a two-turn session. The measured fons is the version in the next release. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/KooEric/fons/pull/18) (`bench/tokens`).
 
 ## Sources
 

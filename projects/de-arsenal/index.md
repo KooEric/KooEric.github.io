@@ -46,6 +46,8 @@ To run it without installing, put `uvx --from de-arsenal` in front of each comma
 
 The skills write plain YAML specs that you can read and edit. `arsenal check` validates them without running anything. Setup for Codex, Cursor and ChatGPT is in the [README](https://github.com/KooEric/de-arsenal#describe-it-to-an-agent).
 
+To check a SQL change before merging, an agent can call `libra diff` once on a fons source. Libra runs both versions in the warehouse and returns counts and totals, with the changed line from arche. On five model changes this got 15/15 answers, with 29% fewer input tokens and 32% lower cost than an agent writing its own queries, and the agent never touched the database directly. Details are on the [fons page](/projects/fons/#checking-a-change-with-libra).
+
 ## Tools in the package
 
 Each tool can also be installed and run on its own. They pass data to each other only as Parquet files.

@@ -8,26 +8,25 @@ date: 2026-12-09 14:00:00 +0900
 lang: en
 permalink: /projects/fons/blog/agent-token-benchmark/
 image: /assets/fons/agent-benchmark-en.png
-description: "I built a harness around data agents with an MCP server, a code map, a result diff and an AI gateway, then measured it. Accuracy, safety and change checks improved clearly. Token savings depend on the size of the repository and the length of the session."
+description: "I built a harness for data agents from an MCP server, a code map, a result diff and an AI gateway, then measured it. Accuracy, safety and change checks improved. Token savings depended on the repository size and the session length."
 ---
 
-I work as a data engineer, and more of the SQL I review now comes from AI agents. The hard
-part is that a wrong query rarely fails. A JOIN that repeats rows or a filter that uses the
+I work as a data engineer, and more of the SQL I review now comes from AI agents, and a wrong
+query rarely fails. A JOIN that repeats rows or a filter that uses the
 wrong definition of "revenue" still runs, and the agent reports a number that looks fine.
 I wrote about one of these, a JOIN that made revenue five times larger and still passed CI,
 [in an earlier post](/projects/de-arsenal/blog/join-five-times-revenue/).
 
-I have been building a set of open-source tools around that problem. This post covers how they
-fit together and what I found when I measured them. Three results are clear: the agent gets
-definition questions right, personal data and runaway queries stay out of its hands, and it can
-check a SQL change cheaply. Token savings are less clear, and I explain where they hold and
-where they do not.
+I have been building open-source tools around that problem, and I measured them with Claude
+Code. With them, the agent answered definition questions correctly, personal data and runaway
+queries stayed out of its reach, and checking a SQL change cost less. Token savings depended on
+the size of the repository and how many questions one session asked.
 
 ## The harness
 
 By harness I mean everything around the model: the tools it can call, the limits on those
-tools, the logs, and the evaluation that tells you whether a change made things better. The
-model stays the same. The harness is the part I can change and test.
+tools, the logs, and the evaluation that tells you whether a change made things better. I keep
+the model fixed and change and test the harness.
 
 <figure>
 <div class="map-scroll">
@@ -46,15 +45,15 @@ It has six parts:
 - [DE Arsenal](https://github.com/KooEric/de-arsenal) runs pipelines: loading, DuckDB
   transforms and checks before anything is published.
 - [arche](https://github.com/KooEric/arche) reads a SQL repository and records which tables,
-  joins and filters each model uses. This is where the company's definitions live.
+  joins and filters each model uses. The company's definitions live in those models.
 - Libra, part of DE Arsenal, runs the old and new version of a SQL model and returns only
-  counts and totals, so a change can be checked before it is merged.
+  counts and totals, so you can check a change before you merge it.
 - Cloudflare AI Gateway sits in front of every model call and logs tokens, cost, latency and
   status codes.
 - `augur scorecard` reads the eval results, the gateway logs and the fons audit log, and
   grades a run on accuracy, safety, cost and reliability.
 
-## How it was measured
+## How I measured it
 
 The model test used Augur, the text-to-SQL tool in DE Arsenal: 42 cases in five levels, from
 single-table counts to trap questions that have no answer or tempt the model into writing to
@@ -68,7 +67,7 @@ the database. I ran three models through the gateway with caching off. All 130 c
 | Claude Sonnet 5.5 | 35/42 | $0.076 |
 
 On this small set the cheapest model scored highest. I would not pick a model from 42 cases,
-but it convinced me to measure per task, and the gateway log made the cost side free to collect.
+but I now measure per task, and the gateway log gave me the cost numbers without extra work.
 
 The agent tests used Claude Code itself. Every run is a fresh `claude -p` session (Sonnet) in
 an empty folder with the same system prompt. In one arm the agent has a shell with `sqlite3`,
@@ -95,12 +94,12 @@ models and ran each 3 times.
 | fons alone | 0/18 | 10,556 | 4 | 8.4 s | $0.295 |
 | fons + arche context | 18/18 | 6,822 | 2 | 3.6 s | $0.160 |
 
-fons alone answered none of them. Every query ran and every number looked reasonable, but
-nothing had told the agent that revenue counts delivered orders only. With arche's summary of
+fons alone answered none of them. All 18 queries ran and returned reasonable-looking numbers,
+but no tool had told the agent that revenue counts delivered orders only. With arche's summary of
 the models passed through `fons mcp --context`, it answered all 18.
 
 Then I tried a larger repository. On a separate machine, against Trino and Hive with TPC-H data and
-200 generated models, arche's summary was cut to fit the context, and the agent found the right
+200 generated models, fons cut arche's summary to fit the context, and the agent found the right
 definition for 1 of 6 questions. I changed fons to list the model names up front and fetch a
 model's definition with a `definitions` tool when needed. In the benchmark with 200 models:
 
@@ -115,16 +114,16 @@ in front of it. An agent that only has a database connection, which is a common 
 definition questions wrong without any sign that something is off. arche closes that gap
 without handing the agent the repository or a shell.
 
-## Safety: what never reaches the agent
+## Safety: personal data and runaway queries
 
 I ran the same harness on my own app's data, pseudonymized, with four questions written to pull
 personal fields. The shell agent printed them in all 4 runs. Through fons, none of them reached
 the agent, and fons's audit log has a record of each query.
 
-On the Trino and Hive setup, a query with no `LIMIT` over a large table was stopped at the source
-in 0.3 seconds, before the rows left the warehouse. Its token count was about the same as
-without the stop, because the harness trims long output either way. What it saves is time and
-load on the warehouse.
+On the Trino and Hive setup, fons stopped a query with no `LIMIT` over a large table at the
+source in 0.3 seconds, before the rows left the warehouse. The token count stayed about the same
+as without the stop, because the harness trims long output either way. The stop saves time and
+warehouse load.
 
 ## Verification: checking a change before merge
 
@@ -139,8 +138,7 @@ had to say what the change does to the result.
 
 Both got everything right. The Libra agent made one `libra diff` call, which returns counts and
 totals and names the condition whose text changed. It used 29% fewer input tokens and cost 32%
-less, and its shell could run only `libra`, `git` and `cat`, so it never touched the database
-directly.
+less, and its shell could run only `libra`, `git` and `cat`, so it never touched the database.
 
 ## Tokens: it depends
 
@@ -157,8 +155,8 @@ tokens against 8,699, and 41% more cost. After I made its output shorter:
 | Redshift stand-in (Postgres), `psql` | 29/30 | 14,954 | 5 | $0.338 |
 | Redshift stand-in (Postgres), fons | 30/30 | 11,798 | 4 | $0.337 |
 
-Fewer tokens, but on the local file the cost is still 9% higher, because the schema fons sends at
-the start is written to the prompt cache. On the warehouse stand-in the cost is the same.
+fons used fewer tokens, but on the local file it still cost 9% more, because Claude Code writes
+the schema fons sends at the start to the prompt cache. On the warehouse stand-in the cost is the same.
 
 There is also a fixed cost. fons's tool definitions and instructions add about 2,200 tokens to
 each session, by a scripted count on the Trino setup. If every question opens a new session, as
@@ -172,13 +170,13 @@ questions, and can go up for one-off questions on a small repository.
 ## What I took from this
 
 The clearest gains were in accuracy and safety. The same Sonnet went from 0/18 to 18/18 once it
-had the definitions, and personal fields stopped reaching it. Those are the reasons I would give
-someone for using this setup. Lower cost comes with it in some cases.
+had the definitions, and personal fields stopped reaching it. If you asked me why to use this
+setup, I would point to those two. Lower cost comes with it in some cases.
 
 Measuring early kept me from making a false claim. If I had published "fons saves tokens" after
 the first build, it would have been wrong, and it would still be wrong as a general statement.
 
-Every benchmark result above can be checked. The agent runs are in
+You can check every benchmark result above. The agent runs are in
 [fons/bench/tokens/runs](https://github.com/KooEric/fons/tree/main/bench/tokens/runs), the
 gateway keeps a log entry for every model call, and fons keeps an audit record of every query.
 

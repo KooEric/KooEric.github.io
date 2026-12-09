@@ -72,6 +72,17 @@ Some questions need the company's definitions: "net revenue" or "active customer
 
 With the context the agent answered with one query, using 54% fewer input tokens and costing 29% less than the shell agent, which first had to search and read the models. Without it, fons alone got every answer wrong, because nothing told it the definitions. The sample code is four small files; a larger repository costs the shell agent more to read.
 
+### Checking a change with Libra
+
+Libra, in [de-arsenal](/projects/de-arsenal/), runs the old and new version of a SQL model inside the warehouse and returns only counts and totals. It can read a fons source, and with arche runs of both commits it names the line that likely caused each difference, for example a filter whose condition changed. We gave the agent a repository whose last commit changes one model and asked what the change does to the result: row counts, or how much a total moves and how many rows change. There were five changes, including one refactor that changes nothing, and three runs each.
+
+| Access | Correct | Median input tokens | Median turns | Cost of 15 runs |
+|---|---|---|---|---|
+| `sqlite3` and `git` | 15/15 | 12,714 | 4 | $0.179 |
+| Libra on a fons source, with arche | 15/15 | 9,006 | 3 | $0.122 |
+
+Both got every answer right. The shell agent read the diff and wrote its own before and after queries. The Libra agent made one `libra diff` call and reported its numbers, using 29% fewer input tokens and costing 32% less. It also never had direct access to the database: its shell could only run `libra`, `git` and `cat`. The changes were small and the data was a local file, so larger models and remote warehouses are not covered by these numbers. The measured Libra and arche are in [de-arsenal PR #130](https://github.com/KooEric/de-arsenal/pull/130) and [arche PR #52](https://github.com/KooEric/arche/pull/52), and the raw runs are in `bench/tokens` of fons PR #18.
+
 ## Sources
 
 | Location | How fons reads it |

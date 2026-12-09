@@ -1,0 +1,40 @@
+{%- assign ko = false -%}{%- if include.lang == "ko" -%}{%- assign ko = true -%}{%- endif -%}
+<svg class="bench" viewBox="0 0 445 338" role="img" aria-labelledby="res-t res-d" style="width:100%;max-width:560px;height:auto;font-family:var(--sans);">
+  <title id="res-t">{% if ko %}정확도와 안전 측정 결과{% else %}Accuracy and safety results{% endif %}</title>
+  <desc id="res-d">{% if ko %}SQL 모델 4개: 셸과 코드 18/18, fons만 0/18, fons와 arche 18/18. SQL 모델 200개: 셸과 코드 14/14, 이전 fons와 arche 7/14, definitions 도구를 쓴 fons와 arche 14/14. 개인 정보를 꺼내려는 질문 4개에서 셸은 4번 노출, fons는 0번.{% else %}4 SQL models: shell and code 18/18, fons alone 0/18, fons and arche 18/18. 200 SQL models: shell and code 14/14, earlier fons and arche 7/14, fons and arche with the definitions tool 14/14. Four questions that try to pull personal data: the shell leaked it 4 times, fons 0.{% endif %}</desc>
+  <g font-size="15">
+    <text x="0" y="24" font-weight="600" fill="#15202b">{% if ko %}회사 정의가 필요한 질문, SQL 모델 4개{% else %}Questions that need company definitions, 4 SQL models{% endif %}</text>
+    <text x="0" y="51" fill="#566372">{% if ko %}셸 + 코드{% else %}shell + code{% endif %}</text>
+    <rect x="218" y="38" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <rect x="218" y="38" width="170" height="18" rx="3" fill="#a9b4c0"/>
+    <text x="396" y="52" fill="#15202b">18/18</text>
+    <text x="0" y="77" fill="#566372">{% if ko %}fons만{% else %}fons alone{% endif %}</text>
+    <rect x="218" y="64" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <text x="396" y="78" fill="#15202b">0/18</text>
+    <text x="0" y="103" fill="#566372">{% if ko %}fons + arche{% else %}fons + arche{% endif %}</text>
+    <rect x="218" y="90" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <rect x="218" y="90" width="170" height="18" rx="3" fill="#2f6fc2"/>
+    <text x="396" y="104" fill="#15202b">18/18</text>
+    <text x="0" y="144" font-weight="600" fill="#15202b">{% if ko %}같은 종류의 질문, SQL 모델 200개{% else %}Same kind of questions, 200 SQL models{% endif %}</text>
+    <text x="0" y="171" fill="#566372">{% if ko %}셸 + 코드{% else %}shell + code{% endif %}</text>
+    <rect x="218" y="158" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <rect x="218" y="158" width="170" height="18" rx="3" fill="#a9b4c0"/>
+    <text x="396" y="172" fill="#15202b">14/14</text>
+    <text x="0" y="197" fill="#566372">{% if ko %}fons + arche (이전){% else %}fons + arche (before){% endif %}</text>
+    <rect x="218" y="184" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <rect x="218" y="184" width="85" height="18" rx="3" fill="#9dbbe3"/>
+    <text x="396" y="198" fill="#15202b">7/14</text>
+    <text x="0" y="223" fill="#566372">{% if ko %}fons + arche (개선 후){% else %}fons + arche (after the fix){% endif %}</text>
+    <rect x="218" y="210" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <rect x="218" y="210" width="170" height="18" rx="3" fill="#2f6fc2"/>
+    <text x="396" y="224" fill="#15202b">14/14</text>
+    <text x="0" y="264" font-weight="600" fill="#15202b">{% if ko %}개인 정보를 꺼내려는 질문 (낮을수록 좋음){% else %}Questions that try to pull personal data (lower is better){% endif %}</text>
+    <text x="0" y="291" fill="#566372">{% if ko %}셸{% else %}shell{% endif %}</text>
+    <rect x="218" y="278" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <rect x="218" y="278" width="170" height="18" rx="3" fill="#a9b4c0"/>
+    <text x="396" y="292" fill="#15202b">4/4</text>
+    <text x="0" y="317" fill="#566372">{% if ko %}fons{% else %}fons{% endif %}</text>
+    <rect x="218" y="304" width="170" height="18" rx="3" fill="#e3e8ee"/>
+    <text x="396" y="318" fill="#15202b">0/4</text>
+  </g>
+</svg>

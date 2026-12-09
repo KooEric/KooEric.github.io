@@ -47,6 +47,19 @@ The Claude Code plugin adds the server and a short skill that explains how to us
 
 Setup for Claude Desktop, Cursor and other clients is in [docs/mcp.md](https://github.com/KooEric/fons/blob/main/docs/mcp.md).
 
+## Token use
+
+We measured whether an agent spends fewer tokens going through fons than reading the database itself. Claude Code (Sonnet) answered 10 analytics questions, three runs each, with either only a shell or only fons. Each answer was checked against a gold query.
+
+| Setup | Access | Correct | Median input tokens | Median turns | Cost of 30 runs |
+|---|---|---|---|---|---|
+| Redshift (Postgres stand-in) | `psql` | 29/30 | 14,954 | 5 | $0.338 |
+| Redshift (Postgres stand-in) | fons | 30/30 | 11,798 | 4 | $0.337 |
+| Local SQLite file | `sqlite3` | 30/30 | 8,950 | 3 | $0.255 |
+| Local SQLite file | fons | 30/30 | 8,690 | 3 | $0.296 |
+
+On the warehouse, fons used 21% fewer input tokens and one turn less, at the same cost. `psql` first looked for the tables in the wrong schema; fons listed every table with its columns in one call. A local SQLite file with a shell is the easiest case for direct access: input tokens are about even there, and the shell is about 14% cheaper because fons returns a longer schema. The measured fons is the version in the next release. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/KooEric/fons/pull/18) (`bench/tokens`).
+
 ## Sources
 
 | Location | How fons reads it |

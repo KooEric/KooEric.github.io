@@ -19,8 +19,8 @@ I wrote about one of these, a JOIN that made revenue five times larger and still
 
 I have been building open-source tools around that problem, and I measured them with Claude
 Code. With them, the agent answered definition questions correctly, personal data and runaway
-queries stayed out of its reach, and checking a SQL change cost less. Tokens took two rounds:
-the first build saved them only in some setups, and after I cut fons's fixed cost the agent read
+queries stayed out of its reach, and checking a SQL change cost less. Tokens needed two rounds of
+work: the first build saved them only in some setups, and after I cut fons's fixed cost the agent read
 34 to 44% fewer input tokens per question than a shell agent with the code.
 
 ## The harness
@@ -159,16 +159,16 @@ tokens against 8,699, and 41% more cost. After I made its output shorter:
 fons used fewer tokens, but on the local file it still cost 9% more, because Claude Code writes
 the schema fons sends at the start to the prompt cache.
 
-Then a scripted count on the separate machine found a fixed cost. fons 0.4 sent about 2,200
+On the separate machine I counted tokens with a script and found a fixed cost. fons 0.4 sent about 2,200
 tokens of tool definitions, instructions and model names with every session. At 200 models,
 fons + arche came out 66% below reading the code when six questions shared one session, and 24%
 above it when each question opened its own.
 
-So I cut that cost in fons 0.5 and arche 1.9. The tool definitions went from 3,900 to 2,100
+I cut that cost in fons 0.5 and arche 1.9. The tool definitions went from 3,900 to 2,100
 characters. A large repository now gets one line in the instructions instead of a list of model
 names, and the agent fetches the one or two definitions a question needs. The `definitions`
-search returns only the closest matches, so "net revenue" no longer brings back every
-`revenue_by_*` report.
+search returns up to three close matches, so a search for "net revenue" finds the net revenue
+model without every `revenue_by_*` report.
 
 I measured the result with real agent runs on public TPC-H data (scale factor 0.1) and six
 questions that each depend on a rule in the code: net revenue leaves out returned items, a repeat
@@ -189,9 +189,9 @@ row, 2 runs.
 | 200 | fons 0.4 + arche 1.8 | 12,622, 3, $0.066 | 15,492, $0.038 |
 | 200 | fons 0.5 + arche 1.9 | 8,048, 3, $0.050 | 11,744, $0.034 |
 
-Every run in every arm answered correctly. Against the shell agent, fons 0.5 + arche 1.9 read 34
-to 44% fewer input tokens per question and cost 8 to 34% less, and the gap grows with the
-repository. In one session of six questions it cost 20% less at 6 models and 33% less at 200.
+All three setups answered every question correctly in every run. Against the shell agent, fons 0.5 + arche 1.9 read 34
+to 44% fewer input tokens per question and cost 8 to 34% less, with the largest cost difference
+at 200 models. In one session of six questions it cost 20% less at 6 models and 33% less at 200.
 It was 1 to 2 seconds slower per question, because Claude Code starts the fons server with each
 session.
 
@@ -199,12 +199,12 @@ session.
 
 The clearest gains were in accuracy and safety. The same Sonnet went from 0/18 to 18/18 once it
 had the definitions, and personal fields stopped reaching it. If you asked me why to use this
-setup, I would point to those two. After the second round, lower token use comes with them in
-every setup I measured.
+setup, I would point to those two. With fons 0.5 and arche 1.9 the agent also read fewer
+tokens in every setup I measured.
 
-Measuring early kept me from making a false claim. If I had published "fons saves tokens" after
-the first build, it would have been wrong. The second round came from that measurement: the
-scripted count showed where the fixed cost was, and I cut it.
+Because I measured early, I did not make a false claim. If I had published "fons saves tokens" after
+the first build, it would have been wrong. The scripted count also showed me where the fixed
+cost was, and that told me what to cut in fons 0.5.
 
 You can check every benchmark result above. The agent runs are in
 [fons/bench/tokens/runs](https://github.com/KooEric/fons/tree/main/bench/tokens/runs), the

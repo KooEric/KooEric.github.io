@@ -56,3 +56,5 @@ Then open the repository and run `/arche:arche`. In Codex, install it with `$ski
 ## With fons and DE Arsenal
 
 With `--fons`, arche matches the SQL tables in a repository to fons sources. Given two arche snapshots, Libra can point to the code change that most likely caused each data difference.
+
+arche also writes `fons-context.json`, a summary of the joins, kept rows and column expressions in the SQL, which `fons mcp --context` hands to an agent at the start of a session. On questions that need the company's definitions, an agent with this context got 18/18 with less than half the input tokens of an agent reading the code itself, and 0/18 without it. Libra uses the same runs to name a filter or join whose condition changed. The numbers are on the [fons page](/projects/fons/#with-arche).

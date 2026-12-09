@@ -46,6 +46,8 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 
 스킬이 만드는 결과물은 직접 읽고 고칠 수 있는 YAML 파일이고, `arsenal check`로 실행하지 않고 검증할 수 있습니다. Codex, Cursor, ChatGPT 설정은 [README](https://github.com/KooEric/de-arsenal/blob/main/README.ko.md)에 있습니다.
 
+머지하기 전에 SQL 변경을 확인할 때는 에이전트가 fons 소스에서 `libra diff`를 한 번 호출하면 됩니다. Libra가 두 버전을 웨어하우스 안에서 실행해 건수와 합계를 돌려주고, arche가 찾은 변경 줄을 함께 보여 줍니다. 모델 변경 5건에서 15/15를 맞혔고, 쿼리를 직접 짠 에이전트보다 입력 토큰은 29%, 비용은 32% 적었습니다. 에이전트가 DB에 직접 접근하지도 않았습니다. 자세한 내용은 [fons 페이지](/ko/projects/fons/)에 있습니다.
+
 ## 포함된 도구
 
 각 도구는 따로 설치해서 쓸 수도 있으며, 도구끼리는 Parquet 파일로만 데이터를 주고받습니다.

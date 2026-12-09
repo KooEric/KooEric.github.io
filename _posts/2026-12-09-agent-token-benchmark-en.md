@@ -8,7 +8,7 @@ date: 2026-12-09 14:00:00 +0900
 lang: en
 permalink: /projects/fons/blog/agent-token-benchmark/
 image: /assets/fons/agent-benchmark-en.png
-description: "I built a harness for data agents from an MCP server, a code map, a result diff and an AI gateway, then measured it. Accuracy, safety and change checks improved. Token savings depended on the repository size and the session length."
+description: "I built a harness for data agents from an MCP server, a code map, a result diff and an AI gateway, then measured it. Accuracy, safety and change checks improved, and after a second round of fixes the agent also read 34 to 44% fewer tokens than with a shell."
 ---
 
 I work as a data engineer, and more of the SQL I review now comes from AI agents, and a wrong
@@ -19,8 +19,9 @@ I wrote about one of these, a JOIN that made revenue five times larger and still
 
 I have been building open-source tools around that problem, and I measured them with Claude
 Code. With them, the agent answered definition questions correctly, personal data and runaway
-queries stayed out of its reach, and checking a SQL change cost less. Token savings depended on
-the size of the repository and how many questions one session asked.
+queries stayed out of its reach, and checking a SQL change cost less. Tokens needed two rounds of
+work: the first build saved them only in some setups, and after I cut fons's fixed cost the agent read
+34 to 44% fewer input tokens per question than a shell agent with the code.
 
 ## The harness
 
@@ -140,10 +141,10 @@ Both got everything right. The Libra agent made one `libra diff` call, which ret
 totals and names the condition whose text changed. It used 29% fewer input tokens and cost 32%
 less, and its shell could run only `libra`, `git` and `cat`, so it never touched the database.
 
-## Tokens: it depends
+## Tokens: two rounds
 
-I started this work hoping to write "fons saves tokens". The measurements do not support that as
-a general claim.
+I started this work hoping to write "fons saves tokens". The first round did not support that
+as a general claim.
 
 On 10 plain analytics questions, the first version of fons lost to the shell: 10,897 input
 tokens against 8,699, and 41% more cost. After I made its output shorter:
@@ -156,25 +157,54 @@ tokens against 8,699, and 41% more cost. After I made its output shorter:
 | Redshift stand-in (Postgres), fons | 30/30 | 11,798 | 4 | $0.337 |
 
 fons used fewer tokens, but on the local file it still cost 9% more, because Claude Code writes
-the schema fons sends at the start to the prompt cache. On the warehouse stand-in the cost is the same.
+the schema fons sends at the start to the prompt cache.
 
-There is also a fixed cost. fons's tool definitions and instructions add about 2,200 tokens to
-each session, by a scripted count on the Trino setup. If every question opens a new session, as
-in my benchmark, a small repository pays that each time. The same count at 200 models showed
-fons + arche using 66% fewer tokens than reading the code when six questions share one session,
-and 24% more when each question gets its own session. The real agent runs at 200 models above
-came out lower for fons, so the scripted count and the agent runs do not fully agree yet. My
-reading is that tokens go down when the repository is large and one session asks several
-questions, and can go up for one-off questions on a small repository.
+On the separate machine I counted tokens with a script and found a fixed cost. fons 0.4 sent about 2,200
+tokens of tool definitions, instructions and model names with every session. At 200 models,
+fons + arche came out 66% below reading the code when six questions shared one session, and 24%
+above it when each question opened its own.
+
+I cut that cost in fons 0.5 and arche 1.9. The tool definitions went from 3,900 to 2,100
+characters. A large repository now gets one line in the instructions instead of a list of model
+names, and the agent fetches the one or two definitions a question needs. The `definitions`
+search returns up to three close matches, so a search for "net revenue" finds the net revenue
+model without every `revenue_by_*` report.
+
+I measured the result with real agent runs on public TPC-H data (scale factor 0.1) and six
+questions that each depend on a rule in the code: net revenue leaves out returned items, a repeat
+buyer has 20 or more orders in a `HAVING`, a late delivery counts truck and rail only. Input
+tokens are billed tokens (fresh, cache write and cache read), median per question. Cost covers
+the six questions. "New session" opens one per question, 3 runs; "one session" asks all six in a
+row, 2 runs.
+
+| models | access | new session: input, turns, cost | one session: input, cost |
+|---|---|---|---|
+| 6 | shell + code | 11,298, 4, $0.058 | 13,163, $0.037 |
+| 6 | fons 0.4 + arche 1.8 | 7,856, 2, $0.066 | 9,612, $0.029 |
+| 6 | fons 0.5 + arche 1.9 | 6,655, 2, $0.053 | 9,023, $0.029 |
+| 40 | shell + code | 12,249, 4, $0.067 | 13,609, $0.038 |
+| 40 | fons 0.4 + arche 1.8 | 11,799, 3, $0.069 | 15,277, $0.039 |
+| 40 | fons 0.5 + arche 1.9 | 8,040, 3, $0.054 | 12,137, $0.035 |
+| 200 | shell + code | 14,365, 4, $0.075 | 22,485, $0.051 |
+| 200 | fons 0.4 + arche 1.8 | 12,622, 3, $0.066 | 15,492, $0.038 |
+| 200 | fons 0.5 + arche 1.9 | 8,048, 3, $0.050 | 11,744, $0.034 |
+
+All three setups answered every question correctly in every run. Against the shell agent, fons 0.5 + arche 1.9 read 34
+to 44% fewer input tokens per question and cost 8 to 34% less, with the largest cost difference
+at 200 models. In one session of six questions it cost 20% less at 6 models and 33% less at 200.
+It was 1 to 2 seconds slower per question, because Claude Code starts the fons server with each
+session.
 
 ## What I took from this
 
 The clearest gains were in accuracy and safety. The same Sonnet went from 0/18 to 18/18 once it
 had the definitions, and personal fields stopped reaching it. If you asked me why to use this
-setup, I would point to those two. Lower cost comes with it in some cases.
+setup, I would point to those two. With fons 0.5 and arche 1.9 the agent also read fewer
+tokens in every setup I measured.
 
-Measuring early kept me from making a false claim. If I had published "fons saves tokens" after
-the first build, it would have been wrong, and it would still be wrong as a general statement.
+Because I measured early, I did not make a false claim. If I had published "fons saves tokens" after
+the first build, it would have been wrong. The scripted count also showed me where the fixed
+cost was, and that told me what to cut in fons 0.5.
 
 You can check every benchmark result above. The agent runs are in
 [fons/bench/tokens/runs](https://github.com/KooEric/fons/tree/main/bench/tokens/runs), the
@@ -189,14 +219,17 @@ gateway keeps a log entry for every model call, and fons keeps an audit record o
   are single runs.
 - The agent tests used one model and 2 to 3 runs per question. Treat small gaps such as 29/30
   against 30/30 as noise.
+- The TPC-H runs used a local SQLite copy. A real warehouse adds network time to both arms.
 
 ## Next
 
 The next step is to send the agent runs through the gateway too, so they land in the same
-scorecard as the model evals, and to measure tokens in sessions that ask several questions,
-which is closer to how people use an agent.
+scorecard as the model evals, and to repeat the TPC-H runs against a real Redshift and Trino.
+fons 0.5 also fixes a bug the separate machine hit: a Redshift cluster that reports
+`standard_conforming_strings=off` refused every fons query, and fons now switches to the
+extended protocol there.
 
-Everything here is in fons v0.4.0, arche v1.8.0 and DE Arsenal v1.4.0:
+Everything here is in fons v0.5.0, arche v1.9.0 and DE Arsenal v1.4.0:
 
 ```bash
 brew tap KooEric/fons https://github.com/KooEric/fons

@@ -72,6 +72,8 @@ Some questions need the company's definitions: "net revenue" or "active customer
 
 With the context the agent answered with one query, using 54% fewer input tokens and costing 29% less than the shell agent, which first had to search and read the models. Without it, fons alone got every answer wrong, because nothing told it the definitions. The sample code is four small files; a larger repository costs the shell agent more to read.
 
+In fons 0.5 and arche 1.9 I cut the fixed cost each session pays: shorter tool definitions, one line of context for a large repository, and definitions fetched when a question needs them. On public TPC-H data with 6, 40 and 200 models, fons + arche read 34 to 44% fewer input tokens per question than a shell agent with the code, cost 8 to 34% less, and answered every question correctly. The full table is in [the benchmark post](/projects/fons/blog/agent-token-benchmark/).
+
 ### Checking a change with Libra
 
 Libra, in [de-arsenal](/projects/de-arsenal/), runs the old and new version of a SQL model inside the warehouse and returns only counts and totals. It can read a fons source, and with arche runs of both commits it names the line that likely caused each difference, for example a filter whose condition changed. We gave the agent a repository whose last commit changes one model and asked what the change does to the result: row counts, or how much a total moves and how many rows change. There were five changes, including one refactor that changes nothing, and three runs each.

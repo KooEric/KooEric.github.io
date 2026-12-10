@@ -23,6 +23,7 @@
 <noscript><link rel="stylesheet" href="{{ fonts }}"></noscript>
 <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
 {%- feed_meta %}
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/rss.xml' | absolute_url }}">
 {%- include structured-data.html %}
 </head>
 <body>

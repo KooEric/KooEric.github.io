@@ -8,6 +8,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-redirect-from
+  - jekyll-sitemap
 minima:
   social_links:
     github: KooEric

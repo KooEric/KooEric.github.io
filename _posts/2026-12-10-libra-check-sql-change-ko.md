@@ -67,7 +67,7 @@ DE Arsenal 저장소는 GitHub Action으로도 쓸 수 있습니다. PR이 바�
 `changed_rows>0`을 걸면 됩니다.
 
 에이전트는 `--format json`으로 같은 결과를 읽습니다.
-[에이전트 벤치마크](/ko/projects/fons/blog/agent-token-benchmark/)에서 `libra`, `git`, `cat`만
+[에이전트 벤치마크](/ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/)에서 `libra`, `git`, `cat`만
 실행할 수 있는 에이전트가 모델 변경 15개를 모두 맞게 설명했고, `sqlite3`와 `git`을 쓴 에이전트보다
 입력 토큰은 29%, 비용은 32% 적게 들었습니다. 제 앱의 데이터에서는 실제 리포트 변경 세 가지를 9번
 모두 맞게 확인했고, 비용은 $0.26으로 셸 에이전트의 $0.41보다 낮았습니다. 이 에이전트는 DB에 직접

@@ -69,7 +69,7 @@ request changes and posts the report as a comment, which later pushes edit in pl
 repeats rows, or `changed_rows>0` for a refactor that should change nothing.
 
 An agent reads the same report with `--format json`. In the
-[agent benchmark](/projects/fons/blog/agent-token-benchmark/), an agent that could run only
+[agent benchmark](/projects/fons/blog/ai-agent-accuracy-safety-tokens/), an agent that could run only
 `libra`, `git` and `cat` explained 15 of 15 model changes correctly, with 29% fewer input tokens
 and 32% lower cost than an agent with `sqlite3` and `git`. On my own app's data it checked three
 real report changes 9 of 9 times, at $0.26 against the shell agent's $0.41, without touching

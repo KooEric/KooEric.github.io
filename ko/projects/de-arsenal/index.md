@@ -3,7 +3,7 @@ layout: project
 project: de-arsenal
 lang: ko
 alt: /projects/de-arsenal/
-title: DE Arsenal
+title: "DE Arsenal: 이어서 실행되는 데이터 파이프라인과 SQL 결과 비교"
 image: /assets/icons/de-arsenal-card-ko.png
 description: "DE Arsenal은 중간에 멈춰도 이어서 실행되는 데이터 파이프라인으로, AI가 바꾼 SQL의 결과까지 게시 전에 확인할 수 있습니다."
 ---
@@ -36,7 +36,7 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 ## 에이전트에게 맡기기
 
 <figure class="gif">
-  <img src="/assets/gifs/agent-excel-merge-ko.gif" alt="de-arsenal 플러그인을 붙인 Claude Code에 cp949 직원 CSV 세 개를 합치고 사번 중복을 빼 달라고 한 화면: 파일을 프로파일하고 UTF-8 사본을 만든 뒤 480행에서 400건, 사번 앞자리 0 유지를 보고">
+  <img loading="lazy" src="/assets/gifs/agent-excel-merge-ko.gif" alt="de-arsenal 플러그인을 붙인 Claude Code에 cp949 직원 CSV 세 개를 합치고 사번 중복을 빼 달라고 한 화면: 파일을 프로파일하고 UTF-8 사본을 만든 뒤 480행에서 400건, 사번 앞자리 0 유지를 보고">
   <figcaption>파일 세 개를 합치고 중복을 빼 달라고 하면, 에이전트가 파일을 분석하고 결과를 미리 보여 준 뒤 행 수를 보고합니다.</figcaption>
 </figure>
 

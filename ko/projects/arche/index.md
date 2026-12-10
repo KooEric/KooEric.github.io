@@ -3,7 +3,7 @@ layout: project
 project: arche
 lang: ko
 alt: /projects/arche/
-title: arche
+title: "arche: PR이 영향을 주는 SQL 컬럼과 파일을 머지 전에 확인"
 image: /assets/icons/arche-card-ko.png
 description: "arche는 PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남겨, 머지 전에 무엇을 확인할지 알려 줍니다."
 ---
@@ -43,7 +43,7 @@ jobs:
 ## 처음 보는 코드베이스 파악하기
 
 <figure class="gif">
-  <img src="/assets/gifs/arche-map-ko.gif" alt="arche 코드 지도 데모: 레포 개요, 핵심 파일, 의존성 맵, 화면 컨트롤에서 app.js 줄로, mart.revenue 컬럼 리니지, 근거 app.js:4-8을 실제 코드와 맞춰 보는 장면">
+  <img loading="lazy" src="/assets/gifs/arche-map-ko.gif" alt="arche 코드 지도 데모: 레포 개요, 핵심 파일, 의존성 맵, 화면 컨트롤에서 app.js 줄로, mart.revenue 컬럼 리니지, 근거 app.js:4-8을 실제 코드와 맞춰 보는 장면">
   <figcaption>리포트에는 핵심 파일, 의존성, 화면별 담당 코드, 컬럼 리니지가 담기고, 각 내용에 소스 줄 링크가 붙습니다.</figcaption>
 </figure>
 

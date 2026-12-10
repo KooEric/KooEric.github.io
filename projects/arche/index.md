@@ -3,7 +3,7 @@ layout: project
 project: arche
 lang: en
 alt: /ko/projects/arche/
-title: arche
+title: "arche: see which SQL columns a pull request affects"
 image: /assets/icons/arche-card-en.png
 description: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, so reviewers know what to check before merging."
 ---
@@ -41,7 +41,7 @@ jobs:
 ## Read an unfamiliar codebase
 
 <figure class="gif">
-  <img src="/assets/gifs/arche-map-en.gif" alt="arche codebase map demo: repository overview, key files, dependency map, a screen control linked to lines in app.js, mart.revenue column lineage, and the evidence app.js:4-8 matched against the real code.">
+  <img loading="lazy" src="/assets/gifs/arche-map-en.gif" alt="arche codebase map demo: repository overview, key files, dependency map, a screen control linked to lines in app.js, mart.revenue column lineage, and the evidence app.js:4-8 matched against the real code.">
   <figcaption>The report covers key files, dependencies, which code handles each screen, and column lineage. Each finding links to a source line.</figcaption>
 </figure>
 

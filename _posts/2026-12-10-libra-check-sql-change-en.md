@@ -24,7 +24,7 @@ duplicate keys and no empty keys, so a row-count test and a uniqueness test both
 went from 10.80 billion to 11.20 billion, because returned line items now count as sales.
 
 <figure>
-<img src="/assets/gifs/libra-diff.gif" alt="A terminal runs git diff, which shows one removed filter line, then libra diff, which reports the same row count, 4,402 rows with changed values, revenue up by 393,546,450.91, and the removed filter on line 9 as the likely cause.">
+<img src="/assets/gifs/libra-diff.gif" width="1000" height="470" alt="A terminal runs git diff, which shows one removed filter line, then libra diff, which reports the same row count, 4,402 rows with changed values, revenue up by 393,546,450.91, and the removed filter on line 9 as the likely cause.">
 <figcaption>A real run of <code>libra diff</code> on TPC-H, with arche runs of both commits.</figcaption>
 </figure>
 

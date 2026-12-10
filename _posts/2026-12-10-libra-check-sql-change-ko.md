@@ -24,7 +24,7 @@ SQL은 그대로 실행됩니다. TPC-H(스케일 0.1)에서 이 모델의 고�
 항목까지 매출로 잡히면서 매출이 108.0억에서 112.0억으로 늘었습니다.
 
 <figure>
-<img src="/assets/gifs/libra-diff.gif" alt="터미널에서 git diff로 필터 한 줄이 지워진 것을 보고, libra diff를 실행하면 행 수는 같고 4,402행의 값이 바뀌었으며 매출이 393,546,450.91 늘었고, 원인으로 9번 줄의 지워진 필터를 짚는 화면.">
+<img src="/assets/gifs/libra-diff.gif" width="1000" height="470" alt="터미널에서 git diff로 필터 한 줄이 지워진 것을 보고, libra diff를 실행하면 행 수는 같고 4,402행의 값이 바뀌었으며 매출이 393,546,450.91 늘었고, 원인으로 9번 줄의 지워진 필터를 짚는 화면.">
 <figcaption>TPC-H에서 두 커밋의 arche 결과와 함께 <code>libra diff</code>를 실제로 실행한 화면입니다.</figcaption>
 </figure>
 

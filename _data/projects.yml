@@ -28,6 +28,8 @@ tools:
       - { label: GitHub, url: "https://github.com/KooEric/fons" }
       - { label: Releases, ko: 릴리스, url: "https://github.com/KooEric/fons/releases" }
       - { label: MCP, url: "https://github.com/KooEric/fons/blob/main/docs/mcp.md" }
+    # Used for the SoftwareApplication JSON-LD on the project pages.
+    app: { category: DeveloperApplication, os: "macOS, Linux", repo: "https://github.com/KooEric/fons", download: "https://github.com/KooEric/fons/releases", language: Go }
 
   - id: de-arsenal
     name: DE Arsenal
@@ -43,6 +45,7 @@ tools:
       - { label: GitHub, url: "https://github.com/KooEric/de-arsenal" }
       - { label: PyPI, url: "https://pypi.org/project/de-arsenal/" }
       - { label: Libra demo, ko: Libra 예시, url: "https://github.com/KooEric/libra-demo/pull/1" }
+    app: { category: DeveloperApplication, os: "macOS, Linux, Windows", repo: "https://github.com/KooEric/de-arsenal", download: "https://pypi.org/project/de-arsenal/", language: Python }
 
   - id: arche
     name: arche
@@ -60,3 +63,4 @@ tools:
       - { label: GitHub, url: "https://github.com/KooEric/arche" }
       - { label: Example reports, ko: 예시 리포트, url: "https://kooeric.github.io/arche/" }
       - { label: Marketplace, ko: 마켓플레이스, url: "https://github.com/marketplace/actions/arche-pr-impact" }
+    app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/KooEric/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }

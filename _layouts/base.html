@@ -9,13 +9,21 @@
 <meta name="naver-site-verification" content="9510f13e017457e177bc0b8e489163a0b8410219">
 <meta name="google-site-verification" content="36gT1i-OWH9NnV9EIegTrTmYwF2tWHA2YqgmxmlelHc">
 {%- if page.alt %}
-<link rel="alternate" hreflang="{% if lang == 'ko' %}en{% else %}ko{% endif %}" href="{{ page.alt | absolute_url }}">
+{%- if lang == "ko" %}{% assign en_url = page.alt %}{% assign ko_url = page.url %}{% else %}{% assign en_url = page.url %}{% assign ko_url = page.alt %}{% endif %}
+<link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+<link rel="alternate" hreflang="ko" href="{{ ko_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
 {%- endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+{%- comment %} Load the web fonts without blocking the first paint; text shows in the fallback font until they arrive. {% endcomment %}
+{%- capture fonts %}https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap{% endcapture %}
+<link rel="preload" as="style" href="{{ fonts }}">
+<link rel="stylesheet" href="{{ fonts }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ fonts }}"></noscript>
 <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
 {%- feed_meta %}
+{%- include structured-data.html %}
 </head>
 <body>
 <header class="top">

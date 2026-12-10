@@ -1,7 +1,19 @@
 title: KooEric
 description: Notes on data pipelines, DuckDB and agents that edit SQL.
 url: https://kooeric.github.io
-author: KooEric
+author:
+  name: KooEric
+  url: https://github.com/KooEric
+locale: en_US
+social:
+  name: KooEric
+  links:
+    - https://github.com/KooEric
+defaults:
+  - scope: { path: "ko" }
+    values: { locale: ko_KR }
+  - scope: { path: "_posts/*-ko.md" }
+    values: { locale: ko_KR }
 timezone: Asia/Seoul
 theme: minima
 plugins:

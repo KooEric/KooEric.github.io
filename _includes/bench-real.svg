@@ -1,0 +1,20 @@
+{%- assign ko = false -%}{%- if include.lang == "ko" -%}{%- assign ko = true -%}{%- endif -%}
+<svg class="bench" viewBox="0 0 445 284" role="img" aria-labelledby="real-t real-d" style="width:100%;max-width:560px;height:auto;font-family:var(--sans);">
+  <title id="real-t">{% if ko %}실제 앱 데이터: 질문 하나에 쓴 입력 토큰{% else %}Real app data: input tokens per question{% endif %}</title>
+  <desc id="real-d">{% if ko %}질문 8개를 3회씩. 셸과 분석 코드: 입력 토큰 중앙값 61.5k, 24/24 정답, 비용 $2.42. fons와 정책만, 코드 없음: 43.4k, 0/24, $1.88. fons와 arche: 13.4k, 24/24, $0.67.{% else %}8 questions, 3 runs each. Shell and analytics code: median 61.5k input tokens, 24/24 correct, $2.42. fons and policy with no code: 43.4k, 0/24, $1.88. fons and arche: 13.4k, 24/24, $0.67.{% endif %}</desc>
+  <g font-size="15">
+    <text x="0" y="18" fill="#566372">{% if ko %}질문 하나에 쓴 입력 토큰 중앙값, 질문 8개 × 3회{% else %}Median input tokens per question, 8 questions × 3 runs{% endif %}</text>
+    <text x="0" y="56" font-weight="600" fill="#15202b">{% if ko %}셸 + 분석 코드{% else %}shell + analytics code{% endif %}</text>
+    <rect x="0" y="64" width="300" height="22" rx="3" fill="#a9b4c0"/>
+    <text x="308" y="81" fill="#15202b">61.5k</text>
+    <text x="0" y="106" fill="#566372">{% if ko %}정답 24/24 · 비용 $2.42{% else %}24/24 correct · $2.42{% endif %}</text>
+    <text x="0" y="142" font-weight="600" fill="#15202b">{% if ko %}fons + 정책, 코드 없음{% else %}fons + policy, no code{% endif %}</text>
+    <rect x="0" y="150" width="212" height="22" rx="3" fill="#9dbbe3"/>
+    <text x="220" y="167" fill="#15202b">43.4k</text>
+    <text x="0" y="192" fill="#566372">{% if ko %}정답 0/24 · 비용 $1.88{% else %}0/24 correct · $1.88{% endif %}</text>
+    <text x="0" y="228" font-weight="600" fill="#15202b">{% if ko %}fons + arche{% else %}fons + arche{% endif %}</text>
+    <rect x="0" y="236" width="65" height="22" rx="3" fill="#2f6fc2"/>
+    <text x="73" y="253" fill="#15202b">13.4k</text>
+    <text x="0" y="278" fill="#566372">{% if ko %}정답 24/24 · 비용 $0.67{% else %}24/24 correct · $0.67{% endif %}</text>
+  </g>
+</svg>

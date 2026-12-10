@@ -3,7 +3,7 @@ layout: project
 project: de-arsenal
 lang: en
 alt: /ko/projects/de-arsenal/
-title: DE Arsenal
+title: "DE Arsenal: resumable data pipelines and SQL result diffs"
 image: /assets/icons/de-arsenal-card-en.png
 description: "DE Arsenal runs data pipelines that resume after a crash and shows what a change would publish, including results of SQL an AI changed."
 ---
@@ -36,7 +36,7 @@ To run it without installing, put `uvx --from de-arsenal` in front of each comma
 ## Ask an agent to do it
 
 <figure class="gif">
-  <img src="/assets/gifs/agent-excel-merge-en.gif" alt="Claude Code with the de-arsenal plugin, asked to merge three employee CSVs and drop duplicate IDs: it profiles the files, writes UTF-8 copies, previews and publishes, and reports 480 rows to 400 with leading zeros kept.">
+  <img loading="lazy" src="/assets/gifs/agent-excel-merge-en.gif" alt="Claude Code with the de-arsenal plugin, asked to merge three employee CSVs and drop duplicate IDs: it profiles the files, writes UTF-8 copies, previews and publishes, and reports 480 rows to 400 with leading zeros kept.">
   <figcaption>Asked to combine three files and remove duplicates, the agent profiles the files, previews the result and reports the row counts.</figcaption>
 </figure>
 

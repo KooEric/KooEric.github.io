@@ -15,4 +15,17 @@ layout: base
   <div class="prose">
 {{ content }}
   </div>
+  {%- if page.project %}
+  {%- assign t = site.data.projects.tools | where: "id", page.project | first %}
+  {%- assign more = site.posts | where: "project", page.project | where: "lang", lang %}
+  <section class="posts related">
+    <h2>{% if lang == "ko" %}{{ t.name }}의 다른 글{% else %}More on {{ t.name }}{% endif %}</h2>
+    <ul>
+      {%- for post in more %}{% unless post.url == page.url %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.date | date: "%Y-%m-%d" }}</span></li>
+      {%- endunless %}{% endfor %}
+      <li><a href="{{ pre | append: '/projects/' | append: page.project | append: '/' | relative_url }}">{% if lang == "ko" %}{{ t.name }} 소개와 설치 방법{% else %}What {{ t.name }} is and how to install it{% endif %}</a></li>
+    </ul>
+  </section>
+  {%- endif %}
 </article>

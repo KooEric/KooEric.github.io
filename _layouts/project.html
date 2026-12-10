@@ -6,6 +6,7 @@ layout: base
 {%- assign t = site.data.projects.tools | where: "id", page.project | first -%}
 <article class="doc doc-{{ page.project }}">
   <header class="doc-head">
+    <img class="doc-icon" src="{{ '/assets/icons/' | append: page.project | append: '.svg' | relative_url }}" width="72" height="72" alt="">
     <p class="doc-project doc-project-{{ page.project }}">{{ t.role[lang] }}</p>
     <h1>{{ t.name }}</h1>
     <p class="doc-dek">{{ t.tagline[lang] }}</p>

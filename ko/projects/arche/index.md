@@ -4,6 +4,7 @@ project: arche
 lang: ko
 alt: /projects/arche/
 title: arche
+image: /assets/icons/arche-card-ko.png
 description: "arche는 PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남겨, 머지 전에 무엇을 확인할지 알려 줍니다."
 ---
 

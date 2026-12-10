@@ -22,6 +22,7 @@ layout: base
     {%- for t in d.tools %}
     <article class="tool tool-{{ t.id }}" id="{{ t.id }}">
       <div class="tool-name">
+        <img class="tool-icon" src="{{ '/assets/icons/' | append: t.id | append: '.svg' | relative_url }}" width="56" height="56" alt="">
         <h3><a href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}">{{ t.name }}</a></h3>
         <p>{{ t.role[lang] }}</p>
       </div>

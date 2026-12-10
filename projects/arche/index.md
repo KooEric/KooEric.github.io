@@ -4,6 +4,7 @@ project: arche
 lang: en
 alt: /ko/projects/arche/
 title: arche
+image: /assets/icons/arche-card-en.png
 description: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, so reviewers know what to check before merging."
 ---
 

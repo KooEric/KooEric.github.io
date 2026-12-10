@@ -129,7 +129,8 @@ The same copy tested the other two parts:
   the provider id column.
 - Verification. Three changes to the app's real report SQL (the mature window from 7 to 14 days,
   the test-account session window from 15 to 60 minutes, excluding the sign-up day from cohorts),
-  3 runs each. Both the shell agent and the Libra agent got 9/9. Libra cost $0.26 against the
+  3 runs each. Both the shell agent and the Libra agent
+  ([what Libra is](/projects/de-arsenal/blog/libra-check-sql-change/)) got 9/9. Libra cost $0.26 against the
   shell's $0.41.
 
 ## Accuracy: the agent needs the definitions
@@ -177,7 +178,11 @@ warehouse load.
 
 ## Verification: checking a change before merge
 
-Each run got a git repository whose newest commit changes one model: a wider filter, a moved
+Libra, part of DE Arsenal, runs the old and new version of a SQL model in the same database and
+returns only counts and totals. How it works, with a recording of a real run, is in
+[its own post](/projects/de-arsenal/blog/libra-check-sql-change/).
+
+In this test, each run got a git repository whose newest commit changes one model: a wider filter, a moved
 date, a new margin formula, a removed filter, and one refactor that changes nothing. The agent
 had to say what the change does to the result.
 

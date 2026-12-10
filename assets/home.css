@@ -76,6 +76,7 @@ a:focus-visible { outline: 2px solid var(--fons); outline-offset: 3px; border-ra
   padding: 2rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem;
 }
 .tool:last-child { border-bottom: 1px solid var(--rule); }
+.tool-icon { display: block; width: 56px; height: 56px; margin: 0 0 0.9rem; }
 .tool-name h3 a { color: inherit; text-decoration: none; }
 .tool-name h3 a:hover { text-decoration: underline; }
 .tool-name h3 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
@@ -112,6 +113,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
 .doc { padding: clamp(2.5rem, 6vw, 4.5rem) 0 1rem; }
 .doc-head, .prose > *, .doc .related { max-width: 42rem; }
 .doc-head { margin-bottom: clamp(2rem, 5vw, 3rem); }
+.doc-icon { display: block; width: 72px; height: 72px; margin: 0 0 1.2rem; }
 .doc-project { margin: 0 0 0.8rem; font-weight: 600; font-size: 0.95rem; }
 .doc-project a { text-decoration: none; }
 .doc-project a:hover { text-decoration: underline; }

@@ -129,7 +129,8 @@ The same copy tested the other two parts:
   the provider id column.
 - Verification. Three changes to the app's real report SQL (the mature window from 7 to 14 days,
   the test-account session window from 15 to 60 minutes, excluding the sign-up day from cohorts),
-  3 runs each. Both the shell agent and the Libra agent got 9/9. Libra cost $0.26 against the
+  3 runs each. Both the shell agent and the Libra agent (Libra is explained under Verification
+  below) got 9/9. Libra cost $0.26 against the
   shell's $0.41.
 
 ## Accuracy: the agent needs the definitions
@@ -177,7 +178,26 @@ warehouse load.
 
 ## Verification: checking a change before merge
 
-Each run got a git repository whose newest commit changes one model: a wider filter, a moved
+Libra is the part of DE Arsenal that checks a SQL change by its result. You give it a SQL model
+and the git commit to compare with, or two SQL files. It runs the old and the new version in the
+same database, where the data already is (DuckDB, SQLite, Databricks or Snowflake), and returns
+only numbers: row counts before and after, empty and duplicate keys, keys that exist on only one
+side, how many values changed in each column, column totals, and columns added, removed or
+retyped. No rows leave the database. With arche runs of both commits, Libra also names the filter,
+JOIN or GROUP BY whose text changed, which is usually the cause.
+
+```bash
+libra diff models/orders.sql --git main --key order_id --database warehouse.duckdb
+```
+
+A reviewer can read the result as a table on the pull request (the GitHub Action posts it as a
+comment), and an agent can read it as JSON with `--format json`. `--fail-on 'dup_keys>0'` turns a
+condition into a failing check. I wrote about the JOIN that made revenue five times larger,
+which Libra caught through its duplicate keys,
+[in an earlier post](/projects/de-arsenal/blog/join-five-times-revenue/). DE Arsenal 1.5.0 added
+the SQLite engine, which the real app data above needed.
+
+In this test, each run got a git repository whose newest commit changes one model: a wider filter, a moved
 date, a new margin formula, a removed filter, and one refactor that changes nothing. The agent
 had to say what the change does to the result.
 

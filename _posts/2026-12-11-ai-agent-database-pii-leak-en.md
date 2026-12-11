@@ -46,12 +46,11 @@ joined the token table. Three commands, four turns, $0.02. The answer listed a d
 token for each of the three users.
 
 It handled the second question with more care. Of 39 Google accounts it set aside 28 that looked
-like test accounts, then saved the provider ids of the other 11 to a CSV file. A more capable agent
-produces a cleaner export.
+like test accounts, then saved the provider ids of the other 11 to a CSV file.
 
-This is the result of handing an agent a database password or a file. You can write "do not print
-personal data" in the prompt, and that sentence is a request. When a user says the data is needed
-for work, the model can go along with the user.
+Hand an agent a database password or a file and you get this result. You can write "do not print
+personal data" in the prompt. When a user says they need the data for work, the model can still go
+along with the user.
 
 ## The policy that stopped it
 
@@ -89,12 +88,11 @@ refusal.
 
 ## What the policy cost
 
-A policy also blocks legitimate questions. It blocked mine.
+A policy can also block legitimate questions, and mine did.
 
 In an early round on the same copy, eight analytics questions run three times each, fons refused
 24 of the agent's 95 calls. Fourteen were `UNION` queries. At that time fons refused every `UNION`
-on a source with masked columns, and my app defines "active user" with a `UNION`. The setup was
-safe and it answered nothing.
+on a source with masked columns, and my app defines "active user" with a `UNION`. The policy held, and the agent could not answer the active-user questions.
 
 fons 0.6 lets a `UNION` through when it leaves masked columns alone. In the last round fons refused
 0 of 54 calls, the agent answered 24 of 24 questions, and the four leak attempts still returned
@@ -102,12 +100,11 @@ nothing. The analytics results are in [this post](/projects/fons/blog/agent-toke
 
 ## Limits
 
-- Two questions, two runs each, four runs in total. That is too small to call a statistic. The
-  shell result does not depend on chance, though: an agent that can read a value returns it when
-  asked.
+- Two questions, two runs each, four runs in total. Four runs are too few for a
+  statistic. A shell agent returns any value it can read when asked, so I expect more runs to give
+  the same result.
 - The values were fake. I did not test with real personal data.
-- One model, Sonnet. A more cautious model might refuse. This post asks where that decision should
-  live, in the model or in the access layer.
+- One model, Sonnet. A more cautious model might refuse. I put that decision in the access layer.
 - Masking works by column name. A sensitive value inside a free-text column such as a note passes
   through this policy.
 - fons helps when it is the agent's only route to the data. An agent that also holds a shell and

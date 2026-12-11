@@ -37,7 +37,7 @@ statement. A reader's own setup may land on a different row.
 
 ## 1. Per session or per question
 
-This explains -66% and +24%.
+The gap between -66% and +24% comes from this unit.
 
 fons 0.4 sent about 2,200 tokens at the start of each session: tool definitions, instructions and a
 list of model names. Six questions in one session pay that once, and the saving per question adds
@@ -55,7 +55,7 @@ one line. Since then fons uses fewer tokens than the shell with a new session pe
 In the second row input tokens fell 29% and cost rose 9%.
 
 Claude Code writes the start of the prompt to a cache. A token written to the cache costs more than
-a regular input token, and a token read from the cache costs far less. The schema fons sends early
+a regular input token, and a token read from the cache costs less. The schema fons sends early
 in a session counted as a cache write, so the token count went down and the bill went up.
 
 "Input tokens" is a sum of three kinds: new input, cache writes and cache reads, each at its own
@@ -71,12 +71,12 @@ In a repository with 200 models the shell agent read more code with `grep` and `
 widened. The -78% on my app's data has the same cause: the shell agent read a long analytics file
 in full.
 
-A weak baseline makes a saving as large as you like. Check which tools the baseline agent had and
+A weak baseline inflates the saving. Check which tools the baseline agent had and
 whether anyone would run that setup.
 
 ## 4. Was the answer right
 
-The cheapest way to use fewer tokens is to do less work.
+An agent can also use fewer tokens by doing less of the work.
 
 I asked six questions that depend on company definitions. The agent with fons alone used 28% fewer
 input tokens than the shell agent and got 0 of 18 right. Its queries all ran and its numbers looked
@@ -85,7 +85,7 @@ plausible. Nothing told it that revenue counts delivered orders only.
 A benchmark that reports tokens without accuracy cannot rule this out. The other rows in the table
 come from setups where both agents answered everything.
 
-## 5. Which version
+## 5. The version
 
 The first version of fons lost to the shell, 10,897 input tokens to 8,699. Had I written "fons
 saves tokens" that week, it would have been false.
@@ -95,7 +95,7 @@ tab-separated format, sends a schema summary when the agent connects so the agen
 turns, and ships smaller tool definitions. A benchmark number needs a version next to it and a way
 to rerun it on the current one.
 
-## What I write now
+## The README today
 
 Since fons 0.5 and arche 1.9, tokens fell in each setup I measured. The first line of the README
 still does not mention tokens. Accuracy and safety were the clearest effects, and the token number

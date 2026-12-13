@@ -24,8 +24,8 @@ tools:
       en: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
       ko: "PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
     install: |-
-      /plugin marketplace add Meerkatia/arche
-      /plugin install arche@arche
+      /plugin marketplace add Meerkatia/skills
+      /plugin install arche@meerkatia
     links:
       - { label: GitHub, url: "https://github.com/Meerkatia/arche" }
       - { label: Example reports, ko: 예시 리포트, url: "https://meerkatia.github.io/arche/" }

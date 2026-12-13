@@ -41,8 +41,8 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 </figure>
 
 ```text
-/plugin marketplace add Meerkatia/de-arsenal
-/plugin install de-arsenal@de-arsenal
+/plugin marketplace add Meerkatia/skills
+/plugin install de-arsenal@meerkatia
 ```
 
 스킬이 만드는 결과물은 직접 읽고 고칠 수 있는 YAML 파일이고, `arsenal check`로 실행하지 않고 검증할 수 있습니다. Codex, Cursor, ChatGPT 설정은 [README](https://github.com/Meerkatia/de-arsenal/blob/main/README.ko.md)에 있습니다.

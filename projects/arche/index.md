@@ -48,8 +48,8 @@ jobs:
 arche also works as an Agent Skill. It scans a repository and writes an offline HTML report on key files, dependencies, feature flows and column lineage, with a source line for each finding. It needs Python 3.9 or later.
 
 ```text
-/plugin marketplace add Meerkatia/arche
-/plugin install arche@arche
+/plugin marketplace add Meerkatia/skills
+/plugin install arche@meerkatia
 ```
 
 Then open the repository and run `/arche:arche`. In Codex, install it with `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`. The [example reports](https://meerkatia.github.io/arche/) show the output for two sample repositories.

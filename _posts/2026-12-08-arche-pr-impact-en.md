@@ -102,8 +102,8 @@ jobs:
 
   <p>arche started as an Agent Skill for mapping a repository you didn't write: key files, dependencies, feature flows and column lineage, each finding tied to a source line, in an offline HTML report. The PR comment runs the same scan on two commits. You can try the skill in Claude Code with two lines:</p>
 
-<pre><code>/plugin marketplace add Meerkatia/arche
-/plugin install arche@arche</code></pre>
+<pre><code>/plugin marketplace add Meerkatia/skills
+/plugin install arche@meerkatia</code></pre>
 
   <p>The <a href="https://meerkatia.github.io/arche/">example reports</a> show what the skill produces on two small sample repositories.</p>
 

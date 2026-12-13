@@ -5,7 +5,7 @@ layout: base
 {%- assign d = site.data.projects -%}
 {%- if lang == "ko" %}{% assign pre = "/ko" %}{% else %}{% assign pre = "" %}{% endif -%}
 <section class="hero">
-    <div class="kicker">KooEric · {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
+    <div class="kicker">Meerkatia · {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
     <p>{{ d.intro[lang] }}</p>
     <div class="jump">
@@ -28,9 +28,10 @@ layout: base
   <section class="suite" id="install" aria-labelledby="install-title">
     <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
     <p>{% if lang == "ko" %}Claude Code 대화창에서 첫 명령으로 등록한 뒤 아래에서 원하는 설치 명령만 실행하세요.{% else %}Run the first command in Claude Code. Then run just the install lines you need.{% endif %}</p>
-    <pre class="tool-install"><code>/plugin marketplace add https://github.com/KooEric/KooEric.github.io.git</code></pre>
+    <p>{% if lang == "ko" %}기존 @kooeric 설치는 유지할 수 있습니다. 같은 도구를 중복 설치하지 마세요.{% else %}Existing @kooeric installations still work. Install each tool from one channel only.{% endif %}</p>
+    <pre class="tool-install"><code>/plugin marketplace add Meerkatia/skills</code></pre>
     <ul>{% for t in d.tools %}
-      <li><a href="#{{ t.id }}">{{ t.name }}</a><code>/plugin install {{ t.id }}@kooeric</code></li>
+      <li><a href="#{{ t.id }}">{{ t.name }}</a><code>/plugin install {{ t.id }}@meerkatia</code></li>
     {% endfor %}</ul>
     <p>{% if lang == "ko" %}fons와 DE Arsenal은 별도 CLI가 필요합니다. 아래 도구별 사용법에서 설치하세요. Guardmeerkat은 세션 시작과 설치 후 변경된 스킬을 검사하는 훅을 포함합니다.{% else %}Install the separate fons and DE Arsenal binaries using the instructions below. Guardmeerkat includes hooks that check changed skills at session start and after installs.{% endif %}</p>
   </section>

@@ -41,8 +41,8 @@ To run it without installing, put `uvx --from de-arsenal` in front of each comma
 </figure>
 
 ```text
-/plugin marketplace add Meerkatia/de-arsenal
-/plugin install de-arsenal@de-arsenal
+/plugin marketplace add Meerkatia/skills
+/plugin install de-arsenal@meerkatia
 ```
 
 The skills write plain YAML specs that you can read and edit. `arsenal check` validates them without running anything. Setup for Codex, Cursor and ChatGPT is in the [README](https://github.com/Meerkatia/de-arsenal#describe-it-to-an-agent).

@@ -104,8 +104,8 @@ jobs:
 
   <p>arche는 처음 보는 저장소의 구조를 정리하는 Agent Skill로 시작했습니다. 핵심 파일, 의존성, 기능 흐름, 컬럼 리니지를 오프라인 HTML 리포트로 만들고, 모든 설명에 소스 줄을 붙입니다. PR 댓글은 같은 스캔을 두 커밋에 돌린 결과입니다. Claude Code에서는 다음 두 줄로 설치합니다.</p>
 
-<pre><code>/plugin marketplace add Meerkatia/arche
-/plugin install arche@arche</code></pre>
+<pre><code>/plugin marketplace add Meerkatia/skills
+/plugin install arche@meerkatia</code></pre>
 
   <p>스킬이 만드는 결과물은 <a href="https://meerkatia.github.io/arche/">예제 리포트</a>에서 볼 수 있습니다.</p>
 

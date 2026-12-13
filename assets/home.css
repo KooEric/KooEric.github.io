@@ -215,3 +215,27 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
   .top nav { justify-content: flex-start; gap: 0.3rem .85rem; font-size: .87rem; }
   .top-lang { position: absolute; right: max(1.1rem, 4vw); top: 1.4rem; }
 }
+
+/* KooEric Tools */
+.top-home img { display: block; }
+.top { align-items: center; }
+.jump, .totals { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.jump { margin-top: 1.4rem; font-size: .95rem; font-weight: 600; }
+.jump a:first-child { padding: .65rem 1rem; border-radius: 8px; color: white; background: var(--night); text-decoration: none; }
+.jump a:first-child:hover { background: var(--fons); }
+.suite { margin: 3rem 0; padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid var(--rule); border-radius: 16px; word-break: keep-all; }
+.suite h2 { margin: 0; line-height: 1.35; text-wrap: balance; }
+.suite ul, .totals { padding: 0; list-style: none; }
+.suite ul li { display: flex; flex-wrap: wrap; gap: .4rem 1rem; border-bottom: 1px solid var(--rule); padding: .65rem 0; }
+.suite ul a { width: 10rem; font-weight: 600; }
+.suite code { overflow-wrap: anywhere; }
+.suite pre { white-space: pre-wrap; }
+.totals li { flex: 1 1 11rem; padding: 1rem; color: var(--muted); background: var(--paper); border-radius: 10px; font-size: .95rem; }
+.totals strong { display: block; color: var(--arsenal); font: 500 1.7rem var(--mono); }
+.totals li:first-child strong { color: var(--guard); }
+@media (max-width: 560px) {
+  .top { align-items: flex-start; }
+  .top-lang { top: 1.8rem; }
+  .totals li { display: flex; align-items: center; justify-content: space-between; }
+  .totals strong { font-size: 1.15rem; }
+}

@@ -8,6 +8,10 @@ layout: base
     <div class="kicker">KooEric / {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
     <p>{{ d.intro[lang] }}</p>
+    <div class="jump">
+      <a href="#install">{% if lang == "ko" %}Claude Code에 설치{% else %}Install in Claude Code{% endif %}</a>
+      <a href="#demo">{% if lang == "ko" %}주문 데이터 데모 ↓{% else %}Explore the sales demo ↓{% endif %}</a>
+    </div>
   </section>
 
   <nav class="family" aria-label="{% if lang == 'ko' %}도구 선택{% else %}Choose a tool{% endif %}">
@@ -20,6 +24,16 @@ layout: base
     </a>
     {% endfor %}
   </nav>
+
+  <section class="suite" id="install" aria-labelledby="install-title">
+    <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
+    <p>{% if lang == "ko" %}Claude Code 대화창에서 첫 명령으로 등록한 뒤 아래에서 원하는 설치 명령만 실행하세요.{% else %}Run the first command in Claude Code. Then run just the install lines you need.{% endif %}</p>
+    <pre class="tool-install"><code>/plugin marketplace add https://github.com/KooEric/KooEric.github.io.git</code></pre>
+    <ul>{% for t in d.tools %}
+      <li><a href="#{{ t.id }}">{{ t.name }}</a><code>/plugin install {{ t.id }}@kooeric</code></li>
+    {% endfor %}</ul>
+    <p>{% if lang == "ko" %}fons와 DE Arsenal은 별도 CLI가 필요합니다. 아래 도구별 사용법에서 설치하세요. Guardmeerkat은 세션 시작과 설치 후 변경된 스킬을 검사하는 훅을 포함합니다.{% else %}Install the separate fons and DE Arsenal binaries using the instructions below. Guardmeerkat includes hooks that check changed skills at session start and after installs.{% endif %}</p>
+  </section>
 
   <section class="tools" aria-labelledby="tools-h">
     <h2 id="tools-h">{% if lang == "ko" %}도구별 사용법{% else %}Getting started{% endif %}</h2>
@@ -40,6 +54,18 @@ layout: base
     {%- endfor %}
   </section>
 
+  <section id="demo" class="suite" aria-labelledby="demo-title">
+    <div class="kicker">KooEric Tools / Demo 01</div>
+    <h2 id="demo-title">{% if lang == "ko" %}매출이 왜 17달러 더 나왔을까요?{% else %}Why was revenue $17 too high?{% endif %}</h2>
+    <p>{% if lang == "ko" %}샘플 주문에서 2번 주문이 두 번 들어갔습니다. 같은 SQL을 원본 CSV와 정리한 Parquet에 실행하고 결과를 비교했습니다.{% else %}Order 2 appeared twice in the sample. We ran the same SQL against the original CSV and cleaned Parquet files.{% endif %}</p>
+    <ol class="totals">
+      <li>{% if lang == "ko" %}원본 · 4행{% else %}Raw · 4 rows{% endif %}<strong>$176.49</strong></li>
+      <li>{% if lang == "ko" %}중복 제거 · 3행{% else %}Deduplicated · 3 rows{% endif %}<strong>$159.49</strong></li>
+      <li>{% if lang == "ko" %}재실행 · 3행{% else %}Rerun · 3 rows{% endif %}<strong>$159.49</strong></li>
+    </ol>
+    <p>{% if lang == "ko" %}arche로 보고서 코드와 SQL을 살펴보고, fons로 매출을 집계합니다. DE Arsenal로 주문 ID 중복을 제거한 뒤 두 번 실행해 합계를 검증합니다. 마지막으로 Guardmeerkat으로 보고서 소스와 생성된 HTML을 점검합니다. 이 정적 검사는 운영 환경의 보안을 보장하지 않습니다.{% else %}Map the report code and SQL with arche. Query sales with fons. Deduplicate by order ID with DE Arsenal and verify the total on a second run. Finally, scan the report source and HTML with Guardmeerkat. This static check does not cover a live deployment.{% endif %}</p>
+    <a href="https://github.com/KooEric/KooEric.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %} ↗</a>
+  </section>
   <h2 class="flow-title">{% if lang == "ko" %}세 도구로 SQL 변경 검토하기{% else %}Review a SQL change with three tools{% endif %}</h2>
   <p>{% if lang == "ko" %}arche로 영향받는 컬럼을 찾고, fons로 원본을 조회한 다음 DE Arsenal의 Libra로 변경 전후의 결과를 비교합니다.{% else %}Find affected columns with arche, query the source with fons and compare results with Libra in DE Arsenal.{% endif %}</p>
   <figure class="map">

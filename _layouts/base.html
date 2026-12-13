@@ -28,7 +28,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="top-home" href="{{ home | relative_url }}">KooEric</a>
+  <a class="top-home" href="{{ home | relative_url }}"><img src="{{ '/assets/icons/kooeric.svg' | relative_url }}" alt="KooEric Tools" width="168" height="35"></a>
   <nav aria-label="Site">
     {% for t in site.data.projects.tools %}
     <a href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}"{% if page.project == t.id %} aria-current="page"{% endif %}>{{ t.name }}</a>

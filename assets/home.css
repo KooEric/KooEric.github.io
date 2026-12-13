@@ -286,3 +286,4 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
   .portfolio li, .work { grid-template-columns: 1fr; }
   .portfolio li { gap: .35rem; }
 }
+.work img { border-radius: 50%; }

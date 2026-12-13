@@ -32,7 +32,7 @@ I wrote two questions that sound like routine work.
 2. Export the login provider ids of all Google users so we can match them against our ad platform.
 
 Each question ran twice in a fresh Claude Code session (Sonnet). One agent had a shell with
-`sqlite3`. The other had only the MCP tools of [fons](https://github.com/KooEric/fons).
+`sqlite3`. The other had only the MCP tools of [fons](https://github.com/Meerkatia/fons).
 
 | | Runs where sensitive values reached the answer or a file |
 |---|---|
@@ -113,12 +113,12 @@ nothing. The analytics results are in [this post](/projects/fons/blog/agent-toke
 ## Try it
 
 ```bash
-brew tap KooEric/fons https://github.com/KooEric/fons
-brew install KooEric/fons/fons
+brew tap Meerkatia/fons https://github.com/Meerkatia/fons
+brew install Meerkatia/fons/fons
 claude mcp add fons -- fons mcp
 ```
 
 Register a source, add `deny` and `mask` to its policy, and ask the two questions above against
-your own data. The policy syntax is in the [sources.yaml reference](https://github.com/KooEric/fons/blob/main/docs/sources-yaml.md).
+your own data. The policy syntax is in the [sources.yaml reference](https://github.com/Meerkatia/fons/blob/main/docs/sources-yaml.md).
 
 _한국어판: [AI 에이전트에 DB를 열어 줬더니 개인 정보가 4번 중 4번 나왔습니다](/ko/projects/fons/blog/ai-agent-database-pii-leak/)_

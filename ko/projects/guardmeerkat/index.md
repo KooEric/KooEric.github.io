@@ -1,7 +1,7 @@
 ---
 layout: project
 project: guardmeerkat
-image: /assets/guardmeerkat/icon.png
+image: /assets/meerkatia/guardmeerkat.webp
 lang: ko
 alt: /projects/guardmeerkat/
 title: "Guardmeerkat · 출시 전 앱과 스킬 보안 점검"

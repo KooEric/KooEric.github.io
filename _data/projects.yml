@@ -24,13 +24,13 @@ tools:
       en: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
       ko: "PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
     install: |-
-      /plugin marketplace add KooEric/arche
+      /plugin marketplace add Meerkatia/arche
       /plugin install arche@arche
     links:
-      - { label: GitHub, url: "https://github.com/KooEric/arche" }
-      - { label: Example reports, ko: 예시 리포트, url: "https://kooeric.github.io/arche/" }
+      - { label: GitHub, url: "https://github.com/Meerkatia/arche" }
+      - { label: Example reports, ko: 예시 리포트, url: "https://meerkatia.github.io/arche/" }
       - { label: Marketplace, ko: 마켓플레이스, url: "https://github.com/marketplace/actions/arche-pr-impact" }
-    app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/KooEric/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
+    app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/Meerkatia/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
 
   - id: fons
     place: { en: "Aqueduct", ko: "수도교" }
@@ -45,15 +45,15 @@ tools:
       en: "Register a file, Postgres, Redshift, Trino, Snowflake or Spark source once, then query or join them in a single SQL statement. fons is one Go binary with DuckDB built in, and it runs no server. `fons mcp` gives an agent read-only tools with masking, row limits and an audit log."
       ko: "파일, Postgres, Redshift, Trino, Snowflake, Spark를 한 번 등록해 두면 SQL 한 문장으로 조회하고 조인할 수 있습니다. DuckDB가 들어 있는 Go 바이너리 하나로 동작하고, 따로 띄울 서버가 없습니다. `fons mcp`를 쓰면 에이전트가 마스킹, 행 제한, 감사 로그가 적용된 읽기 전용 도구로 데이터를 조회합니다."
     install: |-
-      brew tap KooEric/fons https://github.com/KooEric/fons
-      brew install KooEric/fons/fons
+      brew tap Meerkatia/fons https://github.com/Meerkatia/fons
+      brew install Meerkatia/fons/fons
       fons version
     links:
-      - { label: GitHub, url: "https://github.com/KooEric/fons" }
-      - { label: Releases, ko: 릴리스, url: "https://github.com/KooEric/fons/releases" }
-      - { label: MCP, url: "https://github.com/KooEric/fons/blob/main/docs/mcp.md" }
+      - { label: GitHub, url: "https://github.com/Meerkatia/fons" }
+      - { label: Releases, ko: 릴리스, url: "https://github.com/Meerkatia/fons/releases" }
+      - { label: MCP, url: "https://github.com/Meerkatia/fons/blob/main/docs/mcp.md" }
     # Used for the SoftwareApplication JSON-LD on the project pages.
-    app: { category: DeveloperApplication, os: "macOS, Linux", repo: "https://github.com/KooEric/fons", download: "https://github.com/KooEric/fons/releases", language: Go }
+    app: { category: DeveloperApplication, os: "macOS, Linux", repo: "https://github.com/Meerkatia/fons", download: "https://github.com/Meerkatia/fons/releases", language: Go }
 
   - id: de-arsenal
     place: { en: "Workshop", ko: "공방" }
@@ -73,10 +73,10 @@ tools:
       arsenal check --project csv-demo &&
         arsenal run --project csv-demo
     links:
-      - { label: GitHub, url: "https://github.com/KooEric/de-arsenal" }
+      - { label: GitHub, url: "https://github.com/Meerkatia/de-arsenal" }
       - { label: PyPI, url: "https://pypi.org/project/de-arsenal/" }
       - { label: Libra demo, ko: Libra 예시, url: "https://github.com/KooEric/libra-demo/pull/1" }
-    app: { category: DeveloperApplication, os: "macOS, Linux, Windows", repo: "https://github.com/KooEric/de-arsenal", download: "https://pypi.org/project/de-arsenal/", language: Python }
+    app: { category: DeveloperApplication, os: "macOS, Linux, Windows", repo: "https://github.com/Meerkatia/de-arsenal", download: "https://pypi.org/project/de-arsenal/", language: Python }
 
   - id: guardmeerkat
     place: { en: "Watchtower", ko: "감시탑" }
@@ -91,11 +91,11 @@ tools:
       en: "Check for exposed secrets and missing access controls. The agent reviews scanner leads against the code and reports evidence and fixes."
       ko: "노출된 비밀 키와 빠진 접근 권한 설정을 찾습니다. 에이전트가 스캐너의 단서를 코드와 대조하고 근거와 수정 방법을 알려 줍니다."
     install: |-
-      codex plugin marketplace add KooEric/guardmeerkat
+      codex plugin marketplace add Meerkatia/guardmeerkat
       codex plugin add guardmeerkat@guardmeerkat
       codex plugin list
     links:
-      - { label: GitHub, url: "https://github.com/KooEric/guardmeerkat" }
-      - { label: Demo app, ko: 예제 앱, url: "https://github.com/KooEric/guardmeerkat/tree/main/examples/tablemate" }
-      - { label: Benchmarks, ko: 평가 방법, url: "https://github.com/KooEric/guardmeerkat/blob/main/benchmark/NOTES.md" }
-    app: { category: SecurityApplication, os: "Cross-platform", repo: "https://github.com/KooEric/guardmeerkat", download: "https://github.com/KooEric/guardmeerkat#install", language: Python }
+      - { label: GitHub, url: "https://github.com/Meerkatia/guardmeerkat" }
+      - { label: Demo app, ko: 예제 앱, url: "https://github.com/Meerkatia/guardmeerkat/tree/main/examples/tablemate" }
+      - { label: Benchmarks, ko: 평가 방법, url: "https://github.com/Meerkatia/guardmeerkat/blob/main/benchmark/NOTES.md" }
+    app: { category: SecurityApplication, os: "Cross-platform", repo: "https://github.com/Meerkatia/guardmeerkat", download: "https://github.com/Meerkatia/guardmeerkat#install", language: Python }

@@ -4,7 +4,7 @@ project: de-arsenal
 lang: ko
 alt: /projects/de-arsenal/
 title: "DE Arsenal: 이어서 실행되는 데이터 파이프라인과 SQL 결과 비교"
-image: /assets/icons/de-arsenal-card-ko.png
+image: /assets/meerkatia/de-arsenal.webp
 description: "DE Arsenal은 중간에 멈춰도 이어서 실행되는 데이터 파이프라인으로, AI가 바꾼 SQL의 결과까지 게시 전에 확인할 수 있습니다."
 ---
 
@@ -41,11 +41,11 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 </figure>
 
 ```text
-/plugin marketplace add KooEric/de-arsenal
+/plugin marketplace add Meerkatia/de-arsenal
 /plugin install de-arsenal@de-arsenal
 ```
 
-스킬이 만드는 결과물은 직접 읽고 고칠 수 있는 YAML 파일이고, `arsenal check`로 실행하지 않고 검증할 수 있습니다. Codex, Cursor, ChatGPT 설정은 [README](https://github.com/KooEric/de-arsenal/blob/main/README.ko.md)에 있습니다.
+스킬이 만드는 결과물은 직접 읽고 고칠 수 있는 YAML 파일이고, `arsenal check`로 실행하지 않고 검증할 수 있습니다. Codex, Cursor, ChatGPT 설정은 [README](https://github.com/Meerkatia/de-arsenal/blob/main/README.ko.md)에 있습니다.
 
 머지하기 전에 SQL 변경을 확인할 때는 에이전트가 fons 소스에서 `libra diff`를 한 번 호출하면 됩니다. Libra가 두 버전을 웨어하우스 안에서 실행해 건수와 합계를 돌려주고, arche가 찾은 변경 줄을 함께 보여 줍니다. 모델 변경 5건에서 15/15를 맞혔고, 쿼리를 직접 짠 에이전트보다 입력 토큰은 29%, 비용은 32% 적었습니다. 에이전트가 DB에 직접 접근하지도 않았습니다. 자세한 내용은 [fons 페이지](/ko/projects/fons/)에 있습니다.
 
@@ -63,4 +63,4 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 | Censor | 프로젝트 파일과 실행 상태를 보고 근거와 함께 점수를 매김 |
 | Vigil | 보안 로그에 탐지 규칙을 실행하고 ATT&CK 커버리지를 보고 |
 
-이 밖에 Onager, Scutum, Scorpio, Spatha, Hasta, Ballista, Aquila, Pilum을 합쳐 PyPI에 16개 패키지가 있습니다. 전체 목록은 [README](https://github.com/KooEric/de-arsenal/blob/main/README.ko.md)를 참고하세요.
+이 밖에 Onager, Scutum, Scorpio, Spatha, Hasta, Ballista, Aquila, Pilum을 합쳐 PyPI에 16개 패키지가 있습니다. 전체 목록은 [README](https://github.com/Meerkatia/de-arsenal/blob/main/README.ko.md)를 참고하세요.

@@ -7,7 +7,7 @@ layout: base
   <header class="profile">
     <h1>KooEric</h1>
     <p>{{ page.description }}</p>
-    <a href="https://github.com/KooEric">GitHub ↗</a>
+    <a href="https://github.com/KooEric">GitHub</a>
     <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </header>
   <section id="posts">
@@ -26,7 +26,7 @@ layout: base
     <div class="work">
       {% for t in site.data.projects.tools %}
       <a id="{{ t.id }}" href="{{ root | append: 'projects/' | append: t.id | append: '/' | relative_url }}">
-        <img src="{{ '/assets/icons/' | append: t.id | append: '.svg' | relative_url }}" width="38" height="38" alt="">
+        <img src="{{ '/assets/meerkatia/' | append: t.id | append: '.webp' | relative_url }}" width="38" height="38" alt="">
         <strong>{{ t.name }}</strong>
         <span>{{ t.tagline[lang] }}</span>
       </a>
@@ -34,7 +34,7 @@ layout: base
     </div>
   </section>
   <section class="resources">
-    <h2><a href="{{ root | append: 'meerkatia/' | relative_url }}">Meerkatia ↗</a></h2>
+    <h2><a href="{{ root | append: 'meerkatia/' | relative_url }}">Meerkatia</a></h2>
     <a id="install" href="{{ root | append: 'meerkatia/#install' | relative_url }}">{% if lang == 'ko' %}Claude Code 설치 가이드{% else %}Claude Code setup{% endif %}</a>
     <a id="demo" href="{{ root | append: 'meerkatia/#demo' | relative_url }}">{% if lang == 'ko' %}주문 데이터 데모{% else %}Sales data demo{% endif %}</a>
   </section>

@@ -42,13 +42,13 @@ the model fixed and change and test the harness.
 
 It has six parts:
 
-- [fons](https://github.com/KooEric/fons) connects the agent to data sources over MCP. It is
+- [fons](https://github.com/Meerkatia/fons) connects the agent to data sources over MCP. It is
   one Go binary with DuckDB inside. The agent gets read-only tools, sensitive columns are
   masked, row counts are capped, each source can have an allow and deny policy, and every
   query is written to an audit log. Database passwords stay with fons.
-- [DE Arsenal](https://github.com/KooEric/de-arsenal) runs pipelines: loading, DuckDB
+- [DE Arsenal](https://github.com/Meerkatia/de-arsenal) runs pipelines: loading, DuckDB
   transforms and checks before anything is published.
-- [arche](https://github.com/KooEric/arche) reads a SQL repository and records which tables,
+- [arche](https://github.com/Meerkatia/arche) reads a SQL repository and records which tables,
   joins and filters each model uses. The company's definitions live in those models.
 - Libra, part of DE Arsenal, runs the old and new version of a SQL model and returns only
   counts and totals, so you can check a change before you merge it.
@@ -79,7 +79,7 @@ an empty folder with the same system prompt. In one arm the agent has a shell wi
 Libra. Each question has a gold answer, and tokens, turns, time and cost come from Claude
 Code's own stream-json output. The data is a made-up online shop with 12 tables and 16,000
 orders, and the scripts and raw runs are in
-[fons/bench/tokens](https://github.com/KooEric/fons/tree/main/bench/tokens).
+[fons/bench/tokens](https://github.com/Meerkatia/fons/tree/main/bench/tokens).
 
 <figure>
 {% include bench-results.svg lang="en" %}

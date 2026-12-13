@@ -30,7 +30,7 @@ SQL은 그대로 실행됩니다. TPC-H(스케일 0.1)에서 이 모델의 고�
 
 ## Libra가 하는 일
 
-Libra는 SQL 변경을 결과로 확인하는 [DE Arsenal](https://github.com/KooEric/de-arsenal)의
+Libra는 SQL 변경을 결과로 확인하는 [DE Arsenal](https://github.com/Meerkatia/de-arsenal)의
 도구입니다. SQL 모델과 비교할 git 커밋, 또는 SQL 파일 두 개를 주면 데이터가 있는 DB(DuckDB,
 SQLite, Databricks, Snowflake)에서 두 버전을 모두 실행하고 숫자만 돌려줍니다.
 
@@ -44,7 +44,7 @@ SQLite, Databricks, Snowflake)에서 두 버전을 모두 실행하고 숫자만
 
 ## 어느 줄 때문인지
 
-[arche](https://github.com/KooEric/arche)는 SQL 저장소를 읽고 모델마다 테이블, 조인, 필터,
+[arche](https://github.com/Meerkatia/arche)는 SQL 저장소를 읽고 모델마다 테이블, 조인, 필터,
 컬럼을 줄 번호와 함께 기록합니다. 두 커밋의 arche 결과를 Libra에 주면, 조건 문장이 바뀐 필터,
 JOIN, GROUP BY를 그 변경이 일으켰을 차이 옆에 적어 줍니다. 여기서는 9번 줄,
 `removed: filter lineitem.l_returnflag`입니다. SQL을 정적으로 분석해
@@ -97,7 +97,7 @@ libra diff models/customer_revenue.sql --git HEAD~1 --key o_custkey --database t
 ```
 
 Libra는 실험 단계라 1.x 안에서도 옵션이 바뀔 수 있습니다. 전체 옵션은
-[Libra README](https://github.com/KooEric/de-arsenal/tree/main/packages/libra)에 있습니다. 이슈와
+[Libra README](https://github.com/Meerkatia/de-arsenal/tree/main/packages/libra)에 있습니다. 이슈와
 PR을 환영합니다.
 
 _English: [Libra: see what a SQL change does to the result before you merge it](/projects/de-arsenal/blog/libra-check-sql-change/)_

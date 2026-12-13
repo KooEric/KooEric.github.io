@@ -24,10 +24,10 @@ Claude Code 대화창에서 한 번 등록한 뒤 필요한 도구만 설치하�
 
 | Tool | Start here | Requirements |
 | --- | --- | --- |
-| [arche](https://github.com/KooEric/arche) | Map a codebase · 코드 구조 분석 | Python 3.9+ |
-| [fons](https://github.com/KooEric/fons#install) | Query files and databases · 데이터 조회 | fons CLI |
-| [DE Arsenal](https://github.com/KooEric/de-arsenal#install) | Run and check a pipeline · 파이프라인 검증 | Python 3.11+, arsenal CLI |
-| [Guardmeerkat](https://github.com/KooEric/guardmeerkat) | Review an app or a skill · 출시 전 점검 | Python 3, includes skill monitoring hooks |
+| [arche](https://github.com/Meerkatia/arche) | Map a codebase · 코드 구조 분석 | Python 3.9+ |
+| [fons](https://github.com/Meerkatia/fons#install) | Query files and databases · 데이터 조회 | fons CLI |
+| [DE Arsenal](https://github.com/Meerkatia/de-arsenal#install) | Run and check a pipeline · 파이프라인 검증 | Python 3.11+, arsenal CLI |
+| [Guardmeerkat](https://github.com/Meerkatia/guardmeerkat) | Review an app or a skill · 출시 전 점검 | Python 3, includes skill monitoring hooks |
 
 The marketplace pins upstream commits in [marketplace.json](.claude-plugin/marketplace.json).
 Review a new SHA and run `claude plugin validate .claude-plugin/marketplace.json` before updating a pin.

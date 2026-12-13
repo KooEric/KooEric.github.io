@@ -4,6 +4,16 @@
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
+{%- if page.project %}
+<link rel="icon" href="{{ '/assets/meerkatia/' | append: page.project | append: '.webp' | relative_url }}">
+{%- else %}
+<link rel="icon" href="{{ '/assets/icons/kooeric-personal.svg' | relative_url }}">
+{%- endif %}
+{%- if page.project %}
+<link rel="icon" href="{{ '/assets/meerkatia/' | append: page.project | append: '.webp' | relative_url }}">
+{%- else %}
+<link rel="icon" href="{{ '/assets/icons/kooeric-personal.svg' | relative_url }}">
+{%- endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- seo %}
 <meta name="naver-site-verification" content="9510f13e017457e177bc0b8e489163a0b8410219">

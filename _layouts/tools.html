@@ -10,7 +10,7 @@ layout: base
     <p>{{ d.intro[lang] }}</p>
     <div class="jump">
       <a href="#install">{% if lang == "ko" %}Claude Code에 설치{% else %}Install in Claude Code{% endif %}</a>
-      <a href="#demo">{% if lang == "ko" %}주문 데이터 데모 ↓{% else %}Explore the sales demo ↓{% endif %}</a>
+      <a href="#demo">{% if lang == "ko" %}주문 데이터 데모{% else %}Explore the sales demo{% endif %}</a>
     </div>
   </section>
 
@@ -64,7 +64,7 @@ layout: base
       <li>{% if lang == "ko" %}재실행 · 3행{% else %}Rerun · 3 rows{% endif %}<strong>$159.49</strong></li>
     </ol>
     <p>{% if lang == "ko" %}arche로 보고서 코드와 SQL을 살펴보고, fons로 매출을 집계합니다. DE Arsenal로 주문 ID 중복을 제거한 뒤 두 번 실행해 합계를 검증합니다. 마지막으로 Guardmeerkat으로 보고서 소스와 생성된 HTML을 점검합니다. 이 정적 검사는 운영 환경의 보안을 보장하지 않습니다.{% else %}Map the report code and SQL with arche. Query sales with fons. Deduplicate by order ID with DE Arsenal and verify the total on a second run. Finally, scan the report source and HTML with Guardmeerkat. This static check does not cover a live deployment.{% endif %}</p>
-    <a href="https://github.com/KooEric/KooEric.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %} ↗</a>
+    <a href="https://github.com/KooEric/KooEric.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %}</a>
   </section>
   <h2 class="flow-title">{% if lang == "ko" %}세 도구로 SQL 변경 검토하기{% else %}Review a SQL change with three tools{% endif %}</h2>
   <p>{% if lang == "ko" %}arche로 영향받는 컬럼을 찾고, fons로 원본을 조회한 다음 DE Arsenal의 Libra로 변경 전후의 결과를 비교합니다.{% else %}Find affected columns with arche, query the source with fons and compare results with Libra in DE Arsenal.{% endif %}</p>

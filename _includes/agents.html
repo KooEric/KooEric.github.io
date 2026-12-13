@@ -1,0 +1,10 @@
+<div class="agents" role="group" aria-label="{% if lang == 'ko' %}에이전트별 스킬 설치{% else %}Install the skill in your agent{% endif %}">
+  <div class="agent agent-claude">
+    <p class="agent-name">Claude Code</p>
+    <pre class="agent-install"><code>{{ t.claude | escape }}</code></pre>
+  </div>
+  <div class="agent agent-codex">
+    <p class="agent-name">Codex</p>
+    <pre class="agent-install"><code>{{ t.codex | escape }}</code></pre>
+  </div>
+</div>

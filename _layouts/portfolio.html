@@ -33,9 +33,8 @@ layout: base
       {% endfor %}
     </div>
   </section>
-  <section class="resources">
-    <h2><a href="{{ root | append: 'meerkatia/' | relative_url }}">Meerkatia</a></h2>
-    <a id="install" href="{{ root | append: 'meerkatia/#install' | relative_url }}">{% if lang == 'ko' %}Claude Code 설치 가이드{% else %}Claude Code setup{% endif %}</a>
-    <a id="demo" href="{{ root | append: 'meerkatia/#demo' | relative_url }}">{% if lang == 'ko' %}주문 데이터 데모{% else %}Sales data demo{% endif %}</a>
-  </section>
+  <p class="resources">
+    <a id="install" href="https://meerkatia.github.io{{ root }}#install">{% if lang == 'ko' %}Meerkatia 설치 가이드{% else %}Meerkatia setup{% endif %}</a>
+    <a id="demo" href="https://meerkatia.github.io{{ root }}#demo">{% if lang == 'ko' %}통합 데모{% else %}Demo{% endif %}</a>
+  </p>
 </div>

@@ -1,5 +1,17 @@
+{%- assign ko = false %}{% if lang == "ko" %}{% assign ko = true %}{% endif -%}
 <details class="start">
-  <summary>{% if lang == "ko" %}설치와 첫 실행{% else %}Quick start{% endif %} · {{ t.environment }}</summary>
+  <summary>{% if ko %}설치와 첫 실행{% else %}Quick start{% endif %} · Claude Code · Codex</summary>
+  <p class="start-step">{% if ko %}필요한 환경{% else %}Needs{% endif %}: {{ t.environment }}</p>
+  {%- if t.install %}
+  <p class="start-step">{% if ko %}먼저 CLI를 설치합니다.{% else %}Install the CLI first.{% endif %}</p>
   <pre class="tool-install"><code>{{ t.install | escape }}</code></pre>
+  <p class="start-step">{% if ko %}그다음 쓰는 에이전트에 스킬을 추가합니다.{% else %}Then add the skill to your agent.{% endif %}</p>
+  {%- else %}
+  <p class="start-step">{% if ko %}쓰는 에이전트에 스킬을 추가합니다.{% else %}Add the skill to your agent.{% endif %}</p>
+  {%- endif %}
+  <p class="start-agent">Claude Code</p>
+  <pre class="tool-install"><code>{{ t.claude | escape }}</code></pre>
+  <p class="start-agent">Codex</p>
+  <pre class="tool-install"><code>{{ t.codex | escape }}</code></pre>
   <p>{{ t.hint[lang] }}</p>
 </details>

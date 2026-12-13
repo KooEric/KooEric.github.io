@@ -36,14 +36,25 @@ Linux와 macOS의 amd64, arm64용 빌드가 있습니다. 설치 스크립트는
 
 ## 에이전트에서 쓰기
 
-```bash
-claude mcp add fons -- fons mcp
-```
+fons를 설치한 뒤 에이전트에 스킬을 추가하세요. 에이전트가 셸에서 fons 명령을 읽기 전용으로 실행하고, 마스킹과 소스 정책도 그대로 적용됩니다.
 
-Claude Code 플러그인을 설치하면 MCP 서버와 사용법을 담은 스킬이 함께 추가됩니다.
+Claude Code에서는:
 
 ```text
-/plugin install fons --marketplace KooEric/fons
+/plugin marketplace add KooEric/fons
+/plugin install fons@fons
+```
+
+Codex에서는 아래처럼 설치한 뒤 Codex를 재시작합니다.
+
+```text
+$skill-installer install https://github.com/KooEric/fons/tree/main/plugins/fons/skills/fons
+```
+
+MCP 도구로 쓰려면 같은 마켓플레이스에서 `fons-mcp@fons`를 설치하거나 서버를 직접 추가하세요.
+
+```bash
+claude mcp add fons -- fons mcp
 ```
 
 Claude Desktop, Cursor 등 다른 클라이언트 설정은 [docs/mcp.md](https://github.com/KooEric/fons/blob/main/docs/mcp.md)를 참고하세요.

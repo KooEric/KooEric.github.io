@@ -23,6 +23,7 @@ layout: base
 
   <section class="tools" aria-labelledby="tools-h">
     <h2 id="tools-h">{% if lang == "ko" %}도구별 사용법{% else %}Getting started{% endif %}</h2>
+    <p class="tools-agents">{{ d.agents[lang] }}</p>
     {%- for t in d.tools %}
     <article class="tool tool-{{ t.id }}" id="{{ t.id }}">
       <div class="tool-name">

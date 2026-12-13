@@ -6,6 +6,10 @@ intro:
   en: "Trace a code change, query the data, compare results or review an app before launch. Start with the tool that answers your question."
   ko: "코드의 영향 범위부터 데이터 조회, 결과 비교, 출시 전 보안 점검까지. 지금 확인할 일에 맞춰 하나만 골라 써도 됩니다."
 
+agents:
+  en: "Every tool installs as a skill in Claude Code and in Codex. Both agents get the skill from the same source in the tool's repository."
+  ko: "네 도구 모두 Claude Code와 Codex에 스킬로 설치됩니다. 두 에이전트 모두 저장소에 있는 같은 원본에서 스킬을 받습니다."
+
 caption:
   en: "Database passwords stay with fons. The agent sends its queries to fons, which applies masking, row limits and the source policy before returning results."
   ko: "DB 비밀번호는 fons만 갖고 있습니다. 에이전트가 fons에 쿼리를 보내면 fons가 마스킹, 행 제한, 소스 정책을 적용한 뒤 결과를 돌려줍니다."
@@ -13,17 +17,19 @@ caption:
 tools:
   - id: arche
     question: { en: "Which columns does my change affect?", ko: "내 코드가 어떤 컬럼에 영향을 줄까?" }
-    environment: "Claude Code · Python 3.9+"
-    hint: { en: "Open a repository and run /arche:arche.", ko: "저장소를 열고 /arche:arche를 실행하세요." }
+    environment: "Python 3.9+"
+    hint: { en: "Open a repository and ask the agent to map it with arche. In Claude Code you can also run /arche:arche.", ko: "저장소를 열고 arche로 분석해 달라고 요청하세요. Claude Code에서는 /arche:arche로도 실행됩니다." }
     name: arche
     role: { en: "Understand", ko: "이해" }
     tagline: { en: "See how far a pull request reaches before you merge it.", ko: "머지하기 전에 PR의 영향 범위를 확인합니다." }
     body:
       en: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
       ko: "PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
-    install: |-
+    claude: |-
       /plugin marketplace add KooEric/arche
       /plugin install arche@arche
+    codex: |-
+      $skill-installer install https://github.com/KooEric/arche/tree/main/skills/arche
     links:
       - { label: GitHub, url: "https://github.com/KooEric/arche" }
       - { label: Example reports, ko: 예시 리포트, url: "https://kooeric.github.io/arche/" }
@@ -33,7 +39,7 @@ tools:
   - id: fons
     question: { en: "Can I join a CSV with my database?", ko: "CSV와 DB를 한 번에 조회할 수 있을까?" }
     environment: "Homebrew · macOS / Linux"
-    hint: { en: "Register a local file with fons add orders orders.csv.", ko: "fons add orders orders.csv로 로컬 파일을 등록하세요." }
+    hint: { en: "Register a local file with fons add orders orders.csv, then ask the agent about it.", ko: "fons add orders orders.csv로 로컬 파일을 등록한 뒤 에이전트에게 물어보세요." }
     name: fons
     role: { en: "Connect", ko: "연결" }
     tagline: { en: "Query anything, from one binary.", ko: "바이너리 하나로 어떤 데이터든 조회합니다." }
@@ -44,6 +50,11 @@ tools:
       brew tap KooEric/fons https://github.com/KooEric/fons
       brew install KooEric/fons/fons
       fons version
+    claude: |-
+      /plugin marketplace add KooEric/fons
+      /plugin install fons@fons
+    codex: |-
+      $skill-installer install https://github.com/KooEric/fons/tree/main/plugins/fons/skills/fons
     links:
       - { label: GitHub, url: "https://github.com/KooEric/fons" }
       - { label: Releases, ko: 릴리스, url: "https://github.com/KooEric/fons/releases" }
@@ -66,6 +77,11 @@ tools:
       arsenal init csv-cleanup --dest csv-demo &&
       arsenal check --project csv-demo &&
         arsenal run --project csv-demo
+    claude: |-
+      /plugin marketplace add KooEric/de-arsenal
+      /plugin install de-arsenal@de-arsenal
+    codex: |-
+      $skill-installer install https://github.com/KooEric/de-arsenal/tree/main/skills/de-arsenal
     links:
       - { label: GitHub, url: "https://github.com/KooEric/de-arsenal" }
       - { label: PyPI, url: "https://pypi.org/project/de-arsenal/" }
@@ -74,15 +90,18 @@ tools:
 
   - id: guardmeerkat
     question: { en: "Is my app safe to launch?", ko: "이 앱을 지금 출시해도 될까?" }
-    environment: "Codex CLI · Python 3"
-    hint: { en: "Check for installed, enabled. Start a new thread in the app folder.", ko: "installed, enabled를 확인하고 앱 폴더에서 새 대화를 여세요." }
+    environment: "Python 3"
+    hint: { en: "Start a new session in the app folder and ask “Is my app safe to launch?” In Codex, codex plugin list should show it as installed and enabled.", ko: "앱 폴더에서 새 대화를 열고 “이 앱을 출시해도 안전해?”라고 물어보세요. Codex에서는 codex plugin list에 installed, enabled로 나오는지 확인하세요." }
     name: Guardmeerkat
     role: { en: "Launch review", ko: "출시 전 보안 점검" }
     tagline: { en: "Review app code and agent skills before you ship.", ko: "출시 전에 앱 코드와 에이전트 스킬의 보안 위험을 확인합니다." }
     body:
       en: "Check for exposed secrets and missing access controls. The agent reviews scanner leads against the code and reports evidence and fixes."
       ko: "노출된 비밀 키와 빠진 접근 권한 설정을 찾습니다. 에이전트가 스캐너의 단서를 코드와 대조하고 근거와 수정 방법을 알려 줍니다."
-    install: |-
+    claude: |-
+      /plugin marketplace add KooEric/guardmeerkat
+      /plugin install guardmeerkat@guardmeerkat
+    codex: |-
       codex plugin marketplace add KooEric/guardmeerkat
       codex plugin add guardmeerkat@guardmeerkat
       codex plugin list

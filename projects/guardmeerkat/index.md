@@ -10,7 +10,7 @@ description: "Review app code or a downloaded skill and see verified risks with 
 
 ## First review
 
-After installation, open a new thread in your app folder and ask “Is my app safe to launch?” The agent checks scanner leads against the code and points to the files and lines behind each launch blocker.
+After installation, start a new conversation in your app folder (Claude Code or Codex) and ask “Is my app safe to launch?” The agent checks scanner leads against the code and points to the files and lines behind each launch blocker.
 
 ![Guardmeerkat reviewing a sample app and reporting results](/assets/guardmeerkat/demo.gif)
 

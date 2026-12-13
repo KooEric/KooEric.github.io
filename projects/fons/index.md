@@ -36,14 +36,25 @@ Builds are available for Linux and macOS on amd64 and arm64. The install script 
 
 ## Use it from an agent
 
-```bash
-claude mcp add fons -- fons mcp
-```
+With fons installed, add the skill to your agent. The agent then runs fons commands in the shell, read-only, with masking and the source policy applied.
 
-The Claude Code plugin adds the server and a short skill that explains how to use it:
+In Claude Code:
 
 ```text
-/plugin install fons --marketplace KooEric/fons
+/plugin marketplace add KooEric/fons
+/plugin install fons@fons
+```
+
+In Codex, then restart Codex:
+
+```text
+$skill-installer install https://github.com/KooEric/fons/tree/main/plugins/fons/skills/fons
+```
+
+To give the agent the MCP tools instead, install `fons-mcp@fons` from the same marketplace, or add the server directly:
+
+```bash
+claude mcp add fons -- fons mcp
 ```
 
 Setup for Claude Desktop, Cursor and other clients is in [docs/mcp.md](https://github.com/KooEric/fons/blob/main/docs/mcp.md).

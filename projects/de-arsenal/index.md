@@ -40,12 +40,20 @@ To run it without installing, put `uvx --from de-arsenal` in front of each comma
   <figcaption>Asked to combine three files and remove duplicates, the agent profiles the files, previews the result and reports the row counts.</figcaption>
 </figure>
 
+In Claude Code:
+
 ```text
 /plugin marketplace add KooEric/de-arsenal
 /plugin install de-arsenal@de-arsenal
 ```
 
-The skills write plain YAML specs that you can read and edit. `arsenal check` validates them without running anything. Setup for Codex, Cursor and ChatGPT is in the [README](https://github.com/KooEric/de-arsenal#describe-it-to-an-agent).
+In Codex, then restart Codex:
+
+```text
+$skill-installer install https://github.com/KooEric/de-arsenal/tree/main/skills/de-arsenal
+```
+
+The skills write plain YAML specs that you can read and edit. `arsenal check` validates them without running anything. Both install the same guides. Setup for Cursor and ChatGPT is in the [README](https://github.com/KooEric/de-arsenal#describe-it-to-an-agent).
 
 To check a SQL change before merging, an agent can call `libra diff` once on a fons source. Libra runs both versions in the warehouse and returns counts and totals, with the changed line from arche. On five model changes this got 15/15 answers, with 29% fewer input tokens and 32% lower cost than an agent writing its own queries, and the agent never touched the database directly. Details are on the [fons page](/projects/fons/#checking-a-change-with-libra).
 

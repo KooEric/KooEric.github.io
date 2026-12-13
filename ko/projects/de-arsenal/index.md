@@ -40,12 +40,20 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
   <figcaption>파일 세 개를 합치고 중복을 빼 달라고 하면, 에이전트가 파일을 분석하고 결과를 미리 보여 준 뒤 행 수를 보고합니다.</figcaption>
 </figure>
 
+Claude Code에서는:
+
 ```text
 /plugin marketplace add KooEric/de-arsenal
 /plugin install de-arsenal@de-arsenal
 ```
 
-스킬이 만드는 결과물은 직접 읽고 고칠 수 있는 YAML 파일이고, `arsenal check`로 실행하지 않고 검증할 수 있습니다. Codex, Cursor, ChatGPT 설정은 [README](https://github.com/KooEric/de-arsenal/blob/main/README.ko.md)에 있습니다.
+Codex에서는 아래처럼 설치한 뒤 Codex를 재시작합니다.
+
+```text
+$skill-installer install https://github.com/KooEric/de-arsenal/tree/main/skills/de-arsenal
+```
+
+스킬이 만드는 결과물은 직접 읽고 고칠 수 있는 YAML 파일이고, `arsenal check`로 실행하지 않고 검증할 수 있습니다. 두 에이전트 모두 같은 가이드를 설치합니다. Cursor, ChatGPT 설정은 [README](https://github.com/KooEric/de-arsenal/blob/main/README.ko.md)에 있습니다.
 
 머지하기 전에 SQL 변경을 확인할 때는 에이전트가 fons 소스에서 `libra diff`를 한 번 호출하면 됩니다. Libra가 두 버전을 웨어하우스 안에서 실행해 건수와 합계를 돌려주고, arche가 찾은 변경 줄을 함께 보여 줍니다. 모델 변경 5건에서 15/15를 맞혔고, 쿼리를 직접 짠 에이전트보다 입력 토큰은 29%, 비용은 32% 적었습니다. 에이전트가 DB에 직접 접근하지도 않았습니다. 자세한 내용은 [fons 페이지](/ko/projects/fons/)에 있습니다.
 

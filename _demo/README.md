@@ -1,4 +1,4 @@
-# KooEric Tools · Daily sales
+# Meerkatia · Daily sales
 
 [한국어](#한국어) · [Install the tools](https://kooeric.github.io/#install)
 

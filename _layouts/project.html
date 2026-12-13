@@ -6,8 +6,8 @@ layout: base
 {%- assign t = site.data.projects.tools | where: "id", page.project | first -%}
 <article class="doc doc-{{ page.project }}">
   <header class="doc-head">
-    <img class="doc-icon" src="{{ '/assets/icons/' | append: page.project | append: '.svg' | relative_url }}" width="72" height="72" alt="">
-    <p class="doc-project doc-project-{{ page.project }}">{{ t.role[lang] }}</p>
+    <img class="doc-icon" src="{{ '/assets/meerkatia/' | append: page.project | append: '.webp' | relative_url }}" width="72" height="72" alt="">
+    <p class="doc-project doc-project-{{ page.project }}">{{ t.place[lang] }} · {{ t.job[lang] }}</p>
     <h1>{{ t.name }}</h1>
     <p class="doc-dek">{{ t.tagline[lang] }}</p>
     <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{% if lang == "ko" and l.ko %}{{ l.ko }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</p>

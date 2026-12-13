@@ -28,12 +28,12 @@
 </head>
 <body>
 <header class="top">
-  <a class="top-home" href="{{ home | relative_url }}"><img src="{{ '/assets/icons/kooeric.svg' | relative_url }}" alt="KooEric Tools" width="168" height="35"></a>
+  <a class="top-home" href="{{ home | relative_url }}"><img src="{{ '/assets/meerkatia/wordmark.svg' | relative_url }}" alt="Meerkatia" width="168" height="35"></a>
   <nav aria-label="Site">
     {% for t in site.data.projects.tools %}
     <a href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}"{% if page.project == t.id %} aria-current="page"{% endif %}>{{ t.name }}</a>
     {% endfor %}
-    <a href="{{ home | append: '#posts' | relative_url }}">{% if lang == "ko" %}글{% else %}Posts{% endif %}</a>
+    <a href="{{ home | append: '#posts' | relative_url }}">{% if lang == "ko" %}기록관{% else %}Archives{% endif %}</a>
     {%- if page.alt %}
     <a class="top-lang" href="{{ page.alt | relative_url }}" hreflang="{% if lang == 'ko' %}en{% else %}ko{% endif %}" lang="{% if lang == 'ko' %}en{% else %}ko{% endif %}">{% if lang == "ko" %}English{% else %}한국어{% endif %}</a>
     {%- endif %}
@@ -45,7 +45,7 @@
 </main>
 
 <footer class="foot">
-  <p>{% if lang == "ko" %}모든 프로젝트는 오픈 소스입니다.{% else %}All projects are open source.{% endif %}
+  <p>Meerkatia · KooEric · {% if lang == "ko" %}모든 프로젝트는 오픈 소스입니다.{% else %}All projects are open source.{% endif %}
     <a href="https://github.com/KooEric">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
 </footer>
 </body>

@@ -5,7 +5,7 @@ layout: base
 {%- assign d = site.data.projects -%}
 {%- if lang == "ko" %}{% assign pre = "/ko" %}{% else %}{% assign pre = "" %}{% endif -%}
 <section class="hero">
-    <div class="kicker">KooEric / {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
+    <div class="kicker">KooEric · {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
     <p>{{ d.intro[lang] }}</p>
     <div class="jump">
@@ -15,12 +15,12 @@ layout: base
   </section>
 
   <nav class="family" aria-label="{% if lang == 'ko' %}도구 선택{% else %}Choose a tool{% endif %}">
+    <img class="town" src="{{ '/assets/meerkatia/city.webp' | relative_url }}" width="1774" height="887" fetchpriority="high" alt="">
     {% for t in d.tools %}
     <a class="pick tool-{{ t.id }}" href="#{{ t.id }}">
-      <img src="{{ '/assets/icons/' | append: t.id | append: '.svg' | relative_url }}" width="48" height="48" alt="">
+      <span class="pin" aria-hidden="true">{{ forloop.index }}</span>
       <strong>{{ t.name }}</strong>
-      <span>{{ t.question[lang] }}</span>
-      <b>{{ t.role[lang] }} <span aria-hidden="true">↓</span></b>
+      <span>{{ t.place[lang] }} · {{ t.role[lang] }}</span>
     </a>
     {% endfor %}
   </nav>
@@ -40,9 +40,9 @@ layout: base
     {%- for t in d.tools %}
     <article class="tool tool-{{ t.id }}" id="{{ t.id }}">
       <div class="tool-name">
-        <img class="tool-icon" src="{{ '/assets/icons/' | append: t.id | append: '.svg' | relative_url }}" width="56" height="56" alt="">
+        <img class="tool-icon" loading="lazy" src="{{ '/assets/meerkatia/' | append: t.id | append: '.webp' | relative_url }}" width="56" height="56" alt="">
         <h3><a href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}">{{ t.name }}</a></h3>
-        <p>{{ t.role[lang] }}</p>
+        <p>{{ t.place[lang] }} · {{ t.job[lang] }}</p>
       </div>
       <div class="tool-body">
         <p class="tool-tagline">{{ t.tagline[lang] }}</p>
@@ -55,7 +55,7 @@ layout: base
   </section>
 
   <section id="demo" class="suite" aria-labelledby="demo-title">
-    <div class="kicker">KooEric Tools / Demo 01</div>
+    <div class="kicker">Meerkatia / Demo 01</div>
     <h2 id="demo-title">{% if lang == "ko" %}매출이 왜 17달러 더 나왔을까요?{% else %}Why was revenue $17 too high?{% endif %}</h2>
     <p>{% if lang == "ko" %}샘플 주문에서 2번 주문이 두 번 들어갔습니다. 같은 SQL을 원본 CSV와 정리한 Parquet에 실행하고 결과를 비교했습니다.{% else %}Order 2 appeared twice in the sample. We ran the same SQL against the original CSV and cleaned Parquet files.{% endif %}</p>
     <ol class="totals">
@@ -77,7 +77,7 @@ layout: base
   </figure>
 
   <section class="posts" id="posts" aria-labelledby="posts-h">
-    <h2 id="posts-h">{% if lang == "ko" %}글{% else %}Posts{% endif %}</h2>
+    <h2 id="posts-h">{% if lang == "ko" %}기술 기록관{% else %}Technical archives{% endif %}</h2>
     <ul>
       {%- for post in site.posts %}{% if post.lang == lang %}
       <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.project_name }}</span></li>

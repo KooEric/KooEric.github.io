@@ -1,4 +1,8 @@
-[![KooEric Tools](assets/icons/kooeric.svg)](https://kooeric.github.io/)
+[![Meerkatia](assets/meerkatia/wordmark.svg)](https://kooeric.github.io/)
+
+[![Meerkatia — the map room, aqueduct, workshop and watchtower](assets/meerkatia/city.webp)](https://kooeric.github.io/)
+
+Open-source developer tools by KooEric. The Claude Code marketplace ID remains `kooeric`.
 
 [English](https://kooeric.github.io/) · [한국어](https://kooeric.github.io/ko/) · [Daily sales demo / 주문 데이터 데모](_demo/README.md)
 

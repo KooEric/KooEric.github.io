@@ -1,0 +1,41 @@
+---
+layout: base
+---
+{% assign lang = page.lang %}
+{% if lang == 'ko' %}{% assign root = '/ko/' %}{% else %}{% assign root = '/' %}{% endif %}
+<div class="portfolio">
+  <header class="profile">
+    <h1>KooEric</h1>
+    <p>{{ page.description }}</p>
+    <a href="https://github.com/KooEric">GitHub ↗</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </header>
+  <section id="posts">
+    <h2>{% if lang == 'ko' %}기술 글{% else %}Writing{% endif %}</h2>
+    <ul>
+      {% for post in site.posts %}{% if post.lang == lang %}
+      <li>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+  <section id="projects">
+    <h2>{% if lang == 'ko' %}오픈 소스 프로젝트{% else %}Open-source projects{% endif %}</h2>
+    <div class="work">
+      {% for t in site.data.projects.tools %}
+      <a id="{{ t.id }}" href="{{ root | append: 'projects/' | append: t.id | append: '/' | relative_url }}">
+        <img src="{{ '/assets/icons/' | append: t.id | append: '.svg' | relative_url }}" width="38" height="38" alt="">
+        <strong>{{ t.name }}</strong>
+        <span>{{ t.tagline[lang] }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="resources">
+    <h2><a href="{{ root | append: 'meerkatia/' | relative_url }}">Meerkatia ↗</a></h2>
+    <a id="install" href="{{ root | append: 'meerkatia/#install' | relative_url }}">{% if lang == 'ko' %}Claude Code 설치 가이드{% else %}Claude Code setup{% endif %}</a>
+    <a id="demo" href="{{ root | append: 'meerkatia/#demo' | relative_url }}">{% if lang == 'ko' %}주문 데이터 데모{% else %}Sales data demo{% endif %}</a>
+  </section>
+</div>

@@ -6,6 +6,8 @@ alt: /ko/projects/arche/
 title: "arche: see which SQL columns a pull request affects"
 image: /assets/meerkatia/arche.webp
 description: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, so reviewers know what to check before merging."
+canonical_url: https://meerkatia.github.io/projects/arche/
+sitemap: false
 ---
 
 <figure class="gif">

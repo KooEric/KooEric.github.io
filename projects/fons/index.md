@@ -6,6 +6,8 @@ alt: /ko/projects/fons/
 title: "fons: query any data source with SQL, read-only MCP for agents"
 image: /assets/meerkatia/fons.webp
 description: "fons registers a data source once so you can query or join it in a single SQL statement, and gives AI agents read-only access over MCP."
+canonical_url: https://meerkatia.github.io/projects/fons/
+sitemap: false
 ---
 
 <figure class="gif">

@@ -6,6 +6,8 @@ lang: ko
 alt: /projects/guardmeerkat/
 title: "Guardmeerkat · 출시 전 앱과 스킬 보안 점검"
 description: "앱 코드와 설치할 스킬을 검토하고, 확인된 위험과 수정 방법을 살펴봅니다."
+canonical_url: https://meerkatia.github.io/ko/projects/guardmeerkat/
+sitemap: false
 ---
 
 ## 첫 점검

@@ -6,6 +6,8 @@ alt: /projects/arche/
 title: "arche: PR이 영향을 주는 SQL 컬럼과 파일을 머지 전에 확인"
 image: /assets/meerkatia/arche.webp
 description: "arche는 PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남겨, 머지 전에 무엇을 확인할지 알려 줍니다."
+canonical_url: https://meerkatia.github.io/ko/projects/arche/
+sitemap: false
 ---
 
 <figure class="gif">

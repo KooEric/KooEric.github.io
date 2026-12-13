@@ -6,6 +6,8 @@ lang: en
 alt: /ko/projects/guardmeerkat/
 title: "Guardmeerkat · App and skill security reviews"
 description: "Review app code or a downloaded skill and see verified risks with suggested fixes."
+canonical_url: https://meerkatia.github.io/projects/guardmeerkat/
+sitemap: false
 ---
 
 ## First review

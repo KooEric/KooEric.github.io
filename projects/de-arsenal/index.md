@@ -6,6 +6,8 @@ alt: /ko/projects/de-arsenal/
 title: "DE Arsenal: resumable data pipelines and SQL result diffs"
 image: /assets/meerkatia/de-arsenal.webp
 description: "DE Arsenal runs data pipelines that resume after a crash and shows what a change would publish, including results of SQL an AI changed."
+canonical_url: https://meerkatia.github.io/projects/de-arsenal/
+sitemap: false
 ---
 
 <figure class="gif">

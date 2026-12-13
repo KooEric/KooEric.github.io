@@ -11,6 +11,7 @@ layout: base
     <h1>{{ t.name }}</h1>
     <p class="doc-dek">{{ t.tagline[lang] }}</p>
     <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{% if lang == "ko" and l.ko %}{{ l.ko }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</p>
+    {% include quickstart.html %}
   </header>
   <div class="prose">
 {{ content }}

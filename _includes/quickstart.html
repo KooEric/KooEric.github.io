@@ -1,0 +1,5 @@
+<details class="start">
+  <summary>{% if lang == "ko" %}설치와 첫 실행{% else %}Quick start{% endif %} · {{ t.environment }}</summary>
+  <pre class="tool-install"><code>{{ t.install | escape }}</code></pre>
+  <p>{{ t.hint[lang] }}</p>
+</details>

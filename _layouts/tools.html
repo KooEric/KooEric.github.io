@@ -5,20 +5,24 @@ layout: base
 {%- assign d = site.data.projects -%}
 {%- if lang == "ko" %}{% assign pre = "/ko" %}{% else %}{% assign pre = "" %}{% endif -%}
 <section class="hero">
+    <div class="kicker">KooEric / {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
     <p>{{ d.intro[lang] }}</p>
   </section>
 
-  <figure class="map">
-    <div class="map-scroll">
-    {% include architecture.svg lang=lang %}
-    </div>
-    <p class="map-hint" aria-hidden="true">{% if lang == "ko" %}그림을 옆으로 밀면 데이터 소스까지 볼 수 있습니다.{% else %}Swipe the diagram sideways to see the data sources.{% endif %}</p>
-    <figcaption>{{ d.caption[lang] }}</figcaption>
-  </figure>
+  <nav class="family" aria-label="{% if lang == 'ko' %}도구 선택{% else %}Choose a tool{% endif %}">
+    {% for t in d.tools %}
+    <a class="pick tool-{{ t.id }}" href="#{{ t.id }}">
+      <img src="{{ '/assets/icons/' | append: t.id | append: '.svg' | relative_url }}" width="48" height="48" alt="">
+      <strong>{{ t.name }}</strong>
+      <span>{{ t.question[lang] }}</span>
+      <b>{{ t.role[lang] }} <span aria-hidden="true">↓</span></b>
+    </a>
+    {% endfor %}
+  </nav>
 
   <section class="tools" aria-labelledby="tools-h">
-    <h2 id="tools-h">{% if lang == "ko" %}프로젝트{% else %}Projects{% endif %}</h2>
+    <h2 id="tools-h">{% if lang == "ko" %}도구별 사용법{% else %}Getting started{% endif %}</h2>
     {%- for t in d.tools %}
     <article class="tool tool-{{ t.id }}" id="{{ t.id }}">
       <div class="tool-name">
@@ -31,10 +35,20 @@ layout: base
         {{ t.body[lang] | markdownify }}
         <p class="tool-links"><a class="tool-more" href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}">{% if lang == "ko" %}소개 보기{% else %}Overview{% endif %}</a>{% for l in t.links %}<a href="{{ l.url }}">{% if lang == "ko" and l.ko %}{{ l.ko }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</p>
       </div>
-      <pre class="tool-install"><code>{{ t.install | escape }}</code></pre>
+      {% include quickstart.html %}
     </article>
     {%- endfor %}
   </section>
+
+  <h2 class="flow-title">{% if lang == "ko" %}세 도구로 SQL 변경 검토하기{% else %}Review a SQL change with three tools{% endif %}</h2>
+  <p>{% if lang == "ko" %}arche로 영향받는 컬럼을 찾고, fons로 원본을 조회한 다음 DE Arsenal의 Libra로 변경 전후의 결과를 비교합니다.{% else %}Find affected columns with arche, query the source with fons and compare results with Libra in DE Arsenal.{% endif %}</p>
+  <figure class="map">
+    <div class="map-scroll">
+    {% include architecture.svg lang=lang %}
+    </div>
+    <p class="map-hint" aria-hidden="true">{% if lang == "ko" %}그림을 옆으로 밀면 데이터 소스까지 볼 수 있습니다.{% else %}Swipe the diagram sideways to see the data sources.{% endif %}</p>
+    <figcaption>{{ d.caption[lang] }}</figcaption>
+  </figure>
 
   <section class="posts" id="posts" aria-labelledby="posts-h">
     <h2 id="posts-h">{% if lang == "ko" %}글{% else %}Posts{% endif %}</h2>

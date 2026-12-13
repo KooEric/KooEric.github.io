@@ -1,19 +1,39 @@
-# The three tools shown on the home page (index.html, ko/index.html).
-# Each text field has an English (en) and a Korean (ko) version.
+# Shared by navigation, home, project pages and structured data.
 line:
-  en: "Check the code and data your AI changed before you trust them."
-  ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"
-
+  en: "What changed, and is it safe to ship?"
+  ko: "무엇이 바뀌었고, 배포해도 될까요?"
 intro:
-  en: "fons, DE Arsenal and arche are open-source tools for checking what an AI agent did with your SQL and data. fons gives the agent read-only access to your data sources. DE Arsenal runs pipelines and compares query results before and after a change. arche shows which code and columns a pull request affects."
-  ko: "fons, DE Arsenal, arche는 AI 에이전트가 SQL과 데이터로 한 일을 확인하는 오픈 소스 도구입니다. fons는 에이전트에게 데이터 소스를 읽기 전용으로 열어 주고, DE Arsenal은 파이프라인을 실행하면서 변경 전후의 쿼리 결과를 비교합니다. arche는 PR이 건드리는 코드와 컬럼을 보여 줍니다."
+  en: "Trace a code change, query the data, compare results or review an app before launch. Start with the tool that answers your question."
+  ko: "코드의 영향 범위부터 데이터 조회, 결과 비교, 출시 전 보안 점검까지. 지금 확인할 일에 맞춰 하나만 골라 써도 됩니다."
 
 caption:
   en: "Database passwords stay with fons. The agent sends its queries to fons, which applies masking, row limits and the source policy before returning results."
   ko: "DB 비밀번호는 fons만 갖고 있습니다. 에이전트가 fons에 쿼리를 보내면 fons가 마스킹, 행 제한, 소스 정책을 적용한 뒤 결과를 돌려줍니다."
 
 tools:
+  - id: arche
+    question: { en: "Which columns does my change affect?", ko: "내 코드가 어떤 컬럼에 영향을 줄까?" }
+    environment: "Claude Code · Python 3.9+"
+    hint: { en: "Open a repository and run /arche:arche.", ko: "저장소를 열고 /arche:arche를 실행하세요." }
+    name: arche
+    role: { en: "Understand", ko: "이해" }
+    tagline: { en: "See how far a pull request reaches before you merge it.", ko: "머지하기 전에 PR의 영향 범위를 확인합니다." }
+    body:
+      en: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
+      ko: "PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
+    install: |-
+      /plugin marketplace add KooEric/arche
+      /plugin install arche@arche
+    links:
+      - { label: GitHub, url: "https://github.com/KooEric/arche" }
+      - { label: Example reports, ko: 예시 리포트, url: "https://kooeric.github.io/arche/" }
+      - { label: Marketplace, ko: 마켓플레이스, url: "https://github.com/marketplace/actions/arche-pr-impact" }
+    app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/KooEric/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
+
   - id: fons
+    question: { en: "Can I join a CSV with my database?", ko: "CSV와 DB를 한 번에 조회할 수 있을까?" }
+    environment: "Homebrew · macOS / Linux"
+    hint: { en: "Register a local file with fons add orders orders.csv.", ko: "fons add orders orders.csv로 로컬 파일을 등록하세요." }
     name: fons
     role: { en: "Connect", ko: "연결" }
     tagline: { en: "Query anything, from one binary.", ko: "바이너리 하나로 어떤 데이터든 조회합니다." }
@@ -23,7 +43,7 @@ tools:
     install: |-
       brew tap KooEric/fons https://github.com/KooEric/fons
       brew install KooEric/fons/fons
-      claude mcp add fons -- fons mcp
+      fons version
     links:
       - { label: GitHub, url: "https://github.com/KooEric/fons" }
       - { label: Releases, ko: 릴리스, url: "https://github.com/KooEric/fons/releases" }
@@ -32,6 +52,9 @@ tools:
     app: { category: DeveloperApplication, os: "macOS, Linux", repo: "https://github.com/KooEric/fons", download: "https://github.com/KooEric/fons/releases", language: Go }
 
   - id: de-arsenal
+    question: { en: "Did the new SQL change the totals?", ko: "SQL을 바꾸면 합계도 달라질까?" }
+    environment: "uv · Python 3.11+"
+    hint: { en: "Try the sample in a new folder. Expect three clean rows.", ko: "새 폴더에서 샘플을 실행하면 정리된 세 행이 남습니다." }
     name: DE Arsenal
     role: { en: "Execute and verify", ko: "실행과 검증" }
     tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "중간에 멈춰도 이어서 실행되고, 게시 전에 결과를 확인할 수 있는 파이프라인입니다." }
@@ -40,27 +63,31 @@ tools:
       ko: "파일, API, DB의 데이터를 Parquet로 적재하고 DuckDB로 변환합니다. 새 배치가 무엇을 바꾸는지는 게시하기 전에 확인할 수 있습니다. Libra는 기존 SQL과 새 SQL의 결과를 웨어하우스 안에서 비교하고, Augur는 모델 호출을 AI 게이트웨이로 보내 평가 결과를 채점합니다."
     install: |-
       uv tool install de-arsenal
-      arsenal init csv-cleanup && arsenal run
+      arsenal init csv-cleanup --dest csv-demo &&
+      arsenal check --project csv-demo &&
+        arsenal run --project csv-demo
     links:
       - { label: GitHub, url: "https://github.com/KooEric/de-arsenal" }
       - { label: PyPI, url: "https://pypi.org/project/de-arsenal/" }
       - { label: Libra demo, ko: Libra 예시, url: "https://github.com/KooEric/libra-demo/pull/1" }
     app: { category: DeveloperApplication, os: "macOS, Linux, Windows", repo: "https://github.com/KooEric/de-arsenal", download: "https://pypi.org/project/de-arsenal/", language: Python }
 
-  - id: arche
-    name: arche
-    role: { en: "Understand", ko: "이해" }
-    tagline: { en: "See how far a pull request reaches before you merge it.", ko: "머지하기 전에 PR의 영향 범위를 확인합니다." }
+  - id: guardmeerkat
+    question: { en: "Is my app safe to launch?", ko: "이 앱을 지금 출시해도 될까?" }
+    environment: "Codex CLI · Python 3"
+    hint: { en: "Check for installed, enabled. Start a new thread in the app folder.", ko: "installed, enabled를 확인하고 앱 폴더에서 새 대화를 여세요." }
+    name: Guardmeerkat
+    role: { en: "Launch review", ko: "출시 전 보안 점검" }
+    tagline: { en: "Review app code and agent skills before you ship.", ko: "출시 전에 앱 코드와 에이전트 스킬의 보안 위험을 확인합니다." }
     body:
-      en: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
-      ko: "PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
+      en: "Check for exposed secrets and missing access controls. The agent reviews scanner leads against the code and reports evidence and fixes."
+      ko: "노출된 비밀 키와 빠진 접근 권한 설정을 찾습니다. 에이전트가 스캐너의 단서를 코드와 대조하고 근거와 수정 방법을 알려 줍니다."
     install: |-
-      # .github/workflows/arche.yml
-      - uses: KooEric/arche@v1
-      # or in Claude Code
-      /plugin marketplace add KooEric/arche
+      codex plugin marketplace add KooEric/guardmeerkat
+      codex plugin add guardmeerkat@guardmeerkat
+      codex plugin list
     links:
-      - { label: GitHub, url: "https://github.com/KooEric/arche" }
-      - { label: Example reports, ko: 예시 리포트, url: "https://kooeric.github.io/arche/" }
-      - { label: Marketplace, ko: 마켓플레이스, url: "https://github.com/marketplace/actions/arche-pr-impact" }
-    app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/KooEric/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
+      - { label: GitHub, url: "https://github.com/KooEric/guardmeerkat" }
+      - { label: Demo app, ko: 예제 앱, url: "https://github.com/KooEric/guardmeerkat/tree/main/examples/tablemate" }
+      - { label: Benchmarks, ko: 평가 방법, url: "https://github.com/KooEric/guardmeerkat/blob/main/benchmark/NOTES.md" }
+    app: { category: SecurityApplication, os: "Cross-platform", repo: "https://github.com/KooEric/guardmeerkat", download: "https://github.com/KooEric/guardmeerkat#install", language: Python }

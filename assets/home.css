@@ -1,13 +1,14 @@
 /* Home page (_layouts/tools.html). Posts keep the minima theme. */
 :root {
+  --guard: #98440c;
   --paper: #f4f6f8;
   --ink: #15202b;
   --muted: #566372;
   --rule: #d3dae2;
   --code: #e8edf2;
   --night: #1a2733;
-  --fons: #2f6fc2;
-  --arsenal: #2b8455;
+  --fons: #265fa7;
+  --arsenal: #236e47;
   --arche: #7353c2;
   --sans: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -28,10 +29,40 @@ a:focus-visible { outline: 2px solid var(--fons); outline-offset: 3px; border-ra
 .top nav a[aria-current] { font-weight: 600; }
 .top-lang { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
 
+.top { border-bottom: 1px solid var(--rule); gap: 1rem; }
+.kicker { font: 500 .83rem var(--mono); color: var(--muted); margin-bottom: 1.4rem; letter-spacing: .08em; text-transform: uppercase; }
+.tool-fons { --accent: var(--fons); }
+.tool-arche { --accent: var(--arche); }
+.tool-de-arsenal { --accent: var(--arsenal); }
+.tool-guardmeerkat { --accent: var(--guard); }
+.tool-guardmeerkat h3, .tool-guardmeerkat .tool-links a, .doc-guardmeerkat .tool-links a,
+.doc-guardmeerkat .doc-head h1, .doc-project-guardmeerkat { color: var(--guard); }
+.family { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 4rem; }
+.pick {
+  display: flex; flex-direction: column; gap: .8rem; text-decoration: none;
+  background: white; border: 1px solid var(--rule); border-top: 4px solid var(--accent);
+  padding: 1.3rem; border-radius: 14px; line-height: 1.45; word-break: keep-all;
+}
+.pick:hover, .pick:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, white); }
+.pick strong { font-size: 1.3rem; letter-spacing: -.03em; }
+.pick > span { color: var(--muted); font-size: 1rem; }
+.pick b { display: flex; justify-content: space-between; margin-top: auto; padding-top: .8rem; color: var(--accent); font-size: .9rem; }
+.start { min-width: 0; background: white; border-radius: 10px; align-self: start; border: 1px solid var(--rule); }
+.start summary { padding: .9rem; font-weight: 600; cursor: pointer; font-size: .93rem; }
+.start p { margin: .85rem; font-size: .95rem; word-break: keep-all; }
+.flow-title { margin: 4rem 0 0; line-height: 1.3; }
+@media (max-width: 960px) { .family { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) {
+  .family { gap: .6rem; margin-bottom: 2rem; }
+  .pick { padding: .8rem; gap: .55rem; }
+  .pick strong { font-size: clamp(.84rem, 4.2vw, 1.15rem); }
+  .pick > span, .pick b { font-size: .85rem; }
+  .pick img { width: 36px; height: 36px; }
+}
 .hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem); }
 .hero h1 {
-  margin: 0 0 1.4rem; max-width: 15em;
-  font-size: clamp(2.3rem, 1.2rem + 4.4vw, 4.4rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.025em;
+  margin: 0 0 1.4rem; max-width: 14em;
+  font-size: clamp(2.3rem, 1.2rem + 4.4vw, 4.4rem); line-height: 1.16; font-weight: 700; letter-spacing: -0.025em;
   word-break: keep-all; text-wrap: balance;
 }
 .hero p { margin: 0; max-width: 36em; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); color: var(--muted); word-break: keep-all; }
@@ -72,7 +103,7 @@ a:focus-visible { outline: 2px solid var(--fons); outline-offset: 3px; border-ra
 /* Tools */
 .tools h2, .posts h2 { font-size: 1.05rem; font-weight: 600; color: var(--muted); margin: 0 0 0.5rem; }
 .tool {
-  display: grid; grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 24rem); gap: 1rem 2.5rem;
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr) minmax(0, 21rem); gap: 1rem 2.5rem;
   padding: 2rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem;
 }
 .tool:last-child { border-bottom: 1px solid var(--rule); }
@@ -174,12 +205,13 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
   .top-lang { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 900px) {
-  .tool { grid-template-columns: 1fr; gap: 0.8rem; }
+  .tool { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
 }
 @media (max-width: 560px) {
   .posts li { flex-direction: column; gap: 0.2rem; }
 }
 @media (max-width: 560px) {
-  .top { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-  .top nav { justify-content: flex-start; gap: 0.3rem 1.1rem; }
+  .top { position: relative; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .top nav { justify-content: flex-start; gap: 0.3rem .85rem; font-size: .87rem; }
+  .top-lang { position: absolute; right: max(1.1rem, 4vw); top: 1.4rem; }
 }

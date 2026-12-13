@@ -12,7 +12,7 @@ description: "제가 만든 MCP 서버의 토큰 사용량을 재 보니 측정 
 ---
 
 AI 에이전트용 도구 소개에는 "토큰 N% 절감"이 자주 붙습니다. 저도 제가 만든 MCP 서버
-[fons](https://github.com/KooEric/fons)에 그 문장을 붙이고 싶어서 직접 쟀습니다. 같은 도구,
+[fons](https://github.com/Meerkatia/fons)에 그 문장을 붙이고 싶어서 직접 쟀습니다. 같은 도구,
 같은 버전에서 -66%와 +24%가 함께 나왔습니다.
 
 둘 다 맞는 숫자이고, 세는 단위가 달랐습니다.
@@ -103,7 +103,7 @@ fons 0.5와 arche 1.9 이후로는 제가 잰 모든 조건에서 토큰이 줄�
 무엇과 비교했는지, 답이 맞았는지, 어느 버전인지입니다. 하나라도 빠져 있으면 직접 재 봅니다.
 
 실행 기록 원본과 스크립트는
-[fons/bench/tokens](https://github.com/KooEric/fons/tree/main/bench/tokens)에 있습니다. 표의 숫자가
+[fons/bench/tokens](https://github.com/Meerkatia/fons/tree/main/bench/tokens)에 있습니다. 표의 숫자가
 나온 과정은 [벤치마크 2편](/ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/)에 자세히
 적었습니다.
 

@@ -1,11 +1,11 @@
 /* Home page (_layouts/tools.html). Posts keep the minima theme. */
 :root {
   --guard: #98440c;
-  --paper: #fff9ef;
-  --ink: #342216;
-  --muted: #665546;
-  --rule: #e1d1b8;
-  --code: #f5eddf;
+  --paper: #fafbfc;
+  --ink: #182333;
+  --muted: #506178;
+  --rule: #d9dfe7;
+  --code: #eef2f7;
   --night: #1a2733;
   --fons: #265fa7;
   --arsenal: #236e47;
@@ -264,3 +264,26 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
 .tool-icon { width: 90px; height: 90px; }
 .doc-icon { width: 128px; height: 128px; }
 .tool:target { border-top: 3px solid var(--accent); }
+
+/* Personal portfolio */
+.top-home { font-size: 1.2rem; letter-spacing: -.04em; }
+.portfolio { max-width: 54rem; margin: auto; word-break: keep-all; overflow-wrap: anywhere; }
+.profile { padding: clamp(2rem,5vw,4rem) 0; }
+.profile h1 { margin: 0; font-size: clamp(3rem,6vw,4.6rem); line-height: 1.1; letter-spacing: -.055em; }
+.profile p { max-width: 36em; color: var(--muted); font-size: 1.17rem; }
+.profile a, .resources a { display: inline-block; margin-right: 1.3rem; color: var(--fons); font-weight: 600; }
+.portfolio section { margin-bottom: 3rem; scroll-margin-top: 1rem; }
+.portfolio h2 { font-size: 1.45rem; margin: 0 0 1rem; }
+.portfolio ul { padding: 0; margin: 0; list-style: none; }
+.portfolio li { display: grid; grid-template-columns: 8rem 1fr; align-items: baseline; border-top: 1px solid var(--rule); padding: 1rem 0; }
+.portfolio time { color: var(--muted); font: .88rem var(--mono); }
+.portfolio li a, .work a { text-decoration: none; font-weight: 600; }
+.portfolio li a:hover, .work a:hover strong { color: var(--fons); text-decoration: underline; }
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.work a { display: grid; grid-template-columns: 38px 1fr; gap: .5rem 1rem; align-items: center; padding: 1.25rem; background: white; border: 1px solid var(--rule); border-radius: 12px; }
+.work span { grid-column: 1 / -1; color: var(--muted); font-weight: 400; font-size: .95rem; }
+@media (max-width: 600px) {
+  .portfolio li, .work { grid-template-columns: 1fr; }
+  .portfolio li { gap: .35rem; }
+}
+.work img { border-radius: 50%; }

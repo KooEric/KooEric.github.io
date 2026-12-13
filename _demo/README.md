@@ -6,7 +6,7 @@ Order 2 appears twice in the synthetic CSV from DE Arsenal. The report initially
 
 ## Run locally
 
-Use Bash on Linux or macOS, Python 3.11+, Git, [fons](https://github.com/KooEric/fons#install) and [DE Arsenal](https://github.com/KooEric/de-arsenal#install) on PATH. The script reads the arche and guardmeerkat plugin paths from the default Claude Code user installation. You can also pass both plugin roots explicitly as shown below. No model API key or real sales data is needed.
+Use Bash on Linux or macOS, Python 3.11+, Git, [fons](https://github.com/Meerkatia/fons#install) and [DE Arsenal](https://github.com/Meerkatia/de-arsenal#install) on PATH. The script reads the arche and guardmeerkat plugin paths from the default Claude Code user installation. You can also pass both plugin roots explicitly as shown below. No model API key or real sales data is needed.
 
 ```bash
 git clone --depth 1 https://github.com/KooEric/KooEric.github.io.git

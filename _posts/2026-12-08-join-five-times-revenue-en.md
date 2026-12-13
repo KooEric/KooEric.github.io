@@ -36,7 +36,7 @@ check the properties someone thought to write down. Neither looks at how the res
 
 ## Compare the results, not only the query
 
-[libra](https://github.com/KooEric/de-arsenal/tree/main/packages/libra) runs the old and
+[libra](https://github.com/Meerkatia/de-arsenal/tree/main/packages/libra) runs the old and
 the new version of a model inside your warehouse and reports how the result moved. Only
 aggregates come back: row counts, empty and duplicate keys, keys that appear on one side
 only, how many values changed, and columns added, removed or retyped.
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: KooEric/de-arsenal@v1.0.3
+      - uses: Meerkatia/de-arsenal@v1.0.3
         with:
           sql: models/orders.sql
           key: o_orderkey
@@ -113,7 +113,7 @@ can run `libra diff` on its own change and see the 245,606 duplicates before it 
 
 ## The rest of DE Arsenal
 
-libra is part of [DE Arsenal](https://github.com/KooEric/de-arsenal), a set of data
+libra is part of [DE Arsenal](https://github.com/Meerkatia/de-arsenal), a set of data
 pipeline tools that run on one machine. It includes ingestion that resumes after `kill -9` without duplicating
 rows, DuckDB transforms written as YAML that you or an agent can edit, and checks that
 run before anything is published. It also ships as a Claude Code plugin, so an agent can build
@@ -121,7 +121,7 @@ and check a pipeline from a request like "merge these Excel exports and drop dup
 
 libra is marked experimental, so its options may change within 1.x. Issues and pull requests
 are welcome. Some issues are labelled
-[good first issue](https://github.com/KooEric/de-arsenal/labels/good%20first%20issue).
+[good first issue](https://github.com/Meerkatia/de-arsenal/labels/good%20first%20issue).
 
 ![The comment libra posted on the demo pull request](/assets/libra-pr-comment.png)
 

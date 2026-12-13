@@ -4,7 +4,7 @@ project: arche
 lang: ko
 alt: /projects/arche/
 title: "arche: PR이 영향을 주는 SQL 컬럼과 파일을 머지 전에 확인"
-image: /assets/icons/arche-card-ko.png
+image: /assets/meerkatia/arche.webp
 description: "arche는 PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남겨, 머지 전에 무엇을 확인할지 알려 줍니다."
 ---
 
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: KooEric/arche@v1
+      - uses: Meerkatia/arche@v1
         with:
           lang: ko
 ```
@@ -50,11 +50,11 @@ jobs:
 arche는 Agent Skill로도 쓸 수 있습니다. 저장소를 분석해 핵심 파일, 의존성, 기능 흐름, 컬럼 리니지를 정리한 오프라인 HTML 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 함께 적습니다. Python 3.9 이상이 필요합니다.
 
 ```text
-/plugin marketplace add KooEric/arche
-/plugin install arche@arche
+/plugin marketplace add Meerkatia/skills
+/plugin install arche@meerkatia
 ```
 
-설치한 뒤 저장소를 열고 `/arche:arche`를 실행하세요. Codex에서는 `$skill-installer https://github.com/KooEric/arche/tree/main/skills/arche`로 설치합니다. 샘플 저장소 두 곳의 결과는 [예시 리포트](https://kooeric.github.io/arche/)에서 볼 수 있습니다.
+설치한 뒤 저장소를 열고 `/arche:arche`를 실행하세요. Codex에서는 `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`로 설치합니다. 샘플 저장소 두 곳의 결과는 [예시 리포트](https://meerkatia.github.io/arche/)에서 볼 수 있습니다.
 
 ## fons, DE Arsenal과 함께 쓰기
 

@@ -36,7 +36,7 @@ WHERE o.o_orderdate >= DATE '1995-01-01'
 
 ## 쿼리뿐 아니라 결과를 비교하기
 
-[libra](https://github.com/KooEric/de-arsenal/tree/main/packages/libra)는 모델의 이전
+[libra](https://github.com/Meerkatia/de-arsenal/tree/main/packages/libra)는 모델의 이전
 버전과 새 버전을 웨어하우스 안에서 각각 실행하고, 결과가 어떻게 달라졌는지 알려 줍니다.
 가져오는 값은 행 수, 비어 있거나 중복된 키, 한쪽에만 있는 키, 값이 바뀐 행 수, 추가 또는
 삭제되거나 타입이 바뀐 컬럼 같은 집계값뿐입니다.
@@ -84,7 +84,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: KooEric/de-arsenal@v1.0.3
+      - uses: Meerkatia/de-arsenal@v1.0.3
         with:
           sql: models/orders.sql
           key: o_orderkey
@@ -112,14 +112,14 @@ libra의 JSON 출력(`--format json`)은 에이전트가 읽기 위한 것입니
 
 ## DE Arsenal의 다른 도구
 
-libra는 한 대의 머신에서 실행하는 데이터 파이프라인 도구 모음인 [DE Arsenal](https://github.com/KooEric/de-arsenal)에
+libra는 한 대의 머신에서 실행하는 데이터 파이프라인 도구 모음인 [DE Arsenal](https://github.com/Meerkatia/de-arsenal)에
 포함되어 있습니다. DE Arsenal에는 `kill -9`로 중단돼도 중복 없이 이어서 받는 수집 도구,
 사람과 에이전트가 모두 고칠 수 있는 YAML 기반 DuckDB 변환, 게시 전에 실행되는 검사가 있습니다. Claude Code 플러그인도 제공하므로 "이 엑셀 파일들을 합치고 중복
 사번을 빼 줘" 같은 요청만으로 에이전트가 파이프라인을 만들고 확인할 수 있습니다.
 
 libra는 실험 단계라서 1.x 안에서도 옵션이 바뀔 수 있습니다. 이슈와 PR을 환영하며,
 처음 기여하기 좋은 이슈에는
-[good first issue](https://github.com/KooEric/de-arsenal/labels/good%20first%20issue)
+[good first issue](https://github.com/Meerkatia/de-arsenal/labels/good%20first%20issue)
 라벨을 달아 두었습니다.
 
 ![데모 PR에 libra가 단 댓글](/assets/libra-pr-comment.png)

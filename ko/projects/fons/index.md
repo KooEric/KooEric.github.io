@@ -4,7 +4,7 @@ project: fons
 lang: ko
 alt: /projects/fons/
 title: "fons: 여러 데이터 소스를 SQL 한 번으로 조회하는 CLI와 MCP 서버"
-image: /assets/icons/fons-card-ko.png
+image: /assets/meerkatia/fons.webp
 description: "fons는 데이터 소스를 한 번 등록해 두면 SQL 한 문장으로 조회하고 조인할 수 있게 해 주고, MCP로 AI 에이전트에게 읽기 전용 접근을 제공합니다."
 ---
 
@@ -26,10 +26,10 @@ fons에 데이터 소스를 한 번 등록하면, 그 소스를 SQL 한 문장�
 ## 설치
 
 ```bash
-brew tap KooEric/fons https://github.com/KooEric/fons
-brew install KooEric/fons/fons
+brew tap Meerkatia/fons https://github.com/Meerkatia/fons
+brew install Meerkatia/fons/fons
 # 또는
-curl -fsSL https://raw.githubusercontent.com/KooEric/fons/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Meerkatia/fons/main/install.sh | sh
 ```
 
 Linux와 macOS의 amd64, arm64용 빌드가 있습니다. 설치 스크립트는 SHA-256 체크섬을 확인합니다.
@@ -43,10 +43,10 @@ claude mcp add fons -- fons mcp
 Claude Code 플러그인을 설치하면 MCP 서버와 사용법을 담은 스킬이 함께 추가됩니다.
 
 ```text
-/plugin install fons --marketplace KooEric/fons
+/plugin install fons --marketplace Meerkatia/fons
 ```
 
-Claude Desktop, Cursor 등 다른 클라이언트 설정은 [docs/mcp.md](https://github.com/KooEric/fons/blob/main/docs/mcp.md)를 참고하세요.
+Claude Desktop, Cursor 등 다른 클라이언트 설정은 [docs/mcp.md](https://github.com/Meerkatia/fons/blob/main/docs/mcp.md)를 참고하세요.
 
 ## 토큰 사용량
 
@@ -59,7 +59,7 @@ Claude Desktop, Cursor 등 다른 클라이언트 설정은 [docs/mcp.md](https:
 | 로컬 SQLite 파일 | `sqlite3` | 30/30 | 8,950 | 3 | $0.255 |
 | 로컬 SQLite 파일 | fons | 30/30 | 6,396 | 2 | $0.278 |
 
-두 환경 모두 fons 쪽이 입력 토큰과 턴이 적었습니다. 로컬 소스는 fons가 세션을 시작할 때 테이블과 컬럼을 미리 알려 주기 때문에, 에이전트가 대개 쿼리 한 번으로 답했고 입력 토큰이 `sqlite3`보다 29% 적었습니다. 웨어하우스에서는 `psql`이 처음에 다른 스키마에서 테이블을 찾은 반면, fons는 호출 한 번으로 모든 테이블과 컬럼을 확인했고 입력 토큰이 21% 적었습니다. 비용은 웨어하우스에서 같았고 로컬 파일에서는 fons가 9%쯤 비쌌습니다. 세션을 시작할 때 보내는 스키마가 프롬프트 캐시에 쓰이는데, 두 턴짜리 세션에서는 이 캐시 쓰기 비용이 아낀 캐시 읽기보다 크기 때문입니다. 측정한 fons는 다음 릴리스에 들어갈 버전입니다. 질문, 데이터, 실행 스크립트, 원본 기록은 [fons PR #18](https://github.com/KooEric/fons/pull/18)의 `bench/tokens`에 있습니다.
+두 환경 모두 fons 쪽이 입력 토큰과 턴이 적었습니다. 로컬 소스는 fons가 세션을 시작할 때 테이블과 컬럼을 미리 알려 주기 때문에, 에이전트가 대개 쿼리 한 번으로 답했고 입력 토큰이 `sqlite3`보다 29% 적었습니다. 웨어하우스에서는 `psql`이 처음에 다른 스키마에서 테이블을 찾은 반면, fons는 호출 한 번으로 모든 테이블과 컬럼을 확인했고 입력 토큰이 21% 적었습니다. 비용은 웨어하우스에서 같았고 로컬 파일에서는 fons가 9%쯤 비쌌습니다. 세션을 시작할 때 보내는 스키마가 프롬프트 캐시에 쓰이는데, 두 턴짜리 세션에서는 이 캐시 쓰기 비용이 아낀 캐시 읽기보다 크기 때문입니다. 측정한 fons는 다음 릴리스에 들어갈 버전입니다. 질문, 데이터, 실행 스크립트, 원본 기록은 [fons PR #18](https://github.com/Meerkatia/fons/pull/18)의 `bench/tokens`에 있습니다.
 
 ### arche와 함께 쓰기
 
@@ -84,7 +84,7 @@ fons 0.5와 arche 1.9에서 세션마다 드는 고정 비용을 줄였습니다
 | `sqlite3`와 `git` | 15/15 | 12,714 | 4 | $0.179 |
 | fons 소스에서 Libra, arche와 함께 | 15/15 | 9,006 | 3 | $0.122 |
 
-두 방법 모두 전부 맞혔습니다. 셸 에이전트는 diff를 읽고 변경 전후 쿼리를 직접 작성했습니다. Libra 에이전트는 `libra diff`를 한 번 호출하고 그 숫자를 보고했으며, 입력 토큰은 29%, 비용은 32% 적었습니다. 또 Libra 에이전트는 데이터베이스에 직접 접근하지 않았습니다. 셸에서 실행할 수 있는 명령이 `libra`, `git`, `cat`뿐이었습니다. 변경이 작고 데이터가 로컬 파일이었으므로, 큰 모델이나 원격 웨어하우스는 이 숫자에 포함되지 않습니다. 측정한 Libra와 arche는 [de-arsenal PR #130](https://github.com/KooEric/de-arsenal/pull/130)과 [arche PR #52](https://github.com/KooEric/arche/pull/52)에 있고, 원본 기록은 fons PR #18의 `bench/tokens`에 있습니다.
+두 방법 모두 전부 맞혔습니다. 셸 에이전트는 diff를 읽고 변경 전후 쿼리를 직접 작성했습니다. Libra 에이전트는 `libra diff`를 한 번 호출하고 그 숫자를 보고했으며, 입력 토큰은 29%, 비용은 32% 적었습니다. 또 Libra 에이전트는 데이터베이스에 직접 접근하지 않았습니다. 셸에서 실행할 수 있는 명령이 `libra`, `git`, `cat`뿐이었습니다. 변경이 작고 데이터가 로컬 파일이었으므로, 큰 모델이나 원격 웨어하우스는 이 숫자에 포함되지 않습니다. 측정한 Libra와 arche는 [de-arsenal PR #130](https://github.com/Meerkatia/de-arsenal/pull/130)과 [arche PR #52](https://github.com/Meerkatia/arche/pull/52)에 있고, 원본 기록은 fons PR #18의 `bench/tokens`에 있습니다.
 
 ## 지원하는 소스
 

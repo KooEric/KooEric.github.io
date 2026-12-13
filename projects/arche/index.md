@@ -4,7 +4,7 @@ project: arche
 lang: en
 alt: /ko/projects/arche/
 title: "arche: see which SQL columns a pull request affects"
-image: /assets/icons/arche-card-en.png
+image: /assets/meerkatia/arche.webp
 description: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, so reviewers know what to check before merging."
 ---
 
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: KooEric/arche@v1
+      - uses: Meerkatia/arche@v1
 ```
 
 - arche keeps one comment per pull request and updates it on every push. If the analysis fails, it leaves a warning and does not block the merge.
@@ -48,11 +48,11 @@ jobs:
 arche also works as an Agent Skill. It scans a repository and writes an offline HTML report on key files, dependencies, feature flows and column lineage, with a source line for each finding. It needs Python 3.9 or later.
 
 ```text
-/plugin marketplace add KooEric/arche
-/plugin install arche@arche
+/plugin marketplace add Meerkatia/skills
+/plugin install arche@meerkatia
 ```
 
-Then open the repository and run `/arche:arche`. In Codex, install it with `$skill-installer https://github.com/KooEric/arche/tree/main/skills/arche`. The [example reports](https://kooeric.github.io/arche/) show the output for two sample repositories.
+Then open the repository and run `/arche:arche`. In Codex, install it with `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`. The [example reports](https://meerkatia.github.io/arche/) show the output for two sample repositories.
 
 ## With fons and DE Arsenal
 

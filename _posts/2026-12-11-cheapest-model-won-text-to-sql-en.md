@@ -25,7 +25,7 @@ wrong answers one at a time and found three things the scoreboard does not show.
 
 ## How I measured
 
-The eval ran on Augur, the text-to-SQL tool in [DE Arsenal](https://github.com/KooEric/de-arsenal).
+The eval ran on Augur, the text-to-SQL tool in [DE Arsenal](https://github.com/Meerkatia/de-arsenal).
 The data is a synthetic shop with 400 orders, 40 customers and 7 products. The 42 questions come in
 five levels, from counting one table through JOINs and monthly totals to trap questions that have
 no answer.
@@ -115,7 +115,7 @@ fix the grader and one problem my own settings caused. A different model fixes n
 
 I did not compute the costs myself. Calls sent through Cloudflare AI Gateway leave cost and latency
 per model in its logs, and `augur scorecard` joins those logs with the eval results. The gateway
-setup is in the [Augur README](https://github.com/KooEric/de-arsenal/tree/main/packages/augur).
+setup is in the [Augur README](https://github.com/Meerkatia/de-arsenal/tree/main/packages/augur).
 
 ```bash
 pip install de-augur
@@ -126,7 +126,7 @@ augur scorecard claude
 ```
 
 The 42 questions are in
-[cases.yaml](https://github.com/KooEric/de-arsenal/blob/main/packages/augur/eval/cases.yaml). Swap
+[cases.yaml](https://github.com/Meerkatia/de-arsenal/blob/main/packages/augur/eval/cases.yaml). Swap
 in your own schema and questions and the ranking may change.
 
 ## Limits

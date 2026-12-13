@@ -7,14 +7,15 @@ import json, sys
 from pathlib import Path
 
 index = Path.home() / ".claude/plugins/installed_plugins.json"
-key = sys.argv[1] + "@kooeric"
 if index.is_file():
-    for plugin in json.loads(index.read_text())["plugins"].get(key, []):
-        if plugin["scope"] == "user":
-            print(plugin["installPath"])
-            break
-    else:
-        raise SystemExit(f"Install {key} in user scope or pass both plugin paths.")
+    plugins = json.loads(index.read_text())["plugins"]
+    for channel in ("meerkatia", "kooeric"):
+        for plugin in plugins.get(f"{sys.argv[1]}@{channel}", []):
+            if plugin["scope"] == "user" and Path(plugin["installPath"]).is_dir():
+                print(plugin["installPath"])
+                sys.exit(0)
+    raise SystemExit(f"Install {sys.argv[1]}@meerkatia in user scope or pass both plugin paths.")
+
 else:
     raise SystemExit("Pass both plugin paths. See _demo/README.md.")
 PYTHON

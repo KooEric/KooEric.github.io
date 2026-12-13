@@ -4,7 +4,7 @@ project: fons
 lang: en
 alt: /ko/projects/fons/
 title: "fons: query any data source with SQL, read-only MCP for agents"
-image: /assets/icons/fons-card-en.png
+image: /assets/meerkatia/fons.webp
 description: "fons registers a data source once so you can query or join it in a single SQL statement, and gives AI agents read-only access over MCP."
 ---
 
@@ -26,10 +26,10 @@ fons registers a data source once. After that you can query it, or join it with 
 ## Install
 
 ```bash
-brew tap KooEric/fons https://github.com/KooEric/fons
-brew install KooEric/fons/fons
+brew tap Meerkatia/fons https://github.com/Meerkatia/fons
+brew install Meerkatia/fons/fons
 # or
-curl -fsSL https://raw.githubusercontent.com/KooEric/fons/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Meerkatia/fons/main/install.sh | sh
 ```
 
 Builds are available for Linux and macOS on amd64 and arm64. The install script checks the SHA-256 checksum.
@@ -43,10 +43,10 @@ claude mcp add fons -- fons mcp
 The Claude Code plugin adds the server and a short skill that explains how to use it:
 
 ```text
-/plugin install fons --marketplace KooEric/fons
+/plugin install fons --marketplace Meerkatia/fons
 ```
 
-Setup for Claude Desktop, Cursor and other clients is in [docs/mcp.md](https://github.com/KooEric/fons/blob/main/docs/mcp.md).
+Setup for Claude Desktop, Cursor and other clients is in [docs/mcp.md](https://github.com/Meerkatia/fons/blob/main/docs/mcp.md).
 
 ## Token use
 
@@ -59,7 +59,7 @@ We measured whether an agent spends fewer tokens going through fons than reading
 | Local SQLite file | `sqlite3` | 30/30 | 8,950 | 3 | $0.255 |
 | Local SQLite file | fons | 30/30 | 6,396 | 2 | $0.278 |
 
-fons used fewer input tokens and fewer turns in both setups. For a local source, fons lists the tables and columns in its instructions when the session starts, so the agent usually answered with a single query: 29% fewer input tokens than with `sqlite3`. On the warehouse, `psql` first looked for the tables in the wrong schema, while fons listed every table with its columns in one call: 21% fewer input tokens. Cost was the same on the warehouse and about 9% higher on the local file, because the schema sent at the start of each session is written to the prompt cache, which costs more than the cache reads it saves in a two-turn session. The measured fons is the version in the next release. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/KooEric/fons/pull/18) (`bench/tokens`).
+fons used fewer input tokens and fewer turns in both setups. For a local source, fons lists the tables and columns in its instructions when the session starts, so the agent usually answered with a single query: 29% fewer input tokens than with `sqlite3`. On the warehouse, `psql` first looked for the tables in the wrong schema, while fons listed every table with its columns in one call: 21% fewer input tokens. Cost was the same on the warehouse and about 9% higher on the local file, because the schema sent at the start of each session is written to the prompt cache, which costs more than the cache reads it saves in a two-turn session. The measured fons is the version in the next release. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/Meerkatia/fons/pull/18) (`bench/tokens`).
 
 ### With arche
 
@@ -84,7 +84,7 @@ Libra, in [de-arsenal](/projects/de-arsenal/), runs the old and new version of a
 | `sqlite3` and `git` | 15/15 | 12,714 | 4 | $0.179 |
 | Libra on a fons source, with arche | 15/15 | 9,006 | 3 | $0.122 |
 
-Both got every answer right. The shell agent read the diff and wrote its own before and after queries. The Libra agent made one `libra diff` call and reported its numbers, using 29% fewer input tokens and costing 32% less. It also never had direct access to the database: its shell could only run `libra`, `git` and `cat`. The changes were small and the data was a local file, so larger models and remote warehouses are not covered by these numbers. The measured Libra and arche are in [de-arsenal PR #130](https://github.com/KooEric/de-arsenal/pull/130) and [arche PR #52](https://github.com/KooEric/arche/pull/52), and the raw runs are in `bench/tokens` of fons PR #18.
+Both got every answer right. The shell agent read the diff and wrote its own before and after queries. The Libra agent made one `libra diff` call and reported its numbers, using 29% fewer input tokens and costing 32% less. It also never had direct access to the database: its shell could only run `libra`, `git` and `cat`. The changes were small and the data was a local file, so larger models and remote warehouses are not covered by these numbers. The measured Libra and arche are in [de-arsenal PR #130](https://github.com/Meerkatia/de-arsenal/pull/130) and [arche PR #52](https://github.com/Meerkatia/arche/pull/52), and the raw runs are in `bench/tokens` of fons PR #18.
 
 ## Sources
 

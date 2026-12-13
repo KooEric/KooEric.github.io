@@ -143,7 +143,7 @@ fons 0.5와 arche 1.9부터는 제가 잰 모든 환경에서 토큰도 함께 �
 이런 도구는 제가 가진 실제 데이터로 돌려 보기 전에는 믿지 않으려고 합니다.
 
 위 벤치마크 결과는 누구나 다시 확인해 볼 수 있습니다. 에이전트 실행 기록은
-[fons/bench/tokens/runs](https://github.com/KooEric/fons/tree/main/bench/tokens/runs)에 있고,
+[fons/bench/tokens/runs](https://github.com/Meerkatia/fons/tree/main/bench/tokens/runs)에 있고,
 게이트웨이에는 모델 호출마다 로그가, fons에는 쿼리마다 감사 기록이 남습니다.
 
 ## 한계
@@ -170,13 +170,13 @@ fons 0.5와 arche 1.9부터는 제가 잰 모든 환경에서 토큰도 함께 �
 SQLite 엔진은 DE Arsenal 1.5.0에서 추가됐습니다.
 
 ```bash
-brew tap KooEric/fons https://github.com/KooEric/fons
-brew install KooEric/fons/fons
+brew tap Meerkatia/fons https://github.com/Meerkatia/fons
+brew install Meerkatia/fons/fons
 claude mcp add fons -- fons mcp
 ```
 
 벤치마크를 자기 데이터와 질문으로 다시 돌려 보려면
-[벤치마크 README](https://github.com/KooEric/fons/blob/main/bench/tokens/README.md)부터 보시면
+[벤치마크 README](https://github.com/Meerkatia/fons/blob/main/bench/tokens/README.md)부터 보시면
 됩니다. 세 저장소 모두 이슈와 PR을 환영합니다.
 
 _English: [An AI data agent over MCP, part 2: accuracy, safety, SQL change review and tokens](/projects/fons/blog/ai-agent-accuracy-safety-tokens/)_

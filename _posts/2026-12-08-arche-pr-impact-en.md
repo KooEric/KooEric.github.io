@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: KooEric/arche@v1</code></pre>
+      - uses: Meerkatia/arche@v1</code></pre>
 
   <ul>
     <li>One comment per pull request. Each push edits it in place.</li>
@@ -102,10 +102,10 @@ jobs:
 
   <p>arche started as an Agent Skill for mapping a repository you didn't write: key files, dependencies, feature flows and column lineage, each finding tied to a source line, in an offline HTML report. The PR comment runs the same scan on two commits. You can try the skill in Claude Code with two lines:</p>
 
-<pre><code>/plugin marketplace add KooEric/arche
-/plugin install arche@arche</code></pre>
+<pre><code>/plugin marketplace add Meerkatia/skills
+/plugin install arche@meerkatia</code></pre>
 
-  <p>The <a href="https://kooeric.github.io/arche/">example reports</a> show what the skill produces on two small sample repositories.</p>
+  <p>The <a href="https://meerkatia.github.io/arche/">example reports</a> show what the skill produces on two small sample repositories.</p>
 
-  <p class="end">arche is MIT licensed. If lineage stops early on your dbt or Airflow repository, <a href="https://github.com/KooEric/arche/issues">open an issue</a> with an example of the SQL that broke it.</p>
+  <p class="end">arche is MIT licensed. If lineage stops early on your dbt or Airflow repository, <a href="https://github.com/Meerkatia/arche/issues">open an issue</a> with an example of the SQL that broke it.</p>
 {% endraw %}

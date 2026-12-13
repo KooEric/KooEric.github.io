@@ -25,7 +25,7 @@ Sonnet은 GPT-4o-mini보다 61배 비쌌고 3문제를 더 틀렸습니다. 틀�
 
 ## 측정 방법
 
-평가는 [DE Arsenal](https://github.com/KooEric/de-arsenal)의 text-to-SQL 도구인 Augur로 했습니다.
+평가는 [DE Arsenal](https://github.com/Meerkatia/de-arsenal)의 text-to-SQL 도구인 Augur로 했습니다.
 데이터는 주문 400행, 고객 40행, 상품 7행짜리 가상 쇼핑몰입니다. 문제 42개는 테이블 하나를 세는
 것부터 JOIN, 월별 집계, 답이 없는 함정 질문까지 다섯 단계로 나뉩니다.
 
@@ -110,7 +110,7 @@ Llama를 고르겠습니다.
 
 비용은 제가 계산하지 않았습니다. 호출을 Cloudflare AI Gateway로 보내면 로그에 모델별 비용과 지연
 시간이 남고, `augur scorecard`가 그 로그를 평가 결과와 합칩니다. 게이트웨이 설정은
-[Augur README](https://github.com/KooEric/de-arsenal/tree/main/packages/augur)에 있습니다.
+[Augur README](https://github.com/Meerkatia/de-arsenal/tree/main/packages/augur)에 있습니다.
 
 ```bash
 pip install de-augur
@@ -120,7 +120,7 @@ augur eval eval/cases.yaml --provider workers-ai --run-id llama
 augur scorecard claude
 ```
 
-문제 42개는 [cases.yaml](https://github.com/KooEric/de-arsenal/blob/main/packages/augur/eval/cases.yaml)에
+문제 42개는 [cases.yaml](https://github.com/Meerkatia/de-arsenal/blob/main/packages/augur/eval/cases.yaml)에
 있습니다. 자기 스키마와 질문으로 바꿔서 돌려 보면 다른 순위가 나올 수 있습니다.
 
 ## 한계

@@ -150,7 +150,7 @@ cost was, and that told me what to cut in fons 0.5. The real app data found thre
 shop never triggered, so I would not trust a tool like this before running it on data I own.
 
 You can check every benchmark result above. The agent runs are in
-[fons/bench/tokens/runs](https://github.com/KooEric/fons/tree/main/bench/tokens/runs), the
+[fons/bench/tokens/runs](https://github.com/Meerkatia/fons/tree/main/bench/tokens/runs), the
 gateway keeps a log entry for every model call, and fons keeps an audit record of every query.
 
 ## Limits
@@ -177,13 +177,13 @@ Everything here is in fons v0.6.0, arche v1.9.0 and DE Arsenal v1.5.0, which add
 engine to Libra:
 
 ```bash
-brew tap KooEric/fons https://github.com/KooEric/fons
-brew install KooEric/fons/fons
+brew tap Meerkatia/fons https://github.com/Meerkatia/fons
+brew install Meerkatia/fons/fons
 claude mcp add fons -- fons mcp
 ```
 
 To rerun the benchmark on your own data and questions, start with the
-[benchmark README](https://github.com/KooEric/fons/blob/main/bench/tokens/README.md).
+[benchmark README](https://github.com/Meerkatia/fons/blob/main/bench/tokens/README.md).
 Issues and pull requests are welcome on all three repositories.
 
 _한국어판: [MCP로 연결한 AI 데이터 에이전트 2편: 정확도, 개인 정보, SQL 변경 검증, 토큰](/ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/)_

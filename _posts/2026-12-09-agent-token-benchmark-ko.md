@@ -42,13 +42,13 @@ JOIN이나 "매출"의 정의를 잘못 쓴 필터도 정상적으로 돌고, �
 
 구성은 여섯 부분입니다.
 
-- [fons](https://github.com/KooEric/fons)는 MCP로 에이전트를 데이터 소스에 연결합니다.
+- [fons](https://github.com/Meerkatia/fons)는 MCP로 에이전트를 데이터 소스에 연결합니다.
   DuckDB가 들어 있는 Go 바이너리 하나입니다. 에이전트는 읽기 전용 도구만 쓰고, 민감한 컬럼은
   마스킹되고, 행 수에 상한이 걸리고, 소스마다 허용·차단 정책을 둘 수 있고, 모든 쿼리가 감사
   로그에 남습니다. DB 비밀번호는 fons만 갖고 있습니다.
-- [DE Arsenal](https://github.com/KooEric/de-arsenal)은 파이프라인을 실행합니다. 적재,
+- [DE Arsenal](https://github.com/Meerkatia/de-arsenal)은 파이프라인을 실행합니다. 적재,
   DuckDB 변환, 게시 전 검사를 맡습니다.
-- [arche](https://github.com/KooEric/arche)는 SQL 저장소를 읽고 모델마다 어떤 테이블, 조인,
+- [arche](https://github.com/Meerkatia/arche)는 SQL 저장소를 읽고 모델마다 어떤 테이블, 조인,
   필터를 쓰는지 기록합니다. 회사의 정의는 이 모델들에 들어 있습니다.
 - DE Arsenal에 들어 있는 Libra는 SQL 모델의 기존 버전과 새 버전을 실행해 건수와 합계만
   돌려줍니다. 머지하기 전에 변경을 확인하는 데 씁니다.
@@ -78,7 +78,7 @@ JOIN이나 "매출"의 정의를 잘못 쓴 필터도 정상적으로 돌고, �
 `cat`이 있는 셸을 쓰고, 다른 쪽은 fons의 MCP 도구를 쓰면서 경우에 따라 arche나 Libra를 더합니다.
 질문마다 정답이 있고, 토큰, 턴 수, 시간, 비용은 Claude Code의 stream-json 출력에서 읽었습니다.
 데이터는 테이블 12개, 주문 16,000건짜리 가상 쇼핑몰이고, 스크립트와 실행 기록 원본은
-[fons/bench/tokens](https://github.com/KooEric/fons/tree/main/bench/tokens)에 있습니다.
+[fons/bench/tokens](https://github.com/Meerkatia/fons/tree/main/bench/tokens)에 있습니다.
 
 <figure>
 {% include bench-results.svg lang="ko" %}

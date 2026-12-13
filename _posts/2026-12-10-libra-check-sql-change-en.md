@@ -30,7 +30,7 @@ went from 10.80 billion to 11.20 billion, because returned line items now count 
 
 ## What Libra does
 
-Libra is the part of [DE Arsenal](https://github.com/KooEric/de-arsenal) that checks a SQL
+Libra is the part of [DE Arsenal](https://github.com/Meerkatia/de-arsenal) that checks a SQL
 change by its result. You give it a SQL model and the git commit to compare with, or two SQL
 files. It runs both versions in the database that holds the data (DuckDB, SQLite, Databricks or
 Snowflake) and returns numbers only:
@@ -46,7 +46,7 @@ and `revenue` by 393,546,450.91.
 
 ## Which line caused it
 
-[arche](https://github.com/KooEric/arche) reads a SQL repository and records each model's
+[arche](https://github.com/Meerkatia/arche) reads a SQL repository and records each model's
 tables, joins, filters and columns with their line numbers. Give Libra arche runs of both
 commits and it names the filter, JOIN or GROUP BY whose text changed next to the difference it
 likely caused. Here it is line 9, `removed: filter lineitem.l_returnflag`. Libra calls this a
@@ -99,7 +99,7 @@ libra diff models/customer_revenue.sql --git HEAD~1 --key o_custkey --database t
 ```
 
 Libra is marked experimental, so its options may change within 1.x. The full option list is in
-the [Libra README](https://github.com/KooEric/de-arsenal/tree/main/packages/libra). Issues and
+the [Libra README](https://github.com/Meerkatia/de-arsenal/tree/main/packages/libra). Issues and
 pull requests are welcome.
 
 _한국어판: [Libra: SQL을 바꾸면 결과가 어떻게 달라지는지 머지 전에 확인하기](/ko/projects/de-arsenal/blog/libra-check-sql-change/)_

@@ -12,7 +12,7 @@ description: "I measured the token use of my own MCP server and got -66% and +24
 ---
 
 Tools for AI agents often advertise "N% fewer tokens". I wanted that line for
-[fons](https://github.com/KooEric/fons), the MCP server I build, so I measured it. The same tool at
+[fons](https://github.com/Meerkatia/fons), the MCP server I build, so I measured it. The same tool at
 the same version gave me -66% and +24%.
 
 Both numbers are correct. They count different units.
@@ -106,7 +106,7 @@ whether cost fell too, the baseline, the accuracy and the version. If one is mis
 myself.
 
 The raw runs and scripts are in
-[fons/bench/tokens](https://github.com/KooEric/fons/tree/main/bench/tokens). The story behind each
+[fons/bench/tokens](https://github.com/Meerkatia/fons/tree/main/bench/tokens). The story behind each
 row is in [part 2 of the benchmark](/projects/fons/blog/ai-agent-accuracy-safety-tokens/).
 
 ## Limits

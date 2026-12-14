@@ -31,42 +31,42 @@
   title: "주문 CSV를 두 번 처리해도 매출은 159.49달러였다"
   url: "https://meerkatia.github.io/ko/projects/de-arsenal/blog/second-run/"
 - lang: en
-  date: "2026-12-14 10:02:00 +0900"
+  date: "2026-12-13 10:02:00 +0900"
   project: guardmeerkat
   title: "Why guardmeerkat issued 30 fewer release holds on the same code"
   url: "https://meerkatia.github.io/projects/guardmeerkat/blog/release-verdicts/"
 - lang: ko
-  date: "2026-12-14 10:02:00 +0900"
+  date: "2026-12-13 10:02:00 +0900"
   project: guardmeerkat
   title: "검사 규칙을 고치자 출시 보류 판정이 62건에서 32건으로 줄었다"
   url: "https://meerkatia.github.io/ko/projects/guardmeerkat/blog/release-verdicts/"
 - lang: en
-  date: "2026-12-14 10:01:00 +0900"
+  date: "2026-12-13 10:01:00 +0900"
   project: arche
   title: "Comparing the skill files shipped to Claude Code and Codex"
   url: "https://meerkatia.github.io/projects/arche/blog/same-skill/"
 - lang: ko
-  date: "2026-12-14 10:01:00 +0900"
+  date: "2026-12-13 10:01:00 +0900"
   project: arche
   title: "Claude Code와 Codex 패키지에서 달랐던 de arsenal의 스킬 구성"
   url: "https://meerkatia.github.io/ko/projects/arche/blog/same-skill/"
 - lang: en
-  date: "2026-12-14 10:00:00 +0900"
+  date: "2026-12-12 10:00:00 +0900"
   project: fons
   title: "How much review time does $1.75 in model savings buy?"
   url: "https://meerkatia.github.io/projects/fons/blog/cost-per-answer/"
 - lang: ko
-  date: "2026-12-14 10:00:00 +0900"
+  date: "2026-12-12 10:00:00 +0900"
   project: fons
   title: "모델 비용 1.75달러는 검토 시간으로 몇 분일까?"
   url: "https://meerkatia.github.io/ko/projects/fons/blog/cost-per-answer/"
 - lang: en
-  date: "2026-12-14 09:00:00 +0900"
+  date: "2026-12-12 09:00:00 +0900"
   project: de-arsenal
   title: "Two gift orders changed buyers without changing customer totals"
   url: "https://meerkatia.github.io/projects/de-arsenal/blog/gift-orders/"
 - lang: ko
-  date: "2026-12-14 09:00:00 +0900"
+  date: "2026-12-12 09:00:00 +0900"
   project: de-arsenal
   title: "선물 주문 두 건의 구매자가 바뀌어도 고객별 합계는 같았다"
   url: "https://meerkatia.github.io/ko/projects/de-arsenal/blog/gift-orders/"

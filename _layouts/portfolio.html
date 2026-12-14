@@ -12,13 +12,32 @@ layout: base
   </header>
   <section id="posts">
     <h2>{% if lang == 'ko' %}기술 글{% else %}Writing{% endif %}</h2>
-    <ul>
-      {% for post in site.posts %}{% if post.lang == lang %}
-      <li>
+    {%- comment -%}
+      Posts from this site and posts that live only on meerkatia.github.io
+      (_data/meerkatia_posts.yml), newest first. Each row becomes
+      "sortkey|||html", so both lists sort together by date.
+    {%- endcomment -%}
+    {%- assign sep = "@@ROW@@" -%}
+    {%- assign rows = "" -%}
+    {%- for post in site.posts -%}{%- if post.lang == lang -%}
+      {%- capture row -%}{{ post.date | date: '%Y%m%d%H%M' }}|||<li>
         <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
         <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-      </li>
-      {% endif %}{% endfor %}
+      </li>{%- endcapture -%}
+      {%- assign rows = rows | append: row | append: sep -%}
+    {%- endif -%}{%- endfor -%}
+    {%- for post in site.data.meerkatia_posts -%}{%- if post.lang == lang -%}
+      {%- capture row -%}{{ post.date | date: '%Y%m%d%H%M' }}|||<li>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+        <span><a href="{{ post.url }}">{{ post.title | escape }}</a> <small class="where">meerkatia.github.io</small></span>
+      </li>{%- endcapture -%}
+      {%- assign rows = rows | append: row | append: sep -%}
+    {%- endif -%}{%- endfor -%}
+    {%- assign rows = rows | split: sep | sort | reverse %}
+    <ul>
+      {%- for row in rows %}
+      {{ row | split: "|||" | last }}
+      {%- endfor %}
     </ul>
   </section>
   <section id="projects">

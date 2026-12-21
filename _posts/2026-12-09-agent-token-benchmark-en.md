@@ -66,9 +66,13 @@ the database. I ran three models through the gateway with caching off. All 130 c
 
 | model | correct | cost of the run |
 |---|---|---|
-| GPT-4o-mini | 38/42 | $0.0012 |
+| GPT-4o-mini | 38/42 | $0.0025¹ |
 | Llama 3.3 70B (Workers AI) | 36/42 | $0.0063 |
 | Claude Sonnet 5.5 | 35/42 | $0.076 |
+
+¹ The gateway log priced GPT-4o-mini at the Batch rate and showed $0.0012. This is the cost at
+OpenAI's standard rate (corrected 2026-12-21). A rerun with three runs per model is in the
+[measurement notes](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-eval-v152.md).
 
 On this small set the cheapest model scored highest. I would not pick a model from 42 cases,
 but I now measure per task, and the gateway log gave me the cost numbers without extra work.

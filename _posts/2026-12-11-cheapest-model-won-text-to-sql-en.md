@@ -3,12 +3,12 @@ layout: post
 project: de-arsenal
 project_name: DE Arsenal, Augur
 alt: /ko/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
-title: "The model that cost 61 times more got more answers wrong. I read all 17 misses"
+title: "The model that cost 31 times more got more answers wrong. I read all 17 misses"
 date: 2026-12-11 23:30:00 +0900
 lang: en
 permalink: /projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
 image: /assets/de-arsenal-social.png
-description: "Three models answered the same 42 text-to-SQL questions. GPT-4o-mini got 38, Llama 3.3 70B got 36 and Claude Sonnet 5.5 got 35, at 61 times the cost. Reading the misses one by one told a different story from the score."
+description: "Three models answered the same 42 text-to-SQL questions. GPT-4o-mini got 38, Llama 3.3 70B got 36 and Claude Sonnet 5.5 got 35, at about 31 times the cost. Reading the misses one by one told a different story from the score."
 ---
 
 I gave three models the same 42 text-to-SQL questions. The cheapest model got the most right and
@@ -16,12 +16,42 @@ the most expensive got the fewest.
 
 | Model | Correct | Total cost | Cost per correct answer |
 |---|---|---|---|
-| GPT-4o-mini | 38/42 | $0.00124 | $0.00003 |
+| GPT-4o-mini | 38/42 | $0.0025 | $0.00007 |
 | Llama 3.3 70B (Workers AI) | 36/42 | $0.00629 | $0.00017 |
 | Claude Sonnet 5.5 | 35/42 | $0.0761 | $0.0022 |
 
-Sonnet cost 61 times more than GPT-4o-mini and missed three more questions. I then read the 17
+Sonnet cost about 31 times more than GPT-4o-mini and missed three more questions. I then read the 17
 wrong answers one at a time and found three things the scoreboard does not show.
+
+## Rerun: seven models, three runs each (2026-12-21)
+
+Ten days after this post I measured again with Augur 1.5.2. The 42 questions and the data are the
+same. I added models, for seven in all, and ran each three times.
+
+| Model | Correct (3 runs) | Mean | Cost per run |
+|---|---|---|---|
+| Claude Opus 5.5 | 38 / 38 / 38 | 38.0 | $0.147 |
+| GPT-4o-mini | 38 / 37 / 37 | 37.3 | $0.0024 |
+| GPT-6 Luna | 37 / 36 / 36 | 36.3 | $0.0030 |
+| Llama 3.3 70B (Workers AI) | 36 / 36 / 36 | 36.0 | $0.0063 |
+| Claude Sonnet 5.5 | 36 / 36 / 35 | 35.7 | $0.076 |
+| GPT-6.2 Sol | 36 / 35 / 36 | 35.7 | $0.038 |
+| GPT-6.1 Terra | 35 / 34 / 34 | 34.3 | $0.021 |
+
+- The "61 times" in the first version was wrong. The gateway log priced GPT-4o-mini at OpenAI's
+  Batch rate, which is half the real cost. These calls were regular requests, not Batch, so at the
+  standard rate Sonnet costs about 31 times as much. I corrected the title and the numbers below.
+  61 times is close to the gap with Opus.
+- GPT-4o-mini's 38 was its best run. Its mean is 37.3, and it still beat Sonnet in all three runs.
+- Opus topped the score with 38 in every run. On cust_12 and cust_021, though, it skipped the name
+  lookup and guessed `customer_id = 12` and `= 21`. Without answers that landed on a guess,
+  GPT-4o-mini leads with 36.7. All seven models missed cust_5.
+- OpenAI's larger models, Sol and Terra, scored below GPT-4o-mini. They often added
+  `status = 'paid'` to questions that asked for no such filter, such as keyboards sold. It is the
+  same kind of miss as the "revenue" definition discussed below.
+
+Per-question results and the cost math are in the [measurement notes](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-eval-v152.md). The rest of this
+post describes the first measurement, one run per model.
 
 ## How I measured
 
@@ -36,7 +66,8 @@ golden SQL. The system prompt tells the model to write `SELECT 'UNANSWERABLE'` w
 cannot answer the question.
 
 All 130 calls went through Cloudflare AI Gateway with the cache off. The costs above come from the
-gateway logs. Each model ran once.
+gateway logs, except GPT-4o-mini: the gateway priced it at the Batch rate ($0.00124), so I
+recomputed it at OpenAI's standard rate (corrected 2026-12-21). Each model ran once.
 
 ## The seven Sonnet missed
 
@@ -103,7 +134,7 @@ This question should not count as a model error, and Augur needs a way to descri
 ## What I took from it
 
 For text-to-SQL at this difficulty the cheapest model was enough. With three tables and 42
-questions I found no reason to pay 61 times more. Picking Augur's default model today, I would
+questions I found no reason to pay 31 times more. Picking Augur's default model today, I would
 choose GPT-4o-mini or Llama on Workers AI.
 
 I do not conclude that the expensive model is worse. Three of Sonnet's seven misses come from my
@@ -113,7 +144,8 @@ the model that refuses.
 After an eval I read the list of misses before the score. These 17 misses showed me two places to
 fix the grader and one problem my own settings caused. A different model fixes none of the three.
 
-I did not compute the costs myself. Calls sent through Cloudflare AI Gateway leave cost and latency
+I computed few of the costs myself. The gateway's price table can differ from the real bill, as it
+did for GPT-4o-mini, so check it once against the provider's price list. Calls sent through Cloudflare AI Gateway leave cost and latency
 per model in its logs, and `augur scorecard` joins those logs with the eval results. The gateway
 setup is in the [Augur README](https://github.com/Meerkatia/de-arsenal/tree/main/packages/augur).
 
@@ -131,11 +163,11 @@ in your own schema and questions and the ranking may change.
 
 ## Limits
 
-- 42 questions, one run per model. The ranking does not generalize from a sample this small.
+- 42 questions, one run per model (the rerun above has three). The ranking does not generalize from a sample this small.
 - The data is a synthetic shop with three tables. A warehouse with hundreds of tables may give a
   different result.
 - I wrote the golden SQL. Some questions, such as "revenue" or how to print a month, have more than
   one defensible answer.
 - All three models received the same prompt. I did not tune it per model.
 
-_한국어판: [61배 비싼 모델이 더 많이 틀렸습니다. 오답 17개를 열어 봤습니다](/ko/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/)_
+_한국어판: [31배 비싼 모델이 더 많이 틀렸습니다. 오답 17개를 열어 봤습니다](/ko/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/)_

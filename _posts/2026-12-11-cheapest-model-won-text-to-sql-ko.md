@@ -42,12 +42,13 @@ Sonnet은 GPT-4o-mini보다 약 31배 비쌌고 3문제를 더 틀렸습니다. 
   계산해서 실제의 절반으로 보여 줬습니다. 이 호출은 Batch가 아닌 일반 요청이라 표준 단가로 다시 계산하면
   Sonnet과의 차이는 약 31배입니다. 제목과 본문의 숫자를 고쳤습니다. 61배는 Opus와의 차이에 가깝습니다.
 - GPT-4o-mini의 38개는 3회 중 최고치였고 평균은 37.3개입니다. 그래도 3회 모두 Sonnet보다 많이 맞혔습니다.
-- 가장 정확한 모델은 3회 모두 38개를 맞힌 Opus였습니다. cust_12와 cust_021 문제를 매번 맞혔는데, 둘 다
-  3회 맞힌 모델은 Opus뿐이었습니다. cust_5는 7개 모델 모두 틀렸습니다.
+- 점수 1위는 3회 모두 38개를 맞힌 Opus였습니다. 다만 cust_12와 cust_021 문제는 고객 이름을 찾지 않고
+  `customer_id = 12`, `= 21`로 추측해서 맞혔습니다. 추측으로 맞힌 답을 빼면 GPT-4o-mini가 36.7개로 가장
+  높습니다. cust_5는 7개 모델 모두 틀렸습니다.
 - OpenAI의 더 큰 모델인 Sol과 Terra는 GPT-4o-mini보다 적게 맞혔습니다. "키보드 판매량"처럼 조건이 없는
   질문에 `status = 'paid'`를 붙이는 일이 많았습니다. 아래에서 다루는 "매출" 정의 문제와 같은 종류입니다.
 
-케이스별 결과와 비용 계산은 [측정 기록](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-model-comparison-v152.md)에 있습니다. 아래 본문은 처음 측정(모델당 1회) 기준입니다.
+케이스별 결과와 비용 계산은 [측정 기록](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-eval-v152.md)에 있습니다. 아래 본문은 처음 측정(모델당 1회) 기준입니다.
 
 ## 측정 방법
 

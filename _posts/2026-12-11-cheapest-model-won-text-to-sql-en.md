@@ -43,13 +43,14 @@ same. I added models, for seven in all, and ran each three times.
   standard rate Sonnet costs about 31 times as much. I corrected the title and the numbers below.
   61 times is close to the gap with Opus.
 - GPT-4o-mini's 38 was its best run. Its mean is 37.3, and it still beat Sonnet in all three runs.
-- The most accurate model was Opus, with 38 in every run. It answered cust_12 and cust_021 in every
-  run, the only model to get both each time. All seven models missed cust_5.
+- Opus topped the score with 38 in every run. On cust_12 and cust_021, though, it skipped the name
+  lookup and guessed `customer_id = 12` and `= 21`. Without answers that landed on a guess,
+  GPT-4o-mini leads with 36.7. All seven models missed cust_5.
 - OpenAI's larger models, Sol and Terra, scored below GPT-4o-mini. They often added
   `status = 'paid'` to questions that asked for no such filter, such as keyboards sold. It is the
   same kind of miss as the "revenue" definition discussed below.
 
-Per-question results and the cost math are in the [measurement notes](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-model-comparison-v152.md). The rest of this
+Per-question results and the cost math are in the [measurement notes](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-eval-v152.md). The rest of this
 post describes the first measurement, one run per model.
 
 ## How I measured

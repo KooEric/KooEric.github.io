@@ -70,7 +70,7 @@ JOIN이나 "매출"의 정의를 잘못 쓴 필터도 정상적으로 돌고, �
 | Claude Sonnet 5.5 | 35/42 | $0.076 |
 
 ¹ 게이트웨이 로그는 GPT-4o-mini를 Batch 단가로 계산해 $0.0012로 보여 줬습니다. OpenAI 표준 단가로 고친
-값입니다(2026-12-21 수정). 3회씩 다시 잰 결과는 [측정 기록](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-model-comparison-v152.md)에 있습니다.
+값입니다(2026-12-21 수정). 3회씩 다시 잰 결과는 [측정 기록](https://github.com/Meerkatia/de-arsenal/blob/main/docs/plans/2026-12-21-augur-eval-v152.md)에 있습니다.
 
 이 작은 세트에서는 가장 저렴한 모델이 가장 많이 맞혔습니다. 42문제로 모델을 고를 생각은
 없지만, 이후로는 작업마다 직접 잽니다. 비용 숫자는 게이트웨이 로그에서 따로 수고 없이

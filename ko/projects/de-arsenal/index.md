@@ -33,6 +33,8 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 - 페이지, 파일, 배치마다 쓰기가 끝난 시점을 기록합니다. 실행이 중간에 멈춰도 다시 실행하면 끝난 부분은 건너뜁니다. 실제 데이터로 실행을 강제 중단한 테스트 네 번에서 재실행 결과에 중복이나 누락된 행이 없었습니다.
 - `arsenal dataset preview`는 새 배치가 추가, 삭제, 수정할 행 수를 보여 줍니다. `arsenal dataset apply`는 미리 본 내용만 게시하고, 그 사이에 데이터가 바뀌었으면 게시하지 않습니다.
 - `libra diff`는 기존 SQL과 새 SQL을 웨어하우스(DuckDB, Databricks, Snowflake, Redshift, Trino) 안에서 실행하고, 행 수, 중복 키, 바뀐 값의 개수 같은 집계 차이만 가져옵니다.
+- Hasta는 Kafka와 Redpanda 토픽을 마이크로배치로 읽고, offset은 배치를 다 쓴 뒤에만 자체 체크포인트에 옮깁니다. 실제 Redpanda 브로커에서 프로듀서가 계속 쓰는 동안 8번 강제 종료했는데, 주문 20,000건이 모두 정확히 한 번씩 들어왔습니다. 설치는 `pip install "de-hasta[kafka]"`입니다. [어떻게 시험했나](/ko/projects/de-arsenal/blog/kafka-crash-exactly-once/)
+- Ballista는 같은 YAML 변환을 Spark on Kubernetes에서 실행합니다. [로컬 랩](https://github.com/Meerkatia/de-arsenal/blob/main/docs/local-lab.ko.md)에서 TPC-H 데이터로 DuckDB와 비교했더니, 4 vCPU 머신 한 대에서 5,914만 행을 DuckDB는 10초, Spark는 105초에 처리했고 답은 같았습니다. [랩에서 찾은 것](/ko/projects/de-arsenal/blog/spark-on-kubernetes-same-answer/)
 - Augur는 질문을 SQL로 바꿉니다. AI 게이트웨이를 설정하면 모델 호출이 게이트웨이를 거치고, `augur scorecard`가 평가 실행마다 정확도, 안전, 비용, 안정성 점수를 매깁니다.
 
 ## 에이전트에게 맡기기
@@ -64,5 +66,7 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 | Augur | 질문을 SQL로 변환, 평가 하네스와 `augur scorecard` 제공 |
 | Censor | 프로젝트 파일과 실행 상태를 보고 근거와 함께 점수를 매김 |
 | Vigil | 보안 로그에 탐지 규칙을 실행하고 ATT&CK 커버리지를 보고 |
+| Hasta | Kafka·Redpanda 토픽, cursor API, Postgres outbox를 마이크로배치로 읽고 offset은 자체 체크포인트에 저장 |
+| Ballista | Gladius 변환을 Spark on Kubernetes에서 실행하고 Iceberg에 커밋 |
 
-이 밖에 Onager, Scutum, Scorpio, Spatha, Hasta, Ballista, Aquila, Pilum을 합쳐 PyPI에 16개 패키지가 있습니다. 전체 목록은 [README](https://github.com/Meerkatia/de-arsenal/blob/main/README.ko.md)를 참고하세요.
+이 밖에 Onager, Scutum, Scorpio, Spatha, Aquila, Pilum을 합쳐 PyPI에 16개 패키지가 있습니다. 전체 목록은 [README](https://github.com/Meerkatia/de-arsenal/blob/main/README.ko.md)를 참고하세요.

@@ -42,10 +42,11 @@ Builds are available for Linux and macOS on amd64 and arm64. The install script 
 claude mcp add fons -- fons mcp
 ```
 
-The Claude Code plugin adds the server and a short skill that explains how to use it:
+Or install the fons skill from the Meerkatia marketplace. Claude then runs read-only queries with the fons command line:
 
 ```text
-/plugin install fons --marketplace Meerkatia/fons
+/plugin marketplace add Meerkatia/skills
+/plugin install fons@meerkatia
 ```
 
 Setup for Claude Desktop, Cursor and other clients is in [docs/mcp.md](https://github.com/Meerkatia/fons/blob/main/docs/mcp.md).
@@ -65,15 +66,15 @@ fons used fewer input tokens and fewer turns in both setups. For a local source,
 
 ### With arche
 
-Some questions need the company's definitions: "net revenue" or "active customers", or "revenue" meaning delivered orders only. [arche](/projects/arche/) reads a repository's SQL and writes down, for each table the code builds, the tables it reads, its joins, the rows it keeps and its column expressions. `fons mcp --context` gives that summary to the agent at the start of the session. We asked 6 such questions, three runs each. The shell agent got a copy of the analytics code (four SQL models) to read.
+Some questions need the company's definitions: "net revenue" or "active customers", or "revenue" meaning delivered orders only. [arche](/projects/arche/) reads a repository's SQL and writes down, for each table the code builds, the tables it reads, its joins, the rows it keeps and its column expressions. `fons mcp --context` gives that summary to the agent at the start of the session. We asked 6 such questions, three runs each, on a made-up shop with four SQL models and on TPC-H data with 200 SQL models. The shell agent got a copy of the analytics code to read. Re-measured on 2026-12-16 with Claude Code 2.1.348, Sonnet 5.5 and arche 1.10.1:
 
-| Access | Correct | Median input tokens | Median turns | Cost of 18 runs |
-|---|---|---|---|---|
-| `sqlite3` and the code | 18/18 | 14,704 | 4 | $0.225 |
-| fons, no context | 0/18 | 10,556 | 4 | $0.295 |
-| fons with arche's context | 18/18 | 6,822 | 2 | $0.160 |
+| Access | Shop, 4 models | TPC-H, 200 models |
+|---|---|---|
+| `sqlite3` and the code | 18/18 · 12,543 tokens · $0.238 | 18/18 · 22,328 tokens · $0.305 |
+| fons, no context | 0/18 · 8,868 tokens · $0.274 | 3/18 · 5,056 tokens · $0.139 |
+| fons with arche's context | 18/18 · 6,366 tokens · $0.174 | 18/18 · 8,510 tokens · $0.152 |
 
-With the context the agent answered with one query, using 54% fewer input tokens and costing 29% less than the shell agent, which first had to search and read the models. Without it, fons alone got every answer wrong, because nothing told it the definitions. The sample code is four small files; a larger repository costs the shell agent more to read.
+Tokens are the median input per question; cost is for the 18 runs. Asked "How many active customers do we have?", fons alone answered 581, 2,592 and 4,260, because nothing told it the definition. With arche's context it answered 1,834 each time, the number the code's model returns. The context halved the input tokens on the small repository and cut them by 62% with 200 models, where it also cost half as much as the shell agent. Both repositories are small and clean, and every definition is in SQL. The demo and a recording are in [arche's examples](https://github.com/Meerkatia/arche/tree/main/docs/examples/with-fons).
 
 In fons 0.5 and arche 1.9 I cut the fixed cost each session pays: shorter tool definitions, one line of context for a large repository, and definitions fetched when a question needs them. On public TPC-H data with 6, 40 and 200 models, fons + arche read 34 to 44% fewer input tokens per question than a shell agent with the code, cost 8 to 34% less, and answered every question correctly. The full table is in [part 2 of the benchmark post](/projects/fons/blog/ai-agent-accuracy-safety-tokens/).
 

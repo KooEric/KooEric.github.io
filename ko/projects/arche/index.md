@@ -17,6 +17,14 @@ sitemap: false
 
 arche는 PR의 base 커밋과 head 커밋을 실행하지 않고 비교한 뒤, 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남깁니다. 다운스트림 컬럼마다 확인된 연결인지 추정인지 표시하므로, 리뷰어는 추정된 것부터 살펴보면 됩니다.
 
+## fons와 함께: 회사 정의대로 답하는 AI
+
+<figure>
+  <img src="/assets/arche/same-question-ko.png" alt="같은 질문을 세 번: fons만 준 Claude는 활성 고객을 581, 2,592, 4,260명이라고 답했고, fons와 arche를 함께 준 Claude는 세 번 모두 1,834명이라고 답했습니다." loading="lazy">
+</figure>
+
+[fons](/ko/projects/fons/)는 AI 에이전트가 데이터를 읽기 전용으로 조회하게 해 주지만, 회사가 말하는 "활성 고객"이 무엇인지는 모릅니다. 그 정의는 SQL 코드에 있습니다. arche가 코드를 읽어 `fons-context.json`을 만들고, `fons mcp --context`가 세션을 시작할 때 이것을 에이전트에게 넘깁니다. 이런 질문 6개를 세 번씩 Claude Code(Sonnet 5.5)에 물었더니, fons만 준 경우 0/18, fons와 arche를 함께 준 경우 18/18이었고, 코드를 직접 읽은 셸 에이전트보다 입력 토큰이 약 절반이었습니다. TPC-H 데이터에 SQL 모델 200개인 저장소에서는 3/18 대 18/18이었고, 비용은 셸 에이전트의 절반이었습니다. [데모, 녹화, 한계](https://github.com/Meerkatia/arche/tree/main/docs/examples/with-fons#한국어)는 arche 저장소에, 전체 표는 [fons 페이지](/ko/projects/fons/)에 있습니다.
+
 ## 저장소에 추가하기
 
 ```yaml
@@ -57,6 +65,23 @@ arche는 Agent Skill로도 쓸 수 있습니다. 저장소를 분석해 핵심 �
 ```
 
 설치한 뒤 저장소를 열고 `/arche:arche`를 실행하세요. Codex에서는 `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`로 설치합니다. 샘플 저장소 두 곳의 결과는 [예시 리포트](https://meerkatia.github.io/arche/)에서 볼 수 있습니다.
+
+## 데이터 흐름: 원천 테이블에서 결과까지
+
+<figure>
+  <img src="/assets/arche/data-flow-ko.png" alt="dbt-labs/jaffle_shop_duckdb의 arche 지도, 데이터 흐름 탭: 위에 CSV 시드 3개(100·99·113행), 가운데 stg 모델 3개, 아래에 결과 테이블 customers와 orders. customers를 고르자 읽는 테이블 셋이 켜지고, 옆 패널에 models/customers.sql:42의 조인과 29줄의 집계가 나온다." loading="lazy">
+  <figcaption>dbt Labs의 DuckDB 예제 상점입니다. <code>customers</code>를 고르면 이 테이블이 읽는 테이블 셋이 켜지고, 조인과 집계가 있는 줄이 나옵니다.</figcaption>
+</figure>
+
+arche 1.11.0부터 SQL이나 dbt 파일이 테이블을 만드는 저장소는 지도에 **데이터 흐름** 탭이 생깁니다. 위에서 아래로 원천, 데이터를 바꾸는 모델, 더 읽는 곳이 없는 결과 테이블 순서로 카드를 놓습니다. 카드마다 그 SQL이 하는 일(조인, 집계, 필터, 누적·순위, 이름 바꿈)과 열 수, dbt 검사 수가 붙습니다. 카드를 누르면 데이터가 어디서 와서 어디로 가는지 켜지고, 단계마다 `파일:줄`이 나옵니다. arche는 SQL을 실행하지 않고 읽기만 하므로, 행 수는 dbt 시드처럼 저장소 안에 있는 CSV에만 붙습니다. 테이블이 40개를 넘으면 결과 테이블 하나와 그 테이블을 만드는 테이블로 열립니다. [jaffle_shop 지도](https://meerkatia.github.io/arche/gallery/jaffle_shop_duckdb/map.html#tables)를 비롯해 아래 갤러리 지도 모두에 이 탭이 있습니다.
+
+## 실제 저장소 지도
+
+공개 저장소 네 곳(dbt 프로젝트 둘, FastAPI·React 앱, Python 라이브러리)을 arche 스킬로 그린 지도입니다. 브라우저에서 바로 열리고, 흐름·검색·컬럼 경로를 눌러 볼 수 있습니다. 그림은 지도의 **내보내기 › 공유 카드**로 만든 1200×630 이미지로, 게시물이나 링크 미리보기에 그대로 쓸 수 있습니다.
+
+{% include arche-gallery.html %}
+
+리포트, 고정한 커밋, 라이선스까지 [지도 갤러리](https://meerkatia.github.io/arche/gallery/)에 모아 두었습니다.
 
 ## fons, DE Arsenal과 함께 쓰기
 

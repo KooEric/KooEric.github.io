@@ -33,6 +33,8 @@ To run it without installing, put `uvx --from de-arsenal` in front of each comma
 - It records each page, file or batch when its write finishes. If a run stops, running it again skips the finished parts. In four tests that crashed runs on real data, the reruns had no duplicate or missing rows.
 - `arsenal dataset preview` counts the rows a new batch would add, remove and update. `arsenal dataset apply` publishes exactly what the preview showed, or refuses if the data changed after the preview.
 - `libra diff` runs the old and new SQL inside your warehouse (DuckDB, Databricks, Snowflake, Redshift or Trino) and returns only aggregate differences: row counts, duplicate keys and how many values changed.
+- Hasta reads Kafka and Redpanda topics in microbatches and keeps the offsets in its own checkpoint, moved only after a batch is written. On a real Redpanda broker, 20,000 orders went through eight crashes while a producer kept writing, and each arrived exactly once. Install it with `pip install "de-hasta[kafka]"`. [How it was tested](/projects/de-arsenal/blog/kafka-crash-exactly-once/)
+- Ballista runs the same YAML transform on Spark on Kubernetes. The [local lab](https://github.com/Meerkatia/de-arsenal/blob/main/docs/local-lab.md) compares it with DuckDB on TPC-H data: at 59 million rows on one 4 vCPU machine, DuckDB took 10 seconds and Spark 105, with the same answer. [What the lab found](/projects/de-arsenal/blog/spark-on-kubernetes-same-answer/)
 - Augur turns questions into SQL. If you configure an AI gateway, Augur sends its model calls through it, and `augur scorecard` scores each eval run on accuracy, safety, cost and reliability.
 
 ## Ask an agent to do it
@@ -64,5 +66,7 @@ Each tool can also be installed and run on its own. They pass data to each other
 | Augur | Turns questions into SQL, with an eval harness and `augur scorecard` |
 | Censor | Grades a project from its files and run state, with the evidence for each finding |
 | Vigil | Runs detection rules over security logs and reports ATT&CK coverage |
+| Hasta | Streams Kafka or Redpanda topics, cursor APIs and a Postgres outbox in microbatches, with offsets in its own checkpoint |
+| Ballista | Runs a Gladius transform on Spark on Kubernetes and commits it to Iceberg |
 
-Onager, Scutum, Scorpio, Spatha, Hasta, Ballista, Aquila and Pilum make 16 packages on PyPI in total. The full list is in the [README](https://github.com/Meerkatia/de-arsenal#tools).
+Onager, Scutum, Scorpio, Spatha, Aquila and Pilum make 16 packages on PyPI in total. The full list is in the [README](https://github.com/Meerkatia/de-arsenal#tools).

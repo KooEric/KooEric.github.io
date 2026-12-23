@@ -1,0 +1,18 @@
+# arche maps of public repositories. The maps live in the arche repo (docs/examples/gallery,
+# served at /arche/gallery/); the card images here are copies of each map's Export > Share card.
+- slug: dbt_stripe
+  repo: fivetran/dbt_stripe
+  en: "Fivetran's production dbt package for Stripe: 139 files and 463 columns traced from the raw connector tables to the payout report."
+  ko: "Fivetran이 운영하는 Stripe용 dbt 패키지. 파일 139개, 원천 테이블에서 지급 리포트까지 컬럼 463개를 추적합니다."
+- slug: full-stack-fastapi-template
+  repo: fastapi/full-stack-fastapi-template
+  en: "A React dashboard and a FastAPI backend: 23 endpoints described, and the login flow from the form to PostgreSQL."
+  ko: "React 대시보드와 FastAPI 백엔드. 엔드포인트 23개 설명, 로그인 폼에서 PostgreSQL까지 흐름."
+- slug: jaffle_shop_duckdb
+  repo: dbt-labs/jaffle_shop_duckdb
+  en: "dbt Labs' sample shop on DuckDB: every file described, and where customer lifetime value comes from."
+  ko: "dbt Labs의 DuckDB 예제 상점. 모든 파일에 설명이 있고, 고객 생애 가치가 어디서 오는지 보여 줍니다."
+- slug: click
+  repo: pallets/click
+  en: "The Python command line library, split into commands, value types, terminal output, completion and the test runner."
+  ko: "Python 명령줄 라이브러리를 명령, 값 타입, 터미널 출력, 자동완성, 테스트 러너로 나눴습니다."

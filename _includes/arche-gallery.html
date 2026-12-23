@@ -1,0 +1,10 @@
+{%- assign lang = page.lang | default: "en" -%}
+<div class="map-gallery">
+{%- for item in site.data.arche_gallery %}
+  <a class="map-card" href="https://meerkatia.github.io/arche/gallery/{{ item.slug }}/map.html">
+    <img loading="lazy" src="{{ '/assets/arche/gallery/' | append: item.slug | append: '.png' | relative_url }}" width="1200" height="630" alt="{% if lang == 'ko' %}{{ item.repo }}의 arche 지도 공유 카드{% else %}arche map share card for {{ item.repo }}{% endif %}">
+    <strong>{{ item.repo }}</strong>
+    <span>{{ item[lang] }}</span>
+  </a>
+{%- endfor %}
+</div>

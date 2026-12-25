@@ -79,7 +79,7 @@ These maps were made with the arche skill on four public repositories: two dbt p
 
 {% include arche-gallery.html %}
 
-All four, with their reports, pinned commits and licences, are in the [map gallery](https://meerkatia.github.io/arche/gallery/).
+All four, with their reports, pinned commits and licences, are in the [map gallery](https://meerkatia.github.io/arche/gallery/). To map another public repository without installing arche, paste its address into the [web version](https://meerkatia.github.io/arche/web/?lang=en).
 
 ## With fons and DE Arsenal
 

@@ -8,6 +8,7 @@ layout: base
     <div class="kicker">Meerkatia · {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
     <p>{{ d.intro[lang] }}</p>
+    {% include directory-line.html %}
     <div class="jump">
       <a href="#install">{% if lang == "ko" %}Claude Code에 설치{% else %}Install in Claude Code{% endif %}</a>
       <a href="#demo">{% if lang == "ko" %}주문 데이터 데모{% else %}Explore the sales demo{% endif %}</a>

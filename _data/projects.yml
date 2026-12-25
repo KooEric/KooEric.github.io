@@ -10,8 +10,10 @@ caption:
   en: "Database passwords stay with fons. The agent sends its queries to fons, which applies masking, row limits and the source policy before returning results."
   ko: "DB 비밀번호는 fons만 갖고 있습니다. 에이전트가 fons에 쿼리를 보내면 fons가 마스킹, 행 제한, 소스 정책을 적용한 뒤 결과를 돌려줍니다."
 
+# directory: the tool's page in the Claude plugin directory. Set it only after the listing is live.
 tools:
   - id: arche
+    directory: "https://claude.ai/customize/plugins/id/ffecb998-8f41-4e4e-9cb8-878e61a57fce%40anthropic-plugin-directory"
     place: { en: "Map Room", ko: "지도실" }
     job: { en: "Cartographer", ko: "지도 제작자" }
     question: { en: "Which columns does my change affect?", ko: "내 코드가 어떤 컬럼에 영향을 줄까?" }
@@ -33,6 +35,7 @@ tools:
     app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/Meerkatia/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
 
   - id: fons
+    directory: "https://claude.ai/customize/plugins/id/e044761c-67bf-45f4-bb14-0c6201fbfd35%40anthropic-plugin-directory"
     place: { en: "Aqueduct", ko: "수도교" }
     job: { en: "Water engineer", ko: "수도교 기술자" }
     question: { en: "Can I join a CSV with my database?", ko: "CSV와 DB를 한 번에 조회할 수 있을까?" }
@@ -56,6 +59,7 @@ tools:
     app: { category: DeveloperApplication, os: "macOS, Linux", repo: "https://github.com/Meerkatia/fons", download: "https://github.com/Meerkatia/fons/releases", language: Go }
 
   - id: de-arsenal
+    directory: "https://claude.ai/customize/plugins/id/93784b61-7fd3-47f6-9cda-2edc4135577e%40anthropic-plugin-directory"
     place: { en: "Workshop", ko: "공방" }
     job: { en: "Craftsperson", ko: "공방장" }
     question: { en: "Did the new SQL change the totals?", ko: "SQL을 바꾸면 합계도 달라질까?" }

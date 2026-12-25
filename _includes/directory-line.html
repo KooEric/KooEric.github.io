@@ -1,0 +1,2 @@
+{%- assign listed = site.data.projects.tools | where_exp: "t", "t.directory" -%}
+<p class="listed">{% for t in listed %}{% unless forloop.first %}{% if forloop.last and lang != "ko" %} and {% else %}, {% endif %}{% endunless %}<a href="{{ t.directory }}">{{ t.name }}</a>{% endfor %}{% if lang == "ko" %}은 Claude 플러그인 디렉터리에 올라 있습니다.{% else %} are listed in the Claude plugin directory.{% endif %}</p>

@@ -10,6 +10,7 @@ layout: base
     <p class="doc-project doc-project-{{ page.project }}">{{ t.role[lang] }}</p>
     <h1>{{ t.name }}</h1>
     <p class="doc-dek">{{ t.tagline[lang] }}</p>
+    {% if t.directory %}<p class="doc-listed">{% if lang == 'ko' %}<a href="{{ t.directory }}">Claude 플러그인 디렉터리</a>에 올라 있습니다.{% else %}Listed in the <a href="{{ t.directory }}">Claude plugin directory</a>.{% endif %}</p>{% endif %}
     <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{% if lang == "ko" and l.ko %}{{ l.ko }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</p>
     {% include quickstart.html %}
   </header>

@@ -81,7 +81,7 @@ arche 1.11.0부터 SQL이나 dbt 파일이 테이블을 만드는 저장소는 �
 
 {% include arche-gallery.html %}
 
-리포트, 고정한 커밋, 라이선스까지 [지도 갤러리](https://meerkatia.github.io/arche/gallery/)에 모아 두었습니다.
+리포트, 고정한 커밋, 라이선스까지 [지도 갤러리](https://meerkatia.github.io/arche/gallery/)에 모아 두었습니다. 다른 공개 저장소는 [웹 버전](https://meerkatia.github.io/arche/web/?lang=ko)에 주소를 넣으면 설치 없이 그릴 수 있습니다.
 
 ## fons, DE Arsenal과 함께 쓰기
 

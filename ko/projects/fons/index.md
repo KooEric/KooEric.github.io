@@ -11,8 +11,8 @@ sitemap: false
 ---
 
 <figure class="gif">
-  <img src="/assets/gifs/fons-query.gif" width="900" height="540" alt="터미널: fons add로 users.csv와 orders.csv를 등록하고, fons sql 한 번으로 둘을 조인해 플랜별 주문 수와 매출을 구한 뒤, 다른 쿼리에서 email 컬럼이 점 세 개로 마스킹되어 나오는 장면">
-  <figcaption>CSV 파일 두 개를 등록하고 쿼리 하나로 조인합니다. <code>--no-mask</code> 옵션을 주지 않으면 email 컬럼은 마스킹됩니다. fons 0.2.0으로 녹화했습니다.</figcaption>
+  <img src="/assets/terminal/fons-join.gif" width="1291" height="941" alt="터미널: fons add로 users.csv와 shop.sqlite를 등록하고, fons sql 한 번으로 둘을 조인해 요금제별 주문 수와 매출을 구한 뒤, 다른 쿼리에서 email 컬럼이 점 세 개로 마스킹되어 나오는 장면">
+  <figcaption>CSV 파일과 SQLite DB를 쿼리 하나로 조인합니다. <code>--no-mask</code>를 주지 않으면 email 컬럼은 가려집니다. fons 0.8.0으로 녹화했습니다.</figcaption>
 </figure>
 
 fons에 데이터 소스를 한 번 등록하면, 그 소스를 SQL 한 문장으로 조회하거나 등록된 다른 소스와 조인할 수 있습니다. DuckDB가 들어 있는 Go 바이너리 하나로 동작하며, 서버나 데몬 없이 명령을 실행할 때마다 결과를 출력하고 종료합니다.
@@ -95,10 +95,16 @@ fons 0.5와 arche 1.9에서 세션마다 드는 고정 비용을 줄였습니다
 |---|---|
 | `./data/*.csv`, `.json`, `.parquet`, `.xlsx`, `s3://`, `https://` | DuckDB가 파일을 직접 읽음 |
 | `postgres://`, `mysql://`, `./app.sqlite`, `./local.duckdb` | DuckDB로 연결 |
+| `iceberg://` | Cloudflare R2 Data Catalog, Apache Polaris 같은 Iceberg REST 카탈로그의 테이블 |
+| `kafka://` | Kafka·Redpanda의 토픽, 오프셋, 컨슈머 지연. 메시지 내용은 보여 주지 않음 |
 | `redshift://`, `trino://`(Hive, Iceberg, Delta), `presto://` | 해당 엔진에서 쿼리 실행 |
-| `snowflake://`, `spark://` | 플러그인을 거쳐 해당 엔진에서 쿼리 실행 |
+| `snowflake://`, `spark://`(Databricks 포함) | 플러그인을 거쳐 해당 엔진에서 쿼리 실행 |
 
 `fons add`에는 DBeaver나 DataGrip에서 복사한 JDBC URL을 그대로 넣어도 되고, 어떤 형식으로 저장했는지 알려 줍니다. 원격 엔진에서는 읽기 전용 트랜잭션 안에서 쿼리를 실행하고 결과만 받아 오므로, 큰 테이블을 로컬로 내려받지 않습니다.
+
+### 언제 데이터인가
+
+Iceberg 테이블에서 읽은 답에는 어느 스냅샷에서 나왔는지, 그 스냅샷이 언제 커밋됐고 얼마나 지났는지가 함께 나옵니다. `fons log --json`에도 남습니다. 나중에 같은 데이터로 같은 쿼리를 다시 돌리려면 테이블 이름 뒤에 `AT (VERSION => 스냅샷 id)`를 붙이세요.
 
 ## DE Arsenal, arche와 함께 쓰기
 

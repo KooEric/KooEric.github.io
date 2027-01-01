@@ -11,8 +11,8 @@ sitemap: false
 ---
 
 <figure class="gif">
-  <img src="/assets/gifs/fons-query.gif" width="900" height="540" alt="Terminal: fons add registers users.csv and orders.csv, one fons sql joins them into orders and revenue per plan, and a second query shows the email column masked as three dots.">
-  <figcaption>Two CSV files are registered and joined in one query. The email column is masked unless you pass <code>--no-mask</code>. Recorded with fons 0.2.0.</figcaption>
+  <img src="/assets/terminal/fons-join.gif" width="1291" height="941" alt="Terminal: fons add registers users.csv and shop.sqlite, one fons sql joins them into orders and revenue per plan, and a second query shows the email column masked as three dots.">
+  <figcaption>A CSV file and a SQLite database, joined in one query. fons masks the email column unless you pass <code>--no-mask</code>. Recorded with fons 0.8.0.</figcaption>
 </figure>
 
 fons registers a data source once. After that you can query it, or join it with any other registered source, in a single SQL statement. It is one Go binary with DuckDB built in. There is no server or daemon; each command starts, prints its result and exits.
@@ -62,7 +62,7 @@ We measured whether an agent spends fewer tokens going through fons than reading
 | Local SQLite file | `sqlite3` | 30/30 | 8,950 | 3 | $0.255 |
 | Local SQLite file | fons | 30/30 | 6,396 | 2 | $0.278 |
 
-fons used fewer input tokens and fewer turns in both setups. For a local source, fons lists the tables and columns in its instructions when the session starts, so the agent usually answered with a single query: 29% fewer input tokens than with `sqlite3`. On the warehouse, `psql` first looked for the tables in the wrong schema, while fons listed every table with its columns in one call: 21% fewer input tokens. Cost was the same on the warehouse and about 9% higher on the local file, because the schema sent at the start of each session is written to the prompt cache, which costs more than the cache reads it saves in a two-turn session. The measured fons is the version in the next release. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/Meerkatia/fons/pull/18) (`bench/tokens`).
+fons used fewer input tokens and fewer turns in both setups. For a local source, fons lists the tables and columns in its instructions when the session starts, so the agent usually answered with a single query: 29% fewer input tokens than with `sqlite3`. On the warehouse, `psql` first looked for the tables in the wrong schema, while fons listed every table with its columns in one call: 21% fewer input tokens. Cost was the same on the warehouse and about 9% higher on the local file, because the schema sent at the start of each session is written to the prompt cache, which costs more than the cache reads it saves in a two-turn session. The questions, data, runner and raw runs are in [fons PR #18](https://github.com/Meerkatia/fons/pull/18) (`bench/tokens`).
 
 ### With arche
 
@@ -95,10 +95,16 @@ Both got every answer right. The shell agent read the diff and wrote its own bef
 |---|---|
 | `./data/*.csv`, `.json`, `.parquet`, `.xlsx`, `s3://`, `https://` | Files, read by DuckDB |
 | `postgres://`, `mysql://`, `./app.sqlite`, `./local.duckdb` | Attached through DuckDB |
+| `iceberg://` | Tables of an Iceberg REST catalog, such as Cloudflare R2 Data Catalog or Apache Polaris |
+| `kafka://` | Topics, offsets and consumer lag of Kafka or Redpanda. fons never shows message contents |
 | `redshift://`, `trino://` (Hive, Iceberg, Delta), `presto://` | The query runs on the engine |
-| `snowflake://`, `spark://` | The query runs on the engine, through a plugin |
+| `snowflake://`, `spark://` (also Databricks) | The query runs on the engine, through a plugin |
 
 `fons add` also accepts a JDBC URL copied from DBeaver or DataGrip and tells you how it saved it. Remote engines run the query in a read-only transaction and stream the result back, so large tables stay on the server.
+
+### When is this data from?
+
+An answer read from an Iceberg table names the snapshot it came from, when that snapshot was committed, and how long ago. `fons log --json` keeps it. To run the same query on the same data later, add `AT (VERSION => snapshot id)` after the table name.
 
 ## With DE Arsenal and arche
 

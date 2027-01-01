@@ -11,8 +11,8 @@ sitemap: false
 ---
 
 <figure class="gif">
-  <img src="/assets/gifs/kill-rerun.gif" alt="API 80페이지를 받다가 kill -9로 중단한 뒤 같은 명령을 다시 실행: 30페이지는 건너뛰고 50페이지를 받아 80,000행, 중복 ID 없음">
-  <figcaption>API 80페이지를 받는 도중 <code>kill -9</code>로 중단했습니다. 같은 명령을 다시 실행하면 이미 받은 30페이지는 건너뛰고, 80,000행과 고유 ID 80,000개로 끝납니다.</figcaption>
+  <img src="/assets/terminal/resume.gif" width="1450" height="786" alt="API 80페이지를 받던 pugio run을 강제로 죽이고, pugio status로 28페이지가 끝난 것을 확인한 뒤, 같은 명령이 28페이지를 건너뛰고 52페이지를 써서 80,000행과 고유 ID 80,000개를 세는 장면">
+  <figcaption>DE Arsenal 1.10.1로 API 80페이지를 받다가 28페이지에서 죽였습니다. 같은 명령으로 나머지 52페이지를 받아 80,000행, 고유 ID 80,000개로 끝납니다. <code>kill -9</code> 뒤에는 이전 실행의 잠금이 풀릴 때까지 최대 1분이 걸리는데, 영상에서는 그 시간을 잘라 냈습니다.</figcaption>
 </figure>
 
 DE Arsenal은 파일, API, DB의 데이터를 Parquet로 적재하고 DuckDB로 변환합니다. 새 배치가 게시된 데이터를 어떻게 바꾸는지는 반영하기 전에 확인할 수 있습니다. 파이프라인은 한 대의 머신에 있는 YAML 파일로 정의하며, 따로 운영할 서버가 없습니다.
@@ -33,7 +33,8 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 - 페이지, 파일, 배치마다 쓰기가 끝난 시점을 기록합니다. 실행이 중간에 멈춰도 다시 실행하면 끝난 부분은 건너뜁니다. 실제 데이터로 실행을 강제 중단한 테스트 네 번에서 재실행 결과에 중복이나 누락된 행이 없었습니다.
 - `arsenal dataset preview`는 새 배치가 추가, 삭제, 수정할 행 수를 보여 줍니다. `arsenal dataset apply`는 미리 본 내용만 게시하고, 그 사이에 데이터가 바뀌었으면 게시하지 않습니다.
 - `libra diff`는 기존 SQL과 새 SQL을 웨어하우스(DuckDB, Databricks, Snowflake, Redshift, Trino) 안에서 실행하고, 행 수, 중복 키, 바뀐 값의 개수 같은 집계 차이만 가져옵니다.
-- Hasta는 Kafka와 Redpanda 토픽을 마이크로배치로 읽고, offset은 배치를 다 쓴 뒤에만 자체 체크포인트에 옮깁니다. 실제 Redpanda 브로커에서 프로듀서가 계속 쓰는 동안 8번 강제 종료했는데, 주문 20,000건이 모두 정확히 한 번씩 들어왔습니다. 설치는 `pip install "de-hasta[kafka]"`입니다. [어떻게 시험했나](/ko/projects/de-arsenal/blog/kafka-crash-exactly-once/)
+- `libra publish`는 SQL 모델의 결과를 기존 테이블 옆에 먼저 만들어 비교하고, 통과할 때만 테이블을 교체합니다. 행이나 컬럼이 사라지거나, 컬럼이 통째로 비거나, 키가 중복되면 교체하지 않습니다. DuckDB와 Spark(Iceberg)에서 됩니다. Spark와 Iceberg에서는 새 행이 들어온 시간 구간만 다시 만들고, 입력이 그대로인 모델은 건너뛸 수도 있습니다.
+- Hasta는 Kafka와 Redpanda 토픽을 마이크로배치로 읽고, offset은 배치를 다 쓴 뒤에만 자체 체크포인트에 옮깁니다. 실제 Redpanda 브로커에서 프로듀서가 계속 쓰는 동안 8번 강제 종료했는데, 주문 20,000건이 모두 정확히 한 번씩 들어왔습니다. 배치마다 Iceberg 스냅샷 하나로 쓸 수도 있고, `hasta status`로 아직 읽지 못한 메시지 수를 볼 수 있습니다. 설치는 `pip install "de-hasta[kafka]"`입니다. [어떻게 시험했나](/ko/projects/de-arsenal/blog/kafka-crash-exactly-once/)
 - Ballista는 같은 YAML 변환을 Spark on Kubernetes에서 실행합니다. [로컬 랩](https://github.com/Meerkatia/de-arsenal/blob/main/docs/local-lab.ko.md)에서 TPC-H 데이터로 DuckDB와 비교했더니, 4 vCPU 머신 한 대에서 5,914만 행을 DuckDB는 10초, Spark는 105초에 처리했고 답은 같았습니다. [랩에서 찾은 것](/ko/projects/de-arsenal/blog/spark-on-kubernetes-same-answer/)
 - Augur는 질문을 SQL로 바꿉니다. AI 게이트웨이를 설정하면 모델 호출이 게이트웨이를 거치고, `augur scorecard`가 평가 실행마다 정확도, 안전, 비용, 안정성 점수를 매깁니다.
 
@@ -62,7 +63,7 @@ arsenal query "SELECT * FROM './data/clean/*.parquet' LIMIT 10"
 | Arsenal | 프로젝트 CLI: `init`, `run`, `status`, `query`, 검토와 게시를 위한 `dataset` |
 | Pugio | REST API, 파일, DB 데이터를 Parquet, DuckDB, Postgres, S3, Redshift로 적재 |
 | Gladius | YAML 변환을 DuckDB SQL로 컴파일하고 증분 실행 |
-| Libra | SQL 변경 전후의 결과를 웨어하우스 안에서 비교 |
+| Libra | SQL 변경 전후의 결과를 웨어하우스 안에서 비교하고, 결과가 통과한 모델만 게시 |
 | Augur | 질문을 SQL로 변환, 평가 하네스와 `augur scorecard` 제공 |
 | Censor | 프로젝트 파일과 실행 상태를 보고 근거와 함께 점수를 매김 |
 | Vigil | 보안 로그에 탐지 규칙을 실행하고 ATT&CK 커버리지를 보고 |

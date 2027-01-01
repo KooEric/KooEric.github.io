@@ -16,19 +16,20 @@ tools:
     directory: "https://claude.ai/customize/plugins/id/ffecb998-8f41-4e4e-9cb8-878e61a57fce%40anthropic-plugin-directory"
     place: { en: "Map Room", ko: "지도실" }
     job: { en: "Cartographer", ko: "지도 제작자" }
-    question: { en: "Which columns does my change affect?", ko: "내 코드가 어떤 컬럼에 영향을 줄까?" }
+    question: { en: "Where do I start reading this code?", ko: "이 코드는 어디부터 읽어야 할까?" }
     environment: "Claude Code · Python 3.9+"
     hint: { en: "Open a repository and run /arche:arche.", ko: "저장소를 열고 /arche:arche를 실행하세요." }
     name: arche
     role: { en: "Understand", ko: "이해" }
-    tagline: { en: "See how far a pull request reaches before you merge it.", ko: "머지하기 전에 PR의 영향 범위를 확인합니다." }
+    tagline: { en: "Map a repository, and see how far a pull request reaches.", ko: "저장소의 지도를 그리고, PR의 영향 범위를 확인합니다." }
     body:
-      en: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
-      ko: "PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
+      en: "Paste a public repository into the browser version to get a map of its code. On pull requests, arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, and marks each column as verified or inferred. As an Agent Skill, it writes a report on an unfamiliar codebase and cites a source line for each finding."
+      ko: "공개 저장소 주소를 브라우저에 붙여넣으면 코드 지도를 그립니다. PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남기고, 컬럼마다 확인된 연결인지 추정인지 표시합니다. Agent Skill로 쓰면 처음 보는 코드베이스를 분석한 리포트를 만들고, 각 내용에 근거가 되는 소스 줄을 붙입니다."
     install: |-
       /plugin marketplace add Meerkatia/skills
       /plugin install arche@meerkatia
     links:
+      - { label: Map a repo in the browser, ko: 브라우저에서 지도 그리기, url: "https://meerkatia.github.io/arche/web/" }
       - { label: GitHub, url: "https://github.com/Meerkatia/arche" }
       - { label: Example reports, ko: 예시 리포트, url: "https://meerkatia.github.io/arche/" }
       - { label: Marketplace, ko: 마켓플레이스, url: "https://github.com/marketplace/actions/arche-pr-impact" }
@@ -45,8 +46,8 @@ tools:
     role: { en: "Connect", ko: "연결" }
     tagline: { en: "Query anything, from one binary.", ko: "바이너리 하나로 어떤 데이터든 조회합니다." }
     body:
-      en: "Register a file, Postgres, Redshift, Trino, Snowflake or Spark source once, then query or join them in a single SQL statement. fons is one Go binary with DuckDB built in, and it runs no server. `fons mcp` gives an agent read-only tools with masking, row limits and an audit log."
-      ko: "파일, Postgres, Redshift, Trino, Snowflake, Spark를 한 번 등록해 두면 SQL 한 문장으로 조회하고 조인할 수 있습니다. DuckDB가 들어 있는 Go 바이너리 하나로 동작하고, 따로 띄울 서버가 없습니다. `fons mcp`를 쓰면 에이전트가 마스킹, 행 제한, 감사 로그가 적용된 읽기 전용 도구로 데이터를 조회합니다."
+      en: "Register a file, Postgres, Redshift, Trino, Snowflake, Spark or Iceberg source once, then query or join them in a single SQL statement. fons is one Go binary with DuckDB built in, and it runs no server. `fons mcp` gives an agent read-only tools with masking, row limits and an audit log."
+      ko: "파일, Postgres, Redshift, Trino, Snowflake, Spark, Iceberg를 한 번 등록해 두면 SQL 한 문장으로 조회하고 조인할 수 있습니다. DuckDB가 들어 있는 Go 바이너리 하나로 동작하고, 따로 띄울 서버가 없습니다. `fons mcp`를 쓰면 에이전트가 마스킹, 행 제한, 감사 로그가 적용된 읽기 전용 도구로 데이터를 조회합니다."
     install: |-
       brew tap Meerkatia/fons https://github.com/Meerkatia/fons
       brew install Meerkatia/fons/fons
@@ -92,8 +93,8 @@ tools:
     role: { en: "Launch review", ko: "출시 전 보안 점검" }
     tagline: { en: "Review app code and agent skills before you ship.", ko: "출시 전에 앱 코드와 에이전트 스킬의 보안 위험을 확인합니다." }
     body:
-      en: "Check for exposed secrets and missing access controls. The agent reviews scanner leads against the code and reports evidence and fixes."
-      ko: "노출된 비밀 키와 빠진 접근 권한 설정을 찾습니다. 에이전트가 스캐너의 단서를 코드와 대조하고 근거와 수정 방법을 알려 줍니다."
+      en: "Check for exposed secrets and missing access controls. The agent reviews scanner leads against the code and reports evidence and fixes. In Claude Code, a hook asks before a tool call sends out a secret."
+      ko: "노출된 비밀 키와 빠진 접근 권한 설정을 찾습니다. 에이전트가 스캐너의 단서를 코드와 대조하고 근거와 수정 방법을 알려 줍니다. Claude Code에서는 비밀 값을 밖으로 보내는 도구 호출 전에 먼저 물어봅니다."
     install: |-
       codex plugin marketplace add Meerkatia/guardmeerkat
       codex plugin add guardmeerkat@guardmeerkat

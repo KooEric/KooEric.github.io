@@ -3,12 +3,32 @@ layout: project
 project: arche
 lang: en
 alt: /ko/projects/arche/
-title: "arche: see which SQL columns a pull request affects"
+title: "arche: map a repository and see which SQL columns a pull request affects"
 image: /assets/meerkatia/arche.webp
-description: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, so reviewers know what to check before merging."
+description: "Paste a public repository into the browser to get a map of its code. arche also comments on each pull request with the downstream SQL columns, tables and files the change can reach, so reviewers know what to check before merging."
 canonical_url: https://meerkatia.github.io/projects/arche/
 sitemap: false
 ---
+
+<figure class="gif">
+  <img src="/assets/gifs/arche-web-en.gif" width="1120" height="700" alt="The arche web page: pallets/flask is typed in and its map appears, src is selected to show what imports it, the Hotspots tab lists the files to review first, then dbt-labs/jaffle_shop_duckdb is drawn and its Data flow tab shows which tables feed customers.">
+  <figcaption>A real run on arche 1.12.0 at normal speed: <code>pallets/flask</code>, then the tables of <code>dbt-labs/jaffle_shop_duckdb</code>.</figcaption>
+</figure>
+
+Paste the address of a public repository into the [web version](https://meerkatia.github.io/arche/web/?lang=en) and arche draws its map in your browser. You do not install anything or sign in. The map shows which parts use which, the files to review first, and how SQL tables feed each other. arche marks each link as confirmed or inferred. It does not run the code, and no language model takes part in the scan.
+
+It reads Python, TypeScript, JavaScript, Go, Rust, Java, Kotlin, Dart, Terraform, Jsonnet, SQL and dbt.
+
+## Map private code on your machine
+
+```text
+/plugin marketplace add Meerkatia/skills
+/plugin install arche@meerkatia
+```
+
+Open the repository in Claude Code and run `/arche:arche`. Your agent names the parts and writes what each one does. For Codex, run `codex plugin marketplace add Meerkatia/skills`, then `codex plugin add arche@meerkatia`. In a terminal, `uv tool install meerkatia-arche` installs the `arche` command. Each needs Python 3.9 or later. The [example reports](https://meerkatia.github.io/arche/) show the output for two sample repositories.
+
+## On a pull request
 
 <figure class="gif">
   <img src="/assets/gifs/arche-en.gif" alt="arche PR impact demo: a change to how amount is computed in stage.sql makes stage.orders.amount reach eight downstream columns, five verified and three inferred, summarized in a PR comment.">
@@ -16,16 +36,6 @@ sitemap: false
 </figure>
 
 arche compares the base and head commits of a pull request without running them, and posts a comment listing the downstream SQL columns, tables and files the change can reach. Each downstream column is marked as verified or inferred, so the reviewer can start with the inferred ones.
-
-## With fons: answers in your company's definitions
-
-<figure>
-  <img src="/assets/arche/same-question-en.png" alt="Same question asked three times: Claude with fons only answered 581, 2,592 and 4,260 active customers; with fons + arche it answered 1,834 each time." loading="lazy">
-</figure>
-
-[fons](/projects/fons/) lets an AI agent query your data read-only, but it cannot know what your company means by "active customer". That lives in the SQL code. arche reads it and writes `fons-context.json`, and `fons mcp --context` hands it to the agent when the session starts. Asked six such questions three times each, Claude Code (Sonnet 5.5) with fons alone got 0/18 right and with fons + arche 18/18, using about half the input tokens of a shell agent that read the code itself. With 200 SQL models on TPC-H data it was 3/18 against 18/18, at half the shell agent's cost. The [demo, recording and limits](https://github.com/Meerkatia/arche/tree/main/docs/examples/with-fons) are in the arche repository, and the full table is on the [fons page](/projects/fons/#with-arche).
-
-## Add it to a repository
 
 ```yaml
 name: arche
@@ -48,22 +58,6 @@ jobs:
 - It runs no SQL and needs no warehouse credentials. The comment goes through the GitHub API, and the report stays a workflow artifact.
 - Set `lang: ko` for a Korean comment, or `columns: false` to turn off column lineage.
 
-## Read an unfamiliar codebase
-
-<figure class="gif">
-  <img loading="lazy" src="/assets/gifs/arche-map-en.gif" alt="arche codebase map demo: repository overview, key files, dependency map, a screen control linked to lines in app.js, mart.revenue column lineage, and the evidence app.js:4-8 matched against the real code.">
-  <figcaption>The report covers key files, dependencies, which code handles each screen, and column lineage. Each finding links to a source line.</figcaption>
-</figure>
-
-arche also works as an Agent Skill. It scans a repository and writes an offline HTML report on key files, dependencies, feature flows and column lineage, with a source line for each finding. It needs Python 3.9 or later.
-
-```text
-/plugin marketplace add Meerkatia/skills
-/plugin install arche@meerkatia
-```
-
-Then open the repository and run `/arche:arche`. In Codex, install it with `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`. The [example reports](https://meerkatia.github.io/arche/) show the output for two sample repositories.
-
 ## Data flow: from source tables to results
 
 <figure>
@@ -71,7 +65,7 @@ Then open the repository and run `/arche:arche`. In Codex, install it with `$ski
   <figcaption>dbt Labs' sample shop on DuckDB. Selecting <code>customers</code> lights up the three tables it reads and lists the lines where it joins and aggregates.</figcaption>
 </figure>
 
-From arche 1.11.0, a repository whose SQL or dbt files build tables gets a **Data flow** tab in its map. Tables are laid out top to bottom: sources, then the models that change the data, then the result tables nothing else reads. Each card says what its SQL does (join, aggregate, filter, window, rename) and how many columns and dbt tests it has. Select a card to light up where its data comes from and where it goes, with the `file:line` of each step. arche reads the SQL without running it, so row counts appear only for CSV files in the repository, such as dbt seeds. A repository with more than 40 tables opens on one result table and the tables it is made from. The [jaffle_shop map](https://meerkatia.github.io/arche/gallery/jaffle_shop_duckdb/map.html#tables) and the other gallery maps below have the tab.
+A repository whose SQL or dbt files build tables gets a **Data flow** tab in its map. Tables are laid out top to bottom: sources, then the models that change the data, then the result tables nothing else reads. Each card says what its SQL does (join, aggregate, filter, window, rename) and how many columns and dbt tests it has. Select a card to light up where its data comes from and where it goes, with the `file:line` of each step. arche reads the SQL without running it, so row counts appear only for CSV files in the repository, such as dbt seeds. A repository with more than 40 tables opens on one result table and the tables it is made from. It also follows streaming code: a Kafka topic, the Spark job that reads it, the Iceberg or Delta table it writes, and the order an Airflow DAG runs its tasks. The [jaffle_shop map](https://meerkatia.github.io/arche/gallery/jaffle_shop_duckdb/map.html#tables) and the other gallery maps below have the tab.
 
 ## Maps of real repositories
 
@@ -80,6 +74,14 @@ These maps were made with the arche skill on four public repositories: two dbt p
 {% include arche-gallery.html %}
 
 All four, with their reports, pinned commits and licences, are in the [map gallery](https://meerkatia.github.io/arche/gallery/). To map another public repository without installing arche, paste its address into the [web version](https://meerkatia.github.io/arche/web/?lang=en).
+
+## With fons: answers in your company's definitions
+
+<figure>
+  <img src="/assets/arche/same-question-en.png" alt="Same question asked three times: Claude with fons only answered 581, 2,592 and 4,260 active customers; with fons + arche it answered 1,834 each time." loading="lazy">
+</figure>
+
+[fons](/projects/fons/) lets an AI agent query your data read-only, but it cannot know what your company means by "active customer". That lives in the SQL code. arche reads it and writes `fons-context.json`, and `fons mcp --context` hands it to the agent when the session starts. Asked six such questions three times each, Claude Code (Sonnet 5.5) with fons alone got 0/18 right and with fons + arche 18/18, using about half the input tokens of a shell agent that read the code itself. With 200 SQL models on TPC-H data it was 3/18 against 18/18, at half the shell agent's cost. The [demo, recording and limits](https://github.com/Meerkatia/arche/tree/main/docs/examples/with-fons) are in the arche repository, and the full table is on the [fons page](/projects/fons/#with-arche).
 
 ## With fons and DE Arsenal
 
